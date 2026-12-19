@@ -25851,6 +25851,7 @@ window.PBRevision.create = function (CFG) {
             + '<button type="button" class="rv-btn" data-act="library">' + I.back + ' Back to the Quick Revision Library</button></div>';
     }
     function openClassic(sid, num) {
+        if (!CFG.classic) return;
         ui.classic = true;
         sync();
         try {
@@ -26276,19 +26277,34 @@ window.PBRevision.create = function (CFG) {
     function isActive() {
         return typeof currentMMLevel !== 'undefined' && currentMMLevel === CFG.track && LIB.subjects.length > 0;
     }
+    var INSTANCES = window.PBRevision._instances = window.PBRevision._instances || [];
+    INSTANCES.push({ track: CFG.track, isActive: isActive });
+    function anyActiveOwning() {
+        for (var i = 0; i < INSTANCES.length; i++) {
+            try { if (INSTANCES[i].isActive()) return true; } catch (e) { /* ignore */ }
+        }
+        return false;
+    }
     function legacy(show) {
         var v = el('view-mindmaps');
         if (!v) return;
-        ['mm-subject-tabs-container'].forEach(function (id) { var n = el(id); if (n) n.style.display = show ? '' : 'none'; });
+        ['mm-subject-tabs-container'].forEach(function (id) {
+            var n = el(id);
+            if (!n) return;
+            var target = (n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('tabstrip')) ? n.parentNode : n;
+            target.style.display = show ? '' : 'none';
+            if (target !== n) n.style.display = show ? '' : 'none';
+        });
         var lay = v.querySelector('.mm-layout');
         if (lay) lay.style.display = show ? '' : 'none';
     }
     function sync() {
         var r = ensureRoot();
         if (!r) return;
-        if (isActive() && ui.classic) { legacy(true); r.hidden = false; r.innerHTML = classicBarHtml(); r.setAttribute('data-view', 'classic'); }
-        else if (isActive()) { legacy(false); r.hidden = false; render(); }
-        else { legacy(true); r.hidden = true; }
+        var active = isActive();
+        if (active && ui.classic && CFG.classic) { legacy(true); r.hidden = false; r.innerHTML = classicBarHtml(); r.setAttribute('data-view', 'classic'); }
+        else if (active) { ui.classic = false; legacy(false); r.hidden = false; render(); }
+        else { r.hidden = true; if (!anyActiveOwning()) legacy(true); }
     }
 
     function render() {
@@ -27856,7 +27872,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         cloudDoc: 'prcRevision',
         rootId: 'prc-rev-root',
         exportName: 'prcRevision',
-        classic: true,  /* the earlier PRC concept-tree maps stay reachable from the library */
+        classic: false,  /* old classic PRC concept-tree maps retired to match CAF and ACCA */
         levelOrder: ['Accounting', 'Quantitative methods', 'Business and economics'],
         findBook: function (file) {
             return typeof PRC_BOOKS !== 'undefined' ? PRC_BOOKS.filter(function (x) { return x.file === file; })[0] : null;
