@@ -28083,33 +28083,10 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
     function syncBannerVisibility() {
         var b = document.getElementById(BANNER_ID);
-        if (b) b.style.display = isCafActive() ? 'flex' : 'none';
+        if (b && b.parentNode) b.parentNode.removeChild(b);
     }
 
     function mountPracticeBanner() {
-        var practiceHost = document.getElementById('practice-main-container');
-        if (!practiceHost || !practiceHost.parentNode) return;
-        var existing = document.getElementById(BANNER_ID);
-        if (!existing) {
-            var box = document.createElement('div');
-            box.id = BANNER_ID;
-            box.className = 'cw-banner';
-            box.innerHTML =
-                '<div>' +
-                '  <div class="cw-banner-kicker">ICAP Examination Standard &bull; 100% Offline Non-AI Evaluation</div>' +
-                '  <div class="cw-banner-title">CAF Written Examination Practice &amp; Automated Evaluation Centre</div>' +
-                '  <div class="cw-banner-sub">All 8 CAF Subjects (128 chapters) &bull; Typed &amp; Multi-Page Handwritten Sheets &bull; Conventional Offline OCR Correction Screen &bull; Consequential Error &amp; Tolerance Marking &bull; Downloadable Evaluated PDF Reports.</div>' +
-                '</div>' +
-                '<div class="cw-banner-actions">' +
-                '  <button type="button" class="cw-btn cw-btn-primary" id="cw-launch-btn">Open CAF Written Exam Centre</button>' +
-                '  <button type="button" class="cw-btn" id="cw-launch-mock-btn">100-Mark Written Mock</button>' +
-                '  <button type="button" class="cw-btn" id="cw-launch-mistakes-btn">Mistake Bank &amp; Analytics</button>' +
-                '</div>';
-            practiceHost.parentNode.insertBefore(box, practiceHost);
-            box.querySelector('#cw-launch-btn').addEventListener('click', function () { openModal('browse'); });
-            box.querySelector('#cw-launch-mock-btn').addEventListener('click', function () { openModal('modes'); });
-            box.querySelector('#cw-launch-mistakes-btn').addEventListener('click', function () { openModal('analytics'); });
-        }
         syncBannerVisibility();
     }
 
