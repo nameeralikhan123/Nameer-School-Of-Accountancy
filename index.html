@@ -8739,6 +8739,193 @@ html[data-theme="light"] .ch-dlg { --ch-card: #ffffff; --ch-line: #d5e4e1; --ch-
 @media (prefers-reduced-motion: reduce) { .ch-conf { display: none; } .ch-res.is-new h1, .ch-res.is-new .rd-prac-ring-val, .ch-count b { animation: none; } }
 
 </style>
+<style data-redesign="rd-zconfidence.css">
+/* rd-zconfidence — Pakka / Shak / Tukka check, quiz report and Confidence Analytics.
+   Green, amber and blue always mean the level; stripes always mean a wrong answer. */
+.cf-p { --cf: #16a34a; --cf-ink: #4ade80; --cf-soft: rgba(34, 197, 94, 0.12); }
+.cf-s { --cf: #d97706; --cf-ink: #fbbf24; --cf-soft: rgba(245, 158, 11, 0.13); }
+.cf-t { --cf: #3b82f6; --cf-ink: #93c5fd; --cf-soft: rgba(59, 130, 246, 0.15); }
+.cf-m1 { --cf: #8b5cf6; } .cf-m2 { --cf: #db2777; } .cf-m3 { --cf: #e11d48; }
+html[data-theme="light"] .cf-p { --cf-ink: #166534; --cf-soft: #effaf2; }
+html[data-theme="light"] .cf-s { --cf-ink: #92400e; --cf-soft: #fff8eb; }
+html[data-theme="light"] .cf-t { --cf: #2563eb; --cf-ink: #1e40af; --cf-soft: #eff5ff; }
+html[data-theme="light"] .cf-m1 { --cf: #7c3aed; }
+
+/* ---------- the question ---------- */
+.cf-ask { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border-color); font-family: var(--font-sans); }
+.cf-ask-q { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+.cf-ask-q small { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+.cf-ask-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cf-lv {
+    display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 14px; text-align: left; cursor: pointer; font: inherit;
+    background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-color-hover); border-radius: 12px;
+    transition: border-color .15s, background-color .15s, transform .15s;
+}
+.cf-lv-i { display: inline-flex; color: var(--cf-ink); flex: none; }
+.cf-lv-t { display: grid; min-width: 0; }
+.cf-lv strong { font-size: 0.95rem; font-weight: 800; }
+.cf-lv small { font-size: 0.78rem; color: var(--text-muted); }
+.cf-lv:hover:not(:disabled) { border-color: var(--cf); background: var(--cf-soft); }
+.cf-lv:active:not(:disabled) { transform: scale(0.985); }
+.cf-lv.is-on { border-color: var(--cf); background: var(--cf-soft); box-shadow: inset 0 0 0 1px var(--cf); }
+.cf-lv:disabled { cursor: not-allowed; opacity: 0.5; }
+.cf-lv:focus-visible, .cf-cell:focus-visible, .cf-link:focus-visible, .cf-btn:focus-visible, .cf-chipb:focus-visible, .cf-qi summary:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 2px; }
+.cf-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; background: var(--cf-soft); color: var(--cf-ink); font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+.cf-tag { font-style: normal; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.03em; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border-color-hover); color: var(--text-main); }
+.cf-tag.cf-p, .cf-tag.cf-s, .cf-tag.cf-t { background: var(--cf-soft); color: var(--cf-ink); border-color: transparent; }
+.cf-verdict { margin: 0; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.88rem; color: var(--text-main); border-bottom: 1px solid var(--border-color); }
+.cf-verdict > span:not(.cf-chip) { color: var(--text-muted); }
+
+/* ---------- report under a result ---------- */
+.cf-report { margin: 18px 0; padding: 20px 22px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; font-family: var(--font-sans); color: var(--text-main); }
+.cf-report header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 14px; }
+.cf-report header > div { flex: 1 1 340px; }
+.cf-report h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+.cf-report header p { margin: 0; font-size: 0.88rem; line-height: 1.55; color: var(--text-muted); max-width: 75ch; }
+.cf-six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.cf-cell { display: grid; gap: 2px; align-content: start; padding: 12px; text-align: left; font: inherit; color: var(--text-main); background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; }
+button.cf-cell { cursor: pointer; transition: border-color .15s, background-color .15s; }
+button.cf-cell:hover:not(:disabled) { border-color: var(--cf); }
+button.cf-cell:disabled { cursor: default; opacity: 0.6; }
+.cf-cell.is-on { border-color: var(--cf); background: var(--cf-soft); box-shadow: inset 0 0 0 1px var(--cf); }
+.cf-cell-h { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+.cf-cell-h svg { color: var(--cf-ink); flex: none; }
+.cf-cell b { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.cf-cell-n { font-size: 0.8rem; font-weight: 600; line-height: 1.3; }
+.cf-hint { margin: 8px 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--text-muted); }
+.cf-ins { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--border-color); display: grid; gap: 10px; }
+.cf-ins li { display: flex; gap: 10px; font-size: 0.9rem; line-height: 1.5; max-width: 85ch; }
+.cf-ins li span { color: var(--cf-ink); flex: none; padding-top: 2px; }
+.cf-link, .cf-report .cf-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 0.86rem; color: var(--blue-400); cursor: pointer; text-align: left; }
+.cf-link:hover { text-decoration: underline; }
+html[data-theme="light"] .cf-link { color: var(--blue-700); }
+.cf-mb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0; font-size: 0.8rem; color: var(--text-muted); }
+
+/* ---------- unfinished quiz ---------- */
+.cf-resume { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin: 0 0 16px; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border-color-hover); border-radius: 12px; font-size: 0.88rem; color: var(--text-main); }
+.cf-resume p { margin: 0; } .cf-resume div { display: flex; gap: 8px; }
+
+/* ---------- analytics page ---------- */
+#cf-root { font-family: var(--font-sans); color: var(--text-main); display: grid; gap: 16px; max-width: 1240px; grid-template-columns: minmax(0, 1fr); }
+.cf-filters { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.cf-f { display: grid; gap: 4px; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+.cf-f select, .cf-f input { min-height: 38px; max-width: 260px; padding: 0 10px; font: inherit; font-size: 0.88rem; font-weight: 500; color: var(--text-main); background: var(--bg-card); border: 1px solid var(--border-color-hover); border-radius: 9px; }
+.cf-f select:focus-visible, .cf-f input:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 1px; }
+.cf-kpis { margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.cf-kpi { padding: 14px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; display: grid; align-content: space-between; gap: 8px; }
+.cf-kpi dt { font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--text-muted); }
+.cf-kpi dt svg { color: var(--cf-ink); vertical-align: -2px; margin-right: 5px; }
+.cf-kpi dd { margin: 0; font-size: 1.7rem; font-weight: 800; line-height: 1; }
+.cf-rates { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; }
+.cf-rate { padding: 16px 18px; border-left: 1px solid var(--border-color); }
+.cf-rate:first-child { border-left: 0; }
+.cf-rate dt { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+.cf-rate dd { margin: 4px 0 2px; font-size: 1.6rem; font-weight: 800; }
+.cf-rate p { margin: 0; font-size: 0.78rem; line-height: 1.4; color: var(--text-muted); }
+.cf-rates--s { grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; background: none; margin-top: 12px; }
+.cf-rates--s .cf-rate:first-child { padding-left: 0; }
+.cf-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cf-card { padding: 20px 22px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; min-width: 0; }
+.cf-card h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-main); }
+.cf-card > .cf-hint { margin: 4px 0 14px; }
+.cf-foot { margin: 0; }
+
+.cf-donut { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 16px; }
+.cf-donut svg { width: 170px; flex: none; overflow: visible; }
+.cf-arc { fill: none; stroke: var(--cf); stroke-width: 18; outline: none; }
+.cf-arc:hover, .cf-arc:focus-visible { stroke-width: 22; }
+.cf-donut-n { font-size: 26px; font-weight: 800; fill: var(--text-main); text-anchor: middle; }
+.cf-donut-l { font-size: 12px; fill: var(--text-muted); text-anchor: middle; }
+.cf-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; flex: 1 1 160px; }
+.cf-key li { display: grid; grid-template-columns: 12px 1fr auto 3.2em; align-items: baseline; gap: 10px; font-size: 0.92rem; font-weight: 600; }
+.cf-key i, .cf-key-l i { width: 12px; height: 12px; border-radius: 3px; background: var(--cf); display: inline-block; }
+.cf-key small { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.cf-key-l { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+.cf-key-l span { display: inline-flex; align-items: center; gap: 6px; }
+.cf-key-l .cf-solid { --cf: var(--text-muted); }
+.cf-key-line i { height: 3px; width: 16px; }
+.is-wrong { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--bg-card) 3px 5px) !important; }
+
+.cf-prog { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
+.cf-prog li { display: grid; grid-template-columns: minmax(0, 1fr) 3.6em 12.5em; gap: 0 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--border-color); }
+.cf-prog li:first-child { border-top: 0; padding-top: 0; }
+.cf-prog-n { font-size: 0.9rem; font-weight: 600; } .cf-prog b { font-variant-numeric: tabular-nums; text-align: right; }
+.cf-prog-s { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); }
+.cf-prog .is-up .cf-prog-s { color: #4ade80; } .cf-prog .is-down .cf-prog-s { color: #fb7185; }
+html[data-theme="light"] .cf-prog .is-up .cf-prog-s { color: #15803d; } html[data-theme="light"] .cf-prog .is-down .cf-prog-s { color: #be123c; }
+.cf-prog .is-few .cf-prog-s { font-weight: 500; }
+.cf-prog small { grid-column: 1 / -1; font-size: 0.78rem; color: var(--text-muted); }
+
+.cf-scroll { overflow-x: auto; }
+.cf-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.cf-table th, .cf-table td { padding: 10px 10px; text-align: right; vertical-align: middle; border-top: 1px solid var(--border-color); }
+.cf-table thead th { border-top: 0; font-size: 0.77rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.cf-table th:first-child { text-align: left; padding-left: 0; } .cf-table td:last-child, .cf-table th:last-child { padding-right: 0; }
+.cf-table tbody th { font-weight: 600; min-width: 150px; } .cf-table small { color: var(--text-muted); font-weight: 500; } .cf-table tbody th small { display: block; }
+.cf-sixt td:nth-child(6), .cf-sixt td:nth-child(7), .cf-sixt th:nth-child(6), .cf-sixt th:nth-child(7), .cf-sixt td:nth-child(2), .cf-sixt th:nth-child(2) { text-align: left; }
+.cf-sixt td:nth-child(2) { display: flex; align-items: center; gap: 10px; min-width: 190px; border-top: 1px solid var(--border-color); min-height: 58px; }
+.cf-hbar { flex: 1; height: 18px; display: block; } .cf-hbar i { display: block; height: 100%; background-color: var(--cf); border-radius: 0 4px 4px 0; min-width: 0; }
+.cf-stack { display: flex; gap: 2px; height: 14px; min-width: 130px; } .cf-stack i { background-color: var(--cf); min-width: 3px; border-radius: 2px; }
+.cf-hbar:hover i, .cf-stack i:hover { filter: brightness(1.12); }
+.cf-bar2 { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.cf-flag { display: inline-block; margin: 4px 6px 0 0; font-style: normal; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-color-hover); }
+.cf-flag.is-bad { border-color: #e11d48; } .cf-flag.is-good { border-color: #16a34a; } .cf-flag.is-warn { border-color: #d97706; }
+
+.cf-chart { width: 100%; height: auto; margin-top: 10px; display: block; }
+.cf-grid { stroke: var(--border-color); stroke-width: 1; } .cf-ax { font-size: 11px; fill: var(--text-muted); }
+.cf-line { fill: none; stroke: var(--cf); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cf-pt { fill: var(--cf); stroke: var(--bg-card); stroke-width: 2; }
+.cf-hit rect { fill: transparent; outline: none; } .cf-cross { stroke: var(--text-muted); stroke-width: 1; opacity: 0; } .cf-hit:hover .cf-cross, .cf-hit:focus-within .cf-cross { opacity: 0.7; }
+.cf-det { margin-top: 10px; font-size: 0.84rem; } .cf-det summary { cursor: pointer; color: var(--text-muted); font-weight: 600; }
+.cf-empty-s { margin: 14px 0 0; font-size: 0.88rem; line-height: 1.55; color: var(--text-muted); max-width: 60ch; }
+
+.cf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cf-chips .cf-chipb { min-height: 34px; padding: 0 12px; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--text-main); background: var(--bg-surface); border: 1px solid var(--border-color-hover); border-radius: 999px; cursor: pointer; }
+.cf-chipb.is-on { border-color: var(--blue-400); box-shadow: inset 0 0 0 1px var(--blue-400); } .cf-chipb:disabled { opacity: 0.5; cursor: default; } .cf-chipb small { color: var(--text-muted); }
+.cf-qi { border-top: 1px solid var(--border-color); } .cf-qi summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 6px 16px; padding: 12px 0; align-items: center; }
+.cf-qi summary::-webkit-details-marker { display: none; } .cf-qi-s { font-size: 0.9rem; line-height: 1.45; min-width: 0; } .cf-qi-m { display: flex; gap: 10px; align-items: center; flex: none; }
+.cf-res { font-size: 0.8rem; font-weight: 700; } .cf-res.is-ok { color: #4ade80; } .cf-res.is-bad { color: #fb7185; }
+html[data-theme="light"] .cf-res.is-ok { color: #15803d; } html[data-theme="light"] .cf-res.is-bad { color: #be123c; }
+.cf-qi-b { padding: 0 0 14px; font-size: 0.88rem; line-height: 1.6; max-width: 85ch; } .cf-qi-b p { margin: 0 0 6px; } .cf-x { color: var(--text-muted); }
+.cf-quizzes { list-style: none; margin: 12px 0 0; padding: 0; } .cf-quizzes li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 4em; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border-color); }
+.cf-quizzes li:first-child { border-top: 0; } .cf-qz-t strong, .cf-qz-t small { display: block; } .cf-qz-t strong { font-size: 0.9rem; } .cf-qz-t small { font-size: 0.79rem; color: var(--text-muted); } .cf-quizzes b { text-align: right; font-variant-numeric: tabular-nums; }
+.cf-btn { min-height: 38px; padding: 0 16px; margin-top: 12px; font: inherit; font-size: 0.88rem; font-weight: 700; border-radius: 10px; border: 1px solid var(--border-color-hover); background: transparent; color: var(--text-main); cursor: pointer; }
+.cf-btn--main { background: var(--blue-400); border-color: var(--blue-400); color: #042f2e; } html[data-theme="light"] .cf-btn--main { background: var(--blue-700); border-color: var(--blue-700); color: #fff; }
+.cf-zero { padding: 48px 24px; text-align: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; } .cf-zero h2 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; } .cf-zero p { margin: 0 auto; max-width: 56ch; font-size: 0.92rem; line-height: 1.6; color: var(--text-muted); }
+.cf-zero-i { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; } .cf-zero-i span { display: inline-flex; padding: 10px; border-radius: 12px; background: var(--cf-soft); color: var(--cf-ink); }
+.cf-load { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 60px 0; color: var(--text-muted); } .cf-load span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-color-hover); border-top-color: var(--blue-400); animation: cf-spin .8s linear infinite; } @keyframes cf-spin { to { transform: rotate(360deg); } }
+#cf-tip { position: fixed; z-index: 9999; pointer-events: none; max-width: 280px; padding: 9px 12px; border-radius: 9px; background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-color-hover); box-shadow: 0 6px 18px rgba(0,0,0,.22); font: 500 0.8rem/1.5 var(--font-sans); }
+#cf-tip[hidden] { display: none; } .cf-tip-h { color: var(--text-muted); } #cf-tip b { margin-right: 6px; font-weight: 800; } #cf-tip i { display: inline-block; width: 12px; height: 3px; margin: 0 7px 3px 0; border-radius: 2px; background: var(--cf); }
+
+@media (max-width: 1100px) { .cf-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cf-rates { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cf-rate { border-left: 0; } .cf-six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cf-grid2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+    .cf-lv { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 6px; text-align: center; min-height: 78px; } .cf-lv small { font-size: 0.72rem; line-height: 1.25; }
+    .cf-ask-b { gap: 8px; } .cf-kpis, .cf-rates, .cf-rates--s, .cf-six { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cf-rate, .cf-rates--s .cf-rate:first-child { padding: 12px 14px; }
+    .cf-card, .cf-report { padding: 16px; } .cf-filters .cf-f { flex: 1 1 140px; } .cf-f select, .cf-f input { width: 100%; max-width: none; }
+    .cf-prog li { grid-template-columns: minmax(0, 1fr) auto; } .cf-prog-s { grid-column: 1 / -1; }
+    .cf-qi summary { flex-direction: column; align-items: flex-start; } .cf-quizzes li { grid-template-columns: minmax(0, 1fr) 4em; } .cf-quizzes .cf-stack { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .cf-lv, .cf-cell { transition: none; } .cf-load span { animation-duration: 3s; } }
+
+/* questions still ahead of the first open one */
+.rd-prac-dot:disabled, .ap-player [data-act="go"]:disabled { opacity: 0.45; cursor: not-allowed; }
+[data-cf-ask] { scroll-margin-bottom: 14px; }
+/* inside a review item or an ACCA answer box the line has no box of its own */
+.rd-prac-ritem .cf-verdict, .ap-root .cf-verdict { padding: 0 0 10px; margin: 0 0 10px !important; }
+.ap-root .ap-rv .cf-verdict { margin-top: 8px !important; }
+.cq .cf-report .cf-hint { margin-top: 10px; } .cq .cf-report .cf-ins { margin-top: 14px; padding: 14px 0 0; } .cq .cf-chips { margin: 12px 0 16px; }
+@media (max-width: 1023px) { [data-cf-ask] { scroll-margin-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+@media (max-width: 640px) {
+    /* each table row becomes a block with its own labels */
+    .cf-table, .cf-table tbody { display: block; } .cf-table thead { display: none; }
+    .cf-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; padding: 14px 0; border-top: 1px solid var(--border-color); }
+    .cf-table tbody tr:first-child { border-top: 0; padding-top: 4px; }
+    .cf-table tbody th, .cf-table td, .cf-sixt td:nth-child(2) { border: 0; padding: 0; min-width: 0; min-height: 0; }
+    .cf-table tbody th, .cf-table .cf-td-stack, .cf-sixt td:nth-child(2), .cf-sixt td:nth-child(n + 6) { grid-column: 1 / -1; }
+    .cf-table td { text-align: left; } .cf-table td[data-l]::before { content: attr(data-l) ": "; color: var(--text-muted); font-size: 0.8rem; }
+    .cf-sixt td:nth-child(2)::before { content: none; }
+}
+</style>
 <style data-redesign="rd-zcustom-quiz.css">
 /* ==========================================================================
    rd-zcustom-quiz.css — Custom Quiz Builder (Practice Centre).
@@ -10675,6 +10862,17 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
                     </div>
                     <span>Evaluation</span>
                 </div>
+                <div class="nav-item" onclick="switchView('confidence', this)">
+                    <div class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 17a8 8 0 1 1 16 0" />
+                            <path d="M12 17l4-5" />
+                            <path d="M3 20h18" />
+                        </svg>
+                    </div>
+                    <span>Confidence</span>
+                </div>
                 <div class="nav-item" data-view="achievements" onclick="switchView('achievements', this)">
                     <div class="nav-icon">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -11772,6 +11970,12 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
 
                 <!-- VIEW 7: QUICK REVISION -->
                 <!-- VIEW 7: ACHIEVEMENT CENTRE -->
+                <!-- Confidence Analytics: drawn by rd-zconfidence.js from the student's own finished quizzes -->
+                <section id="view-confidence" class="view-section">
+                    <div class="section-title"><span>Confidence Analytics</span></div>
+                    <div id="cf-root"></div>
+                </section>
+
                 <section id="view-achievements" class="view-section">
                     <div id="achievements-root"></div>
                 </section>
@@ -19541,6 +19745,9 @@ function mockSectionBGrade() {
                     questions: qList,
                     currentIndex: 0,
                     userAnswers: new Array(qList.length).fill(null),
+                    submittedInSession: {},
+                    confidence: {},
+                    attemptId: 'qz-' + subjectId + '-' + chapterId + '-' + Date.now().toString(36),
                     submitted: false,
                     startedAt: new Date().toISOString()
                 };
@@ -19548,10 +19755,91 @@ function mockSectionBGrade() {
                 renderQuizPlayer();
             }
 
+            /* ---- confidence check (rd-zconfidence.js): an answer is marked only
+               after the student says Pakka, Shak or Tukka ---- */
+            function practiceQuizFrontier() {
+                const S = currentQuizState;
+                const i = S.questions.findIndex(function (q, k) { return !(S.submittedInSession || {})[k]; });
+                return i === -1 ? S.questions.length : i;
+            }
+            /* The quiz so far as one attempt record. */
+            function practiceQuizAttempt() {
+                const S = currentQuizState, subj = mmSubjectsList.find(function (s) { return s.id === S.subjectId; });
+                const rows = [];
+                S.questions.forEach(function (q, i) {
+                    if (!(S.submittedInSession || {})[i] || !(S.confidence || {})[i]) return;
+                    const a = S.userAnswers[i];
+                    const ok = Array.isArray(q.correct) && Array.isArray(a)
+                        ? (q.correct.length === a.length && q.correct.every(function (v) { return a.indexOf(v) !== -1; }))
+                        : a === q.correct;
+                    rows.push([q.id || (S.chapterId + '-q' + (i + 1)), S.chapterId, a, q.correct, S.confidence[i], ok ? 1 : 0]);
+                });
+                return {
+                    id: S.attemptId, type: 'chapter', sid: S.subjectId, ch: S.chapterId,
+                    lab: (subj ? subj.code : S.subjectId) + ' Chapter ' + S.chapterNumber,
+                    at: S.startedAt, fin: new Date().toISOString(), st: 'completed',
+                    n: S.questions.length, skip: S.questions.length - rows.length, q: rows
+                };
+            }
+            function savePracticeQuiz() {
+                const S = currentQuizState;
+                if (!window.pbConfidence || !S || S.finished || !S.attemptId) return;
+                if (!S.userAnswers.some(function (a) { return a !== null && a !== undefined; })) return;
+                window.pbConfidence.active('chapter', {
+                    att: practiceQuizAttempt(),
+                    state: {
+                        subjectId: S.subjectId, chapterId: S.chapterId, chapterTitle: S.chapterTitle, chapterNumber: S.chapterNumber,
+                        ids: S.questions.map(function (q) { return q.id; }), currentIndex: S.currentIndex, userAnswers: S.userAnswers,
+                        submittedInSession: S.submittedInSession || {}, confidence: S.confidence || {}, attemptId: S.attemptId,
+                        spent: Date.now() - new Date(S.startedAt).getTime()
+                    }
+                });
+            }
+            /* Back to an unfinished quiz after a refresh or a visit elsewhere. */
+            function resumePracticeQuiz() {
+                const v = window.pbConfidence && window.pbConfidence.active('chapter');
+                if (!v) return false;
+                const s = v.state;
+                if (!planAllowsSubject(s.subjectId)) { showPlanLock('this chapter'); return false; }
+                const bank = (practiceDataStore[s.subjectId] || {})[s.chapterId] || [];
+                const byId = {};
+                bank.forEach(function (q) { byId[q.id] = q; });
+                if (!bank.length) return false;                    /* bank still loading */
+                if (s.ids.some(function (id) { return !byId[id]; })) {   /* a question was withdrawn since */
+                    window.pbConfidence.drop('chapter');
+                    renderPracticeChapterGrid(s.subjectId);
+                    return false;
+                }
+                currentQuizState = Object.assign({}, s, {
+                    questions: s.ids.map(function (id) { return byId[id]; }),
+                    submitted: false,
+                    startedAt: new Date(Date.now() - (s.spent || 0)).toISOString()
+                });
+                renderQuizPlayer();
+                return true;
+            }
+            function setQuizConfidence(level) {
+                const S = currentQuizState;
+                if (!S || S.finished || !window.pbConfidence || !window.pbConfidence.LEVELS[level]) return;
+                const i = S.currentIndex, q = S.questions[i], a = S.userAnswers[i];
+                if (!S.submittedInSession) S.submittedInSession = {};
+                if (S.submittedInSession[i]) return;               /* marked: the answer is on screen now */
+                if (Array.isArray(q.correct) || q.type === 'multiple' ? !(Array.isArray(a) && a.length === 2) : (a === null || a === undefined)) return;
+                (S.confidence = S.confidence || {})[i] = level;
+                S.submittedInSession[i] = true;
+                renderQuizPlayer();
+            }
+            function finishPracticeEarly() {
+                const left = currentQuizState ? currentQuizState.questions.length - Object.keys(currentQuizState.submittedInSession || {}).length : 0;
+                if (left && !confirm('Finish this set now?\n' + left + ' question' + (left === 1 ? '' : 's') + ' will count as skipped.')) return;
+                finishQuizSession();
+            }
+
             function renderQuizPlayer() {
                 /* ACCA MULTI-SELECT UPGRADE */
                 const container = document.getElementById('practice-main-container');
                 if (!container || !currentQuizState) return;
+                savePracticeQuiz();
 
                 const q = currentQuizState.questions[currentQuizState.currentIndex];
                 const total = currentQuizState.questions.length;
@@ -19561,7 +19849,7 @@ function mockSectionBGrade() {
                 const isMulti = q.type === 'multiple' || Array.isArray(q.correct);
                 const isTF = q.type === 'true_false';
                 if (!currentQuizState.submittedInSession) currentQuizState.submittedInSession = {};
-                const isSubmitted = currentQuizState.submittedInSession[currentQuizState.currentIndex] || (currentAns !== null && !isMulti);
+                const isSubmitted = currentQuizState.submittedInSession[currentQuizState.currentIndex] || (!window.pbConfidence && currentAns !== null && !isMulti);
 
                 const multiSelections = Array.isArray(currentAns) ? currentAns : [];
 
@@ -19677,7 +19965,8 @@ function mockSectionBGrade() {
                 if (!currentQuizState) return;
                 const q = currentQuizState.questions[currentQuizState.currentIndex];
                 if (!q || optionIdx < 0 || optionIdx >= q.options.length) return;
-                if (currentQuizState.userAnswers[currentQuizState.currentIndex] !== null) return;
+                if (window.pbConfidence ? (currentQuizState.submittedInSession || {})[currentQuizState.currentIndex]
+                    : currentQuizState.userAnswers[currentQuizState.currentIndex] !== null) return;
                 currentQuizState.userAnswers[currentQuizState.currentIndex] = optionIdx;
                 renderQuizPlayer();
             }
@@ -19705,6 +19994,7 @@ function mockSectionBGrade() {
                 if (!currentQuizState) return;
                 const cur = currentQuizState.userAnswers[currentQuizState.currentIndex];
                 if (!Array.isArray(cur) || cur.length !== 2) return;
+                if (window.pbConfidence) return;                   /* marked by setQuizConfidence() */
                 if (!currentQuizState.submittedInSession) currentQuizState.submittedInSession = {};
                 currentQuizState.submittedInSession[currentQuizState.currentIndex] = true;
                 renderQuizPlayer();
@@ -19714,14 +20004,22 @@ function mockSectionBGrade() {
                 if (!currentQuizState) return;
                 const next = currentQuizState.currentIndex + (direction > 0 ? 1 : -1);
                 if (next < 0 || next >= currentQuizState.questions.length) return;
+                if (window.pbConfidence && next > practiceQuizFrontier()) return;
                 currentQuizState.currentIndex = next;
                 renderQuizPlayer();
             }
             
             function finishQuizSession() {
-                if (!currentQuizState) return;
+                if (!currentQuizState || currentQuizState.finished) return;
                 const container = document.getElementById('practice-main-container');
                 if (!container) return;
+                currentQuizState.finished = true;                  /* a second click must not record it twice */
+                if (window.pbConfidence) {
+                    /* an option touched but never confirmed counts as skipped */
+                    currentQuizState.userAnswers = currentQuizState.userAnswers.map(function (a, i) {
+                        return (currentQuizState.submittedInSession || {})[i] ? a : null;
+                    });
+                }
 
                 let correctCount = 0;
                 currentQuizState.questions.forEach((q, i) => {
@@ -19759,7 +20057,8 @@ function mockSectionBGrade() {
                             awarded: ok ? 1 : 0,
                             maxMarks: 1,
                             percent: ok ? 100 : 0,
-                            answered: answered
+                            answered: answered,
+                            confidence: (qz.confidence || {})[i] || null
                         };
                     });
                     /* Snapshot every WRONG question - the text, both answer keys
@@ -19789,9 +20088,19 @@ function mockSectionBGrade() {
                         });
                         return acc;
                     }, []);
+                    /* Right, but by Tukka: the Mistake Book keeps these as LUCKY_GUESS. */
+                    const markedLucky = qz.questions.reduce(function (acc, q, i) {
+                        if ((qz.confidence || {})[i] !== 'T' || !markedResults[i].awarded) return acc;
+                        acc.push({
+                            qid: markedResults[i].questionId, subjectId: qz.subjectId, chapter: qz.chapterId, qText: q.qText || q.question || '',
+                            options: (q.options || []).slice(), chosen: qz.userAnswers[i], correct: q.correct,
+                            working: q.working || q.explanation || '', at: new Date().toISOString(), source: 'Chapter quiz'
+                        });
+                        return acc;
+                    }, []);
                     practiceCentrePersistSession({
                         version: 'quiz-1',
-                        sessionId: 'qz-' + qz.subjectId + '-' + qz.chapterId + '-' + Date.now().toString(36),
+                        sessionId: qz.attemptId || ('qz-' + qz.subjectId + '-' + qz.chapterId + '-' + Date.now().toString(36)),
                         subjectId: qz.subjectId,
                         label: (activeSubject ? activeSubject.code : qz.subjectId) +
                             ' - Chapter ' + qz.chapterNumber + ' quiz',
@@ -19810,8 +20119,13 @@ function mockSectionBGrade() {
                         }),
                         results: markedResults,
                         wrong: markedWrong,
+                        lucky: markedLucky,
                         totals: { questions: nQ, awarded: correctCount, marks: nQ }
                     });
+                    if (window.pbConfidence) {
+                        window.pbConfidence.active('chapter', null);
+                        qz.record = window.pbConfidence.commit(practiceQuizAttempt());
+                    }
                     if (typeof renderRealStats === 'function') renderRealStats();
                 } catch (recErr) { /* never let recording block the results screen */ }
 
@@ -20848,6 +21162,7 @@ const VIEW_META = {
     practice: { title: 'Practice Centre', crumb: 'Practice' },
     mockexams: { title: 'Mock Exams', crumb: 'Mock Exams' },
     evaluation: { title: 'Evaluation', crumb: 'Evaluation' },
+    confidence: { title: 'Confidence Analytics', crumb: 'Confidence Analytics' },
     achievements: { title: 'Achievement Centre', crumb: 'Achievement Centre' },
     revision: { title: 'Formula Bank', crumb: 'Formula Bank' },
     mistakes: { title: 'Mistake Bank', crumb: 'Mistake Bank' },
@@ -22924,12 +23239,27 @@ function isOptionMatch(target, idx) {
 function practiceObjectiveMistakes(includeResolved) {
     const byKey = {};
     const resolvedMap = getResolvedMistakesMap();
+    const CF = window.pbConfidence || null;
 
     function record(entry, isCorrect, whenMs) {
         if (!entry || !entry.qid) return;
         const key = (entry.subjectId || '') + '::' + entry.qid;
+        /* With a confidence level, what enters by itself is: Pakka + wrong,
+           Shak + wrong, Tukka + right. Without one (mocks, older quizzes) the
+           rule is unchanged: every wrong answer. */
+        const cls = CF && entry.confidence ? CF.classify(entry.confidence, isCorrect) : null;
+        if (cls === 'TC') isCorrect = false;
+        if (cls === 'TW') {      /* never enters by itself, but updates a card already there */
+            const had = byKey[key];
+            if (had && !had.resolved) {
+                had.chosen = entry.chosen === undefined ? null : entry.chosen;
+                had.confidence = entry.confidence; had.at = entry.at || had.at; had._ts = whenMs || had._ts;
+            }
+            return;
+        }
         if (isCorrect) {
-            delete byKey[key];
+            if (includeResolved && byKey[key] && byKey[key].confTag) { byKey[key].resolved = true; byKey[key].autoResolved = true; }
+            else delete byKey[key];
             return;
         }
         const resolvedAt = resolvedMap[key];
@@ -22952,6 +23282,9 @@ function practiceObjectiveMistakes(includeResolved) {
                 working: entry.working || '',
                 at: entry.at || '',
                 source: entry.source || '',
+                confidence: entry.confidence || null,
+                confClass: cls,
+                confTag: cls ? CF.CLASSES[cls].tag : '',
                 resolved: isResolved,
                 _ts: whenMs || 0
             };
@@ -22965,6 +23298,26 @@ function practiceObjectiveMistakes(includeResolved) {
         const parsed = JSON.parse(localStorage.getItem('pc_sessions') || '[]');
         if (Array.isArray(parsed)) sessions = parsed;
     } catch (e) { sessions = []; }
+    /* pc_sessions keeps the latest 50; the confidence record keeps every quiz,
+       so mistakes from older ones stay in the book. */
+    if (CF) {
+        const kept = {};
+        sessions.forEach(function (s) { if (s) kept[s.sessionId] = 1; });
+        CF.completed().forEach(function (a) {
+            if (kept[a.id] || a.type === 'acca') return;
+            const box = (typeof practiceDataStore !== 'undefined' && practiceDataStore[a.sid]) || {}, snap = [];
+            a.q.forEach(function (x) {
+                const q = (box[x[1]] || []).filter(function (z) { return z.id === x[0]; })[0];
+                if (q) snap.push({ qid: x[0], subjectId: a.sid, chapter: x[1], qText: q.qText || q.question || '', options: q.options || [], chosen: x[2], correct: q.correct, working: q.working || q.explanation || '', source: a.type === 'custom' ? 'Custom quiz' : 'Chapter quiz' });
+            });
+            sessions.push({
+                sessionId: a.id, subjectId: a.sid, startedAt: a.at, finishedAt: a.fin,
+                questions: a.q.map(function (x) { return { id: x[0], subjectId: a.sid, chapter: x[1] }; }),
+                results: a.q.map(function (x) { return { questionId: x[0], awarded: x[5], maxMarks: 1, confidence: x[4] }; }),
+                wrong: snap
+            });
+        });
+    }
     sessions.sort(function (a, b) {
         return evalDateValue(a && (a.finishedAt || a.startedAt))
             - evalDateValue(b && (b.finishedAt || b.startedAt));
@@ -22975,7 +23328,7 @@ function practiceObjectiveMistakes(includeResolved) {
         const byId = {};
         (s.questions || []).forEach(function (q) { if (q && q.id) byId[q.id] = q; });
         const wrongById = {};
-        (s.wrong || []).forEach(function (w) { if (w && w.qid) wrongById[w.qid] = w; });
+        (s.wrong || []).concat(s.lucky || []).forEach(function (w) { if (w && w.qid) wrongById[w.qid] = w; });
         const longForm = s.mode === 'LONGFORM_QUIZ';
         (s.results || []).forEach(function (r) {
             if (!r) return;
@@ -22994,6 +23347,7 @@ function practiceObjectiveMistakes(includeResolved) {
                 correct: detail.correct,
                 correctText: detail.correctText || '',
                 working: detail.working || '',
+                confidence: r.confidence || null,
                 at: s.finishedAt || s.startedAt || '',
                 source: detail.source
                     || (s.mode === 'MOCK_EXAM' ? 'Mock exam' : 'Chapter quiz')
@@ -23354,7 +23708,7 @@ function renderMistakesView() {
         }).join('') : '';
 
         const yourLine = isOption
-            ? '<span style="color:var(--rose-500); font-weight:700;">Your answer: ' + mmEsc(formatAnsLabel(it.chosen)) + '</span>'
+            ? '<span style="color:var(' + (it.confClass === 'TC' ? '--emerald-400' : '--rose-500') + '); font-weight:700;">Your answer: ' + mmEsc(formatAnsLabel(it.chosen)) + '</span>'
             : (it.typed
                 ? '<span style="color:var(--rose-500); font-weight:700;">You entered: ' + mmEsc(it.typed) + '</span>'
                 : '<span style="color:var(--rose-500); font-weight:700;">Left blank</span>');
@@ -23376,6 +23730,7 @@ function renderMistakesView() {
             '</span>' +
             '</div>' +
             '</div>' +
+            (window.pbConfidence ? window.pbConfidence.mistakeMeta(it) : '') +
             '<p style="margin:10px 0; color:var(--text-main); font-weight:600; line-height:1.5;">' + (it.qText || '') + '</p>' +
             _stemGraphHtml +
             (isOption ? '<div style="display:flex; flex-direction:column; gap:4px; margin-bottom:10px;">' + opts + '</div>' : '') +
@@ -23386,7 +23741,7 @@ function renderMistakesView() {
                 '<button type="button" class="btn btn-outline" style="padding:5px 12px; font-size:0.8rem;" onclick="resolveMistakeItem(\'' + it.key + '\')">Mark Understood</button>' +
                 '<button type="button" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem;" onclick="startMistakeReAttempt(\'' + it.key + '\')">Re-Attempt</button>'
             ) : (
-                '<button type="button" class="btn btn-outline" style="padding:5px 12px; font-size:0.8rem;" onclick="unresolveMistakeItem(\'' + it.key + '\')">Move to Unresolved</button>'
+                (it.autoResolved ? '<span class="badge badge-green">You later answered this correctly</span>' : '<button type="button" class="btn btn-outline" style="padding:5px 12px; font-size:0.8rem;" onclick="unresolveMistakeItem(\'' + it.key + '\')">Move to Unresolved</button>')
             )) +
             '</div>' +
             '</div>';
@@ -27796,7 +28151,8 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
     }
 
     /* ------------------------------------------------------------ recording */
-    function record(sid, q, a, ok, marks, secs) {
+    function record(sid, q, a, ok, marks, secs, conf) {
+        var CF = window.pbConfidence, cls = CF && conf ? CF.classify(conf, ok) : null;
         var t = nowIso();
         var r = store.att[q.id] || { n: 0, c: 0 };
         r.n += 1; r.c += ok ? 1 : 0; r.ok = ok; r.last = t; r.sid = sid; r.ch = q.ch; r.tp = q.tp; r.l = q.l;
@@ -27804,7 +28160,14 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         store.log.push({ aid: q.id + '@' + t, q: q.id, ans: a, ok: ok, mk: marks, at: t, t: Math.round(secs || 0) });
         if (store.log.length > 400) store.log = store.log.slice(-400);
         var m = store.mb[q.id];
-        if (!ok) {
+        /* With a confidence level only Pakka + wrong, Shak + wrong and Tukka + right enter by themselves. */
+        if (cls === 'TC') {
+            m = m || { sid: sid, ch: q.ch, tp: q.tp, cnt: 0, first: t, hist: [] };
+            m.lucky = (m.lucky || 0) + 1; m.last = t; m.res = false; m.resAt = null;
+            if (!m.cnt) { m.wrong = a; m.cor = q.a; }
+            m.hist = (m.hist || []).concat([1]).slice(-6);
+            store.mb[q.id] = m;
+        } else if (!ok && !(cls === 'TW' && !m)) {
             m = m || { sid: sid, ch: q.ch, tp: q.tp, cnt: 0, first: t, hist: [] };
             m.cnt += 1; m.wrong = a; m.cor = q.a; m.last = t; m.res = false; m.resAt = null;
             m.hist = (m.hist || []).concat([0]).slice(-6);
@@ -27815,7 +28178,59 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             m.reok = (m.reok || 0) + 1;
             store.mb[q.id] = m;
         }
+        if (cls && store.mb[q.id]) {
+            store.mb[q.id].conf = conf;
+            if (CF.CLASSES[cls].tag) store.mb[q.id].cls = cls;
+        }
     }
+
+    /* ------------------------------------------------------------ confidence check */
+    function asks() { return !!(window.pbConfidence && S && !S.exam); }     /* the exam simulation is a mock: no confidence there */
+    function ready(q, a) {      /* complete enough to be judged */
+        if (!answered(q, a)) return false;
+        if (q.t === 'mr') return a.length === (q.sel || q.a.length);
+        if (q.t === 'match') return q.pl.every(function (x, i) { return a[i] != null && a[i] !== ''; });
+        if (q.t === 'num') return !isNaN(parseNum(a));
+        return true;
+    }
+    function settled(it) { return ready(qById(S.sid, it.id), it.ans) && !!it.conf; }
+    function frontier() { for (var i = 0; i < S.items.length; i++) if (!settled(S.items[i])) return i; return S.items.length; }
+    function attempt(st) {
+        var rows = [], no = 0;
+        S.items.forEach(function (it) {
+            var q = qById(S.sid, it.id);
+            if (!q || !answered(q, it.ans)) return;
+            if (!it.conf) { no++; return; }
+            rows.push([q.id, q.ch, it.ans, q.a === undefined ? null : q.a, it.conf, isCorrect(q, it.ans) ? 1 : 0]);
+        });
+        return { id: S.id, type: 'acca', sid: S.sid, ch: S.cid, lab: subjCode(S.sid) + ' ' + S.label, at: new Date(S.started).toISOString(), fin: nowIso(), st: st, n: S.items.length, skip: S.items.length - rows.length - no, noconf: no, q: rows };
+    }
+    function keep() {
+        if (!asks() || S.done || !S.items.some(function (it) { return it.ans != null; })) return;
+        window.pbConfidence.active('acca', { state: { S: S, spent: Date.now() - S.started }, att: attempt('abandoned') });
+    }
+    function resume() {
+        var v = window.pbConfidence && window.pbConfidence.active('acca');
+        if (!v || !allowed(v.att.sid)) return;
+        loadPack(v.att.sid).then(function () {
+            var s = v.state.S;
+            if (s.items.some(function (it) { return !qById(s.sid, it.id); })) { window.pbConfidence.drop('acca'); return; }
+            if (typeof currentPracticeSubjectId !== 'undefined' && currentPracticeSubjectId !== s.sid && typeof switchPracticeSubject === 'function') switchPracticeSubject(s.sid);
+            S = s; S.enterAt = Date.now();
+            if (!S.limit) S.started = Date.now() - (v.state.spent || 0);     /* a timed set keeps its own clock */
+            ui.sid = S.sid; ui.view = 'player';
+            render(); startTick();
+        }).catch(function (e) { toast(e.message || String(e)); });
+    }
+    function setConf(l) {
+        var it = S && !S.done && S.items[S.i], q = it && qById(S.sid, it.id);
+        if (!q || !asks() || it.checked || !ready(q, it.ans)) return;
+        it.conf = l;
+        if (S.feedback === 'tutor') it.checked = true;
+        render();
+    }
+    /* any change of answer asks for the confidence again */
+    function changed(it) { if (asks()) it.conf = null; }
 
     /* ------------------------------------------------------------ stats */
     function subjStats(sid) {
@@ -28006,14 +28421,19 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
                 var b = res[p[0]][p[1]] = res[p[0]][p[1]] || { n: 0, c: 0 };
                 b.n++; if (ok) b.c++;
             });
-            res.items.push({ q: q.id, ok: ok, ans: it.ans, skip: !ans, mk: ok ? it.marks : 0, max: it.marks, t: Math.round(it.secs) });
-            if (ans || S.exam) record(S.sid, q, it.ans, ok, ok ? it.marks : 0, it.secs);
+            res.items.push({ q: q.id, ok: ok, ans: it.ans, conf: it.conf || null, skip: !ans, mk: ok ? it.marks : 0, max: it.marks, t: Math.round(it.secs) });
+            if (ans || S.exam) record(S.sid, q, it.ans, ok, ok ? it.marks : 0, it.secs, S.exam ? null : it.conf);
         });
         store.ses.push({ id: res.id, at: res.at, sid: res.sid, cid: res.cid, mode: res.mode, label: res.label, n: res.n,
                          cor: res.cor, marks: res.marks, max: res.max, secs: res.secs });
         if (store.ses.length > 40) store.ses = store.ses.slice(-40);
         save();
         lastResult = { res: res, session: S };
+        ui.confCat = null;
+        if (asks()) {
+            window.pbConfidence.active('acca', null);
+            lastResult.record = window.pbConfidence.commit(attempt('completed'));
+        }
         try { if (typeof window !== 'undefined' && typeof CustomEvent === 'function') window.dispatchEvent(new CustomEvent('pb:acca-finished', { detail: { res: res } })); } catch (e) {}
         ui.view = 'result';
         render();
@@ -28036,6 +28456,8 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             root.addEventListener('input', onInput);
         }
         var html = '';
+        keep();
+        if (window.pbConfidence && ui.view !== 'player') window.pbConfidence.setClosed();
         try {
             if (ui.view === 'player' && S) html = viewPlayer();
             else if (ui.view === 'result' && lastResult) html = viewResult();
@@ -28077,6 +28499,7 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             ['Chapters', chs.length], ['Questions', total], ['Attempted', st.att], ['Correct', st.cor],
             ['Incorrect', st.wrong, 'is-bad'], ['Accuracy', st.att ? st.acc + '%' : '–', 'is-good']
         ]);
+        if (window.pbConfidence) html += window.pbConfidence.resumeCard('acca', sid);
         html += '<div class="ap-step">Practice modes</div><div class="ap-modes">' +
             modeBtn('mixed', 'Mixed practice', 'Random questions from every chapter', total) +
             modeBtn('difficult', 'Difficult questions', 'Challenging exam-level questions only', chs.reduce(function (a, c) { return a + c.C; }, 0)) +
@@ -28154,6 +28577,7 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         if (!q) return '<div class="ap-card">Question not found.</div>';
         var tutor = S.feedback === 'tutor' && !S.exam;
         var showFb = tutor && it.checked;
+        var ask = asks(), front = ask ? frontier() : S.items.length, open = !ask || front > S.i;
         var html = '<div class="ap-player' + (S.exam ? ' is-exam' : '') + '">';
         html += '<header class="ap-phead"><div><div class="ap-kicker">' + esc(subjCode(S.sid)) + ' · ' + esc(S.label) + '</div>' +
             '<b>Question ' + (S.i + 1) + ' of ' + S.items.length + '</b>' + (it.part ? ' <span class="ap-muted">' + esc(it.part) + '</span>' : '') + '</div>' +
@@ -28167,20 +28591,21 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             if (qq && answered(qq, x.ans)) cls += ' is-ans';
             if (x.flag) cls += ' is-flag';
             if (tutor && x.checked && qq) cls += isCorrect(qq, x.ans) ? ' is-ok' : ' is-bad';
-            return '<button type="button" class="' + cls + '" data-act="go" data-i="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + '</button>';
+            return '<button type="button" class="' + cls + '" data-act="go" data-i="' + i + '"' + (i > front ? ' disabled title="Answer the questions before this one first"' : '') + ' aria-label="Question ' + (i + 1) + '">' + (i + 1) + '</button>';
         }).join('') + '</div>';
         html += '<article class="ap-q">';
         if (q.sc) html += '<div class="ap-scenario">' + para(q.sc) + '</div>';
         html += '<p class="ap-qtext">' + para(q.q) + '</p>';
         html += inputs(q, it, showFb);
+        if (ask && !showFb) html += window.pbConfidence.panel('acca', ready(q, it.ans), it.conf);
         html += '</article>';
         if (showFb) html += feedbackHtml(q, it.ans, it);
         html += '<footer class="ap-pfoot">' +
             '<button type="button" class="ap-btn" data-act="prev"' + (S.i === 0 ? ' disabled' : '') + '>&larr; Previous</button>' +
             '<button type="button" class="ap-btn' + (it.flag ? ' is-on' : '') + '" data-act="flag">' + (it.flag ? '⚑ Marked for review' : '⚐ Mark for review') + '</button>' +
             '<button type="button" class="ap-btn" data-act="bookmark">' + (store.bm[q.id] ? '★ Bookmarked' : '☆ Bookmark') + '</button>' +
-            (tutor && !it.checked ? '<button type="button" class="ap-btn ap-primary" data-act="check"' + (answered(q, it.ans) ? '' : ' disabled') + '>Check answer</button>' : '') +
-            (S.i < S.items.length - 1 ? '<button type="button" class="ap-btn ' + (tutor && !it.checked ? '' : 'ap-primary') + '" data-act="next">Save &amp; next &rarr;</button>' : '') +
+            (tutor && !ask && !it.checked ? '<button type="button" class="ap-btn ap-primary" data-act="check"' + (answered(q, it.ans) ? '' : ' disabled') + '>Check answer</button>' : '') +
+            (S.i < S.items.length - 1 ? '<button type="button" class="ap-btn ' + (tutor && !it.checked ? '' : 'ap-primary') + '" data-act="next"' + (open ? '' : ' disabled') + '>Save &amp; next &rarr;</button>' : '') +
             '<button type="button" class="ap-btn ap-submit" data-act="submit">Submit ' + (S.exam ? 'exam' : 'practice') + '</button>' +
             '</footer>';
         if (S.exam && S.note) html += '<p class="ap-note">' + esc(S.note) + '</p>';
@@ -28232,6 +28657,7 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         var ok = isCorrect(q, a), ans = answered(q, a);
         var h = '<div class="ap-fb ' + (ok ? 'is-ok' : 'is-bad') + '">';
         h += '<div class="ap-fb-head">' + (ok ? '✔ Correct' : (ans ? '✖ Incorrect' : '— Not answered')) + '</div>';
+        if (window.pbConfidence && it && it.conf) h += window.pbConfidence.verdict(it.conf, ok);
         if (!ok) h += '<p><b>Your answer:</b> ' + esc(answerText(q, a)) + '</p>';
         h += '<p><b>Correct answer:</b> ' + esc(correctText(q)) + '</p>';
         h += solutionHtml(q, a, !ok && ans);
@@ -28269,6 +28695,8 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             '<div class="ap-score ' + (pass ? 'is-good' : 'is-bad') + '"><b>' + pct(r.marks, r.max) + '%</b><span>' + r.marks + ' / ' + r.max + ' marks</span></div></section>';
         html += statTiles([['Questions', r.n], ['Correct', r.cor, 'is-good'], ['Incorrect', r.wrong, 'is-bad'], ['Unanswered', r.skip],
                            ['Accuracy', pct(r.cor, r.cor + r.wrong) + '%'], ['Time', fmtTime(r.secs)]]);
+        var CF = lastResult.record ? window.pbConfidence : null;
+        if (CF) html += CF.report(lastResult.record, ui.confCat);
         var tbl = function (title, obj, label) {
             var keys = Object.keys(obj);
             if (!keys.length) return '';
@@ -28294,14 +28722,15 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         html += '<div class="ap-actions"><button type="button" class="ap-btn ap-primary" data-act="retry-wrong"' + (r.wrong + r.skip ? '' : ' disabled') + '>Re-attempt incorrect &amp; unanswered</button>' +
             '<button type="button" class="ap-btn" data-act="mode" data-mode="mistakes">Open Mistake Bank</button>' +
             '<button type="button" class="ap-btn" data-act="home">Back to dashboard</button></div>';
-        html += '<div class="ap-step">Detailed review</div><div class="ap-review">' + r.items.map(function (x, i) {
+        html += '<div class="ap-step">Detailed review</div>' + (CF ? CF.catChips(lastResult.record, ui.confCat) : '') + '<div class="ap-review">' + r.items.map(function (x, i) {
             var q = qById(sid, x.q);
-            if (!q) return '';
+            if (!q || (CF && ui.confCat && (x.skip || CF.classify(x.conf, x.ok) !== ui.confCat))) return '';
             var st = x.skip ? 'skip' : (x.ok ? 'ok' : 'bad');
             return '<details class="ap-rv is-' + st + '"' + (st === 'bad' ? ' open' : '') + '><summary><span class="ap-rvn">' + (i + 1) + '</span>' +
                 '<span class="ap-rvq">' + esc(q.q.length > 140 ? q.q.slice(0, 137) + '…' : q.q) + '</span>' +
-                '<span class="ap-pill lv-' + q.l + '">' + esc(LV[q.l]) + '</span><span class="ap-rvs">' + (st === 'ok' ? '✔' : st === 'bad' ? '✖' : '—') + ' ' + x.mk + '/' + x.max + '</span></summary>' +
+                (CF && x.conf ? CF.chip(x.conf) : '') + '<span class="ap-pill lv-' + q.l + '">' + esc(LV[q.l]) + '</span><span class="ap-rvs">' + (st === 'ok' ? '✔' : st === 'bad' ? '✖' : '—') + ' ' + x.mk + '/' + x.max + '</span></summary>' +
                 (q.sc ? '<div class="ap-scenario">' + para(q.sc) + '</div>' : '') + '<p class="ap-qtext">' + para(q.q) + '</p>' +
+                (CF && !x.skip ? CF.verdict(x.conf, x.ok) : '') +
                 '<p><b>Your answer:</b> ' + esc(answerText(q, x.ans)) + '</p><p><b>Correct answer:</b> ' + esc(correctText(q)) + '</p>' +
                 '<p class="ap-muted ap-small">Time on question: ' + fmtTime(x.t) + '</p>' +
                 solutionHtml(q, x.ans, st === 'bad') + '</details>';
@@ -28318,7 +28747,7 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         var reOk = reTried.filter(function (x) { return x.m.hist[x.m.hist.length - 1] === 1; }).length;
         var html = crumb([['Mistake Bank']]);
         html += '<section class="ap-hero ap-hero-sm"><div><div class="ap-kicker">Mistake Bank</div><h2>Learn from every wrong answer</h2>' +
-            '<p>Every question you answer incorrectly is saved here with your answer, the correct answer and how many times you have missed it.</p></div></section>';
+            '<p>' + (window.pbConfidence ? 'Pakka or Shak answers that were wrong, and Tukka answers that came right by luck, are saved here with your answer and the correct one.' : 'Every question you answer incorrectly is saved here with your answer, the correct answer and how many times you have missed it.') + '</p></div></section>';
         html += statTiles([['Open mistakes', open.length, 'is-bad'], ['Resolved', resolved.length, 'is-good'],
                            ['Repeated (2+ times)', rows.filter(function (x) { return x.m.cnt >= 2 && !x.m.res; }).length],
                            ['Improvement on re-attempt', reTried.length ? pct(reOk, reTried.length) + '%' : '–']]);
@@ -28349,13 +28778,15 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         html += '<button type="button" class="ap-btn ap-primary" data-act="mb-practise"' + (practisable.length ? '' : ' disabled') + '>Practise these mistakes (' + practisable.length + ')</button></div>';
         html += list.length ? '<div class="ap-review">' + list.map(function (x) {
             var q = x.q, m = x.m;
-            return '<details class="ap-rv ' + (m.res ? 'is-ok' : 'is-bad') + '"><summary><span class="ap-rvn">×' + m.cnt + '</span><span class="ap-rvq">' + esc(q.q.length > 140 ? q.q.slice(0, 137) + '…' : q.q) + '</span>' +
+            return '<details class="ap-rv ' + (m.res ? 'is-ok' : 'is-bad') + '"><summary><span class="ap-rvn">' + (m.cnt ? '×' + m.cnt : '?') + '</span><span class="ap-rvq">' + esc(q.q.length > 140 ? q.q.slice(0, 137) + '…' : q.q) + '</span>' +
+                (m.cls && window.pbConfidence ? '<em class="cf-tag">' + esc(window.pbConfidence.CLASSES[m.cls].tag.replace('_', ' ')) + '</em>' : '') +
                 '<span class="ap-pill">' + esc(topicName(sid, q.ch, q.tp)) + '</span></summary>' +
                 (q.sc ? '<div class="ap-scenario">' + para(q.sc) + '</div>' : '') + '<p class="ap-qtext">' + para(q.q) + '</p>' +
-                '<p><b>Your last wrong answer:</b> ' + esc(answerText(q, m.wrong)) + '</p><p><b>Correct answer:</b> ' + esc(correctText(q)) + '</p>' +
+                (window.pbConfidence ? window.pbConfidence.mistakeMeta({ subjectId: sid, qid: q.id, confidence: m.conf }) : '') +
+                '<p><b>' + (m.cnt ? 'Your last wrong answer:' : 'Your answer (a lucky guess):') + '</b> ' + esc(answerText(q, m.wrong)) + '</p><p><b>Correct answer:</b> ' + esc(correctText(q)) + '</p>' +
                 '<p class="ap-muted ap-small">First missed ' + esc(String(m.first).slice(0, 10)) + ' · last activity ' + esc(String(m.last).slice(0, 10)) + ' · recent results ' +
                 (m.hist || []).map(function (h) { return h ? '✔' : '✖'; }).join(' ') + '</p>' +
-                solutionHtml(q, m.wrong, true) +
+                solutionHtml(q, m.wrong, !!m.cnt) +
                 '<div class="ap-actions">' + (m.res ? '<button type="button" class="ap-btn" data-act="mb-unresolve" data-q="' + esc(q.id) + '">Move back to open</button>'
                     : '<button type="button" class="ap-btn" data-act="mb-one" data-q="' + esc(q.id) + '">Re-attempt</button><button type="button" class="ap-btn" data-act="mb-resolve" data-q="' + esc(q.id) + '">Mark as resolved</button>') + '</div>' +
                 '</details>';
@@ -28365,13 +28796,18 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
 
     /* ------------------------------------------------------------ events */
     function onClick(e) {
+        var cat = e.target.closest('[data-cf-cat]');
+        if (cat && ui.view === 'result' && !cat.disabled) { cat = cat.getAttribute('data-cf-cat'); ui.confCat = ui.confCat === cat ? null : cat; render(); var rv = e.target.closest('.cf-report') ? root.querySelector('.ap-review') : null; if (rv && ui.confCat) rv.scrollIntoView({ block: 'start' }); return; }
         var b = e.target.closest('[data-act]');
         if (!b || !root.contains(b) || b.disabled) return;
         var act = b.getAttribute('data-act');
         var it = S && S.items[S.i];
         switch (act) {
             case 'home':
-                if (S && !S.done && ui.view === 'player' && !confirm('Leave this practice? Your answers so far will not be marked.')) return;
+                if (S && !S.done && ui.view === 'player') {
+                    if (!confirm('Leave this practice? Your answers so far will not be marked.')) return;
+                    if (asks()) window.pbConfidence.drop('acca');
+                }
                 S = null; clearInterval(tick); ui.view = 'subject'; render(); break;
             case 'chapter':
                 ui.cid = b.getAttribute('data-cid'); ui.view = 'chapter';
@@ -28391,11 +28827,12 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
                     if (k === -1) { if (a.length >= q.sel) a.shift(); a.push(o); } else a.splice(k, 1);
                     it.ans = a;
                 }
+                changed(it);
                 render(); break;
             }
             case 'up': case 'down': {
                 var cur = (it.ans || it.start).slice(), kk = Number(b.getAttribute('data-k')), j = act === 'up' ? kk - 1 : kk + 1;
-                var t = cur[kk]; cur[kk] = cur[j]; cur[j] = t; it.ans = cur; render(); break;
+                var t = cur[kk]; cur[kk] = cur[j]; cur[j] = t; it.ans = cur; changed(it); render(); break;
             }
             case 'check': it.checked = true; render(); break;
             case 'flag': it.flag = !it.flag; render(); break;
@@ -28404,9 +28841,14 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
                 save(); render(); break;
             }
             case 'prev': leaveItem(); S.i = Math.max(0, S.i - 1); render(); break;
-            case 'next': leaveItem(); S.i = Math.min(S.items.length - 1, S.i + 1); render(); break;
-            case 'go': leaveItem(); S.i = Number(b.getAttribute('data-i')); render(); break;
+            case 'next': if (asks() && !settled(it)) return; leaveItem(); S.i = Math.min(S.items.length - 1, S.i + 1); render(); break;
+            case 'go': if (asks() && Number(b.getAttribute('data-i')) > frontier()) return; leaveItem(); S.i = Number(b.getAttribute('data-i')); render(); break;
             case 'submit': {
+                if (asks()) {       /* an answer without a confidence level cannot be judged */
+                    var gap = -1;
+                    S.items.forEach(function (x, i) { if (gap === -1 && answered(qById(S.sid, x.id), x.ans) && !x.conf) gap = i; });
+                    if (gap !== -1) { leaveItem(); S.i = gap; render(); toast('Question ' + (gap + 1) + ' needs a complete answer and a confidence level: Pakka, Shak or Tukka.'); return; }
+                }
                 var un = S.items.filter(function (x) { var qq = qById(S.sid, x.id); return !answered(qq, x.ans); }).length;
                 var fl = S.items.filter(function (x) { return x.flag; }).length;
                 var msg = 'Submit now?' + (un ? '\n' + un + ' question(s) unanswered.' : '') + (fl ? '\n' + fl + ' question(s) marked for review.' : '');
@@ -28453,6 +28895,7 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             var a = (it.ans || new Array(q.pl.length).fill('')).slice();
             a[Number(t.getAttribute('data-row'))] = t.value === '' ? '' : Number(t.value);
             it.ans = a;
+            changed(it);
             render();
         }
     }
@@ -28460,6 +28903,12 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         var t = e.target;
         if (t.getAttribute('data-in') === 'num' && S) {
             S.items[S.i].ans = t.value;
+            changed(S.items[S.i]);
+            if (asks()) {
+                window.pbConfidence.sync(root, ready(qById(S.sid, S.items[S.i].id), t.value));
+                var nx = root.querySelector('[data-act="next"]'); if (nx) nx.disabled = true;
+                keep();
+            }
             var c = root.querySelector('[data-act="check"]');
             if (c) c.disabled = t.value.trim() === '';
         }
@@ -28530,7 +28979,10 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
             return p;
         };
     }
-    function boot() { setTimeout(pull, 4500); }
+    function boot() {
+        setTimeout(pull, 4500);
+        if (window.pbConfidence) { window.pbConfidence.on('acca', setConf); window.pbConfidence.onResume('acca', resume); }
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 
@@ -28540,6 +28992,7 @@ var ACCA_QBANK = {"v":1,"built":"2026-11-16T20:05:44","subjects":{"acfab":{"code
         merge: merge, isCorrect: isCorrect, parseNum: parseNum, filterPool: filterPool, pick: pick,
         loadPack: loadPack, chapters: chapters, exams: EXAMS, ui: ui, render: render,
         session: function () { return S; }, finish: finish, start: startSession, startExam: startExam,
+        plainAnswer: function (q, a) { return !answered(q, a) ? (a === q.a ? correctText(q) : 'Not answered') : q.t === 'mcq' ? q.o[a] : q.t === 'num' && a === q.a ? correctText(q) : answerText(q, a); },
         open: function (sid) { ui.sid = null; window.renderPracticeChapterGrid(sid); }
     };
 })();
@@ -30815,6 +31268,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
         root.innerHTML = head.html + renderHero(d, prefs) + renderKpis(d) +
             '<div class="rd-dash-split">' + renderHeat(d) + renderRecs(d, prefs) + '</div>' +
+            (window.pbConfidence ? window.pbConfidence.dashCard() : '') +
             renderSubjects(d) + renderBadges(d);
         sec.classList.add('rd-dash-on');
         if (focusKey) {
@@ -32757,6 +33211,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var host = $('practice-main-container');
         if (!host) return;
         focusMode(false);
+        if (window.pbConfidence) window.pbConfidence.setClosed();
         var subj = subjectById(subjectId);
         var chapters = chaptersOf(subjectId);
         if (!subj || !chapters.length) return;
@@ -32833,7 +33288,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<header class="' + P + '-head">' +
             '<div class="' + P + '-head-l"><div class="' + P + '-eyebrow">' + esc(subj.code) + ' &middot; ' + esc(subj.name) + '</div>' +
             '<h2 class="' + P + '-h2">Chapter practice</h2>' +
-            '<p class="' + P + '-lede">Pick a chapter. Each answer is marked straight away, with the working, an examiner tip and a Roman Urdu explanation.</p></div>' +
+            '<p class="' + P + '-lede">Pick a chapter. Choose an answer, say how sure you are (Pakka, Shak or Tukka), and it is marked with the working and explanation.</p></div>' +
             '<dl class="' + P + '-kpis">' +
             '<div><dt>Your accuracy</dt><dd class="' + P + '-num' + pctColorClass(sStats.pct) + '">' + (sStats.pct == null ? '&mdash;' : sStats.pct + '%') + '</dd></div>' +
             '<div><dt>Chapters practised</dt><dd class="' + P + '-num">' + sStats.chapters + '<small>/' + chapters.length + '</small></dd></div>' +
@@ -32844,6 +33299,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             seg('order', 'Order', [['book', 'As in book'], ['shuffle', 'Shuffled']], pf.order) +
             seg('sort', 'List chapters', [['book', 'Book order'], ['weak', 'Weakest first']], pf.sort) +
             '</div>' +
+            (window.pbConfidence ? window.pbConfidence.resumeCard('chapter', subjectId) : '') +
             focus +
             '<ol class="' + P + '-chlist" aria-label="Chapters">' + list + '</ol>' +
             (introHtml ? '<details class="' + P + '-about"><summary>About these questions</summary><p>' + introHtml + '</p></details>' : '') +
@@ -32935,13 +33391,15 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var ans = S.userAnswers[idx];
         var multi = isMultiQ(q), tf = q.type === 'true_false';
         if (!S.submittedInSession) S.submittedInSession = {};
-        var done = !!S.submittedInSession[idx] || (ans !== null && ans !== undefined && !multi);
+        var CF = window.pbConfidence || null;                /* answers are marked once a confidence level is given */
+        var done = !!S.submittedInSession[idx] || (!CF && ans !== null && ans !== undefined && !multi);
+        var front = CF && fn('practiceQuizFrontier') ? practiceQuizFrontier() : S.questions.length;
         var picks = Array.isArray(ans) ? ans : [];
         var flags = flagsFor(S);
         var nAnswered = 0, nOk = 0;
         S.questions.forEach(function (qq, i) {
             var a = S.userAnswers[i];
-            var sub = isMultiQ(qq) ? !!S.submittedInSession[i] : answered(a);
+            var sub = CF || isMultiQ(qq) ? !!S.submittedInSession[i] : answered(a);
             if (sub) { nAnswered++; if (fullMatch(qq, a)) nOk++; }
         });
 
@@ -32960,7 +33418,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 if (i === q.correct) { cls += ' is-correct'; mark = ICON.check; state = i === ans ? 'Correct, your choice' : 'Correct answer'; }
                 else if (i === ans) { cls += ' is-wrong'; mark = ICON.cross; state = 'Incorrect, your choice'; }
                 else cls += ' is-dim';
-            }
+            } else if (i === ans) { cls += ' is-picked'; state = 'Selected'; }
             var og = optGs && optGs[i] ? graphHtml(optGs[i], true) : '';
             var handler = multi ? 'toggleQuizMultiOption(' + i + ')' : 'selectQuizOption(' + i + ')';
             return '<li><button type="button" class="' + cls + '" data-rd-key="opt' + i + '"' + (done ? ' aria-disabled="true"' : ' onclick="' + handler + '"') +
@@ -32978,6 +33436,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             var icap = S.subjectId && (S.subjectId.indexOf('caf') === 0 || S.subjectId.indexOf('prc') === 0);
             feedback = '<section class="' + P + '-fb ' + (ok ? 'is-ok' : 'is-bad') + '" aria-live="polite">' +
                 '<div class="' + P + '-fb-v">' + (ok ? ICON.check + '<span><strong>Correct.</strong></span>' : ICON.cross + '<span><strong>Not quite.</strong> The answer is ' + right + '.</span>') + '</div>' +
+                (CF ? CF.verdict((S.confidence || {})[idx], ok) : '') +
                 '<div class="' + P + '-fb-b"><h4>Working</h4><div class="' + P + '-fb-txt">' + fmtExplain(q.working || q.explanation || '') + '</div></div>' +
                 (q.examTip ? '<div class="' + P + '-fb-b ' + P + '-fb-tip"><h4>' + (icap ? 'ICAP examiner tip' : 'ACCA examiner tip') + '</h4><div class="' + P + '-fb-txt">' + fmtExplain(q.examTip) + '</div></div>' : '') +
                 (q.romanUrdu ? '<div class="' + P + '-fb-b"><h4>Roman Urdu</h4><div class="' + P + '-fb-txt ' + P + '-muted">' + fmtExplain(q.romanUrdu) + '</div></div>' : '') +
@@ -32986,10 +33445,11 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
         var map = S.questions.map(function (qq, i) {
             var a = S.userAnswers[i];
-            var sub = isMultiQ(qq) ? !!S.submittedInSession[i] : answered(a);
+            var sub = CF || isMultiQ(qq) ? !!S.submittedInSession[i] : answered(a);
             var st = sub ? (fullMatch(qq, a) ? 'ok' : 'bad') : 'todo';
             var lab = 'Question ' + (i + 1) + (st === 'ok' ? ', correct' : st === 'bad' ? ', incorrect' : ', not answered') + (flags[i] ? ', flagged' : '');
-            return '<button type="button" class="' + P + '-dot is-' + st + (i === idx ? ' is-cur' : '') + (flags[i] ? ' is-flag' : '') +
+            var locked = i > front;                          /* questions are answered in order */
+            return '<button type="button" class="' + P + '-dot is-' + st + (locked ? ' is-lock" disabled title="Answer the questions before this one first' : '') + (i === idx ? ' is-cur' : '') + (flags[i] ? ' is-flag' : '') +
                 '" data-goto="' + i + '" aria-label="' + lab + '"' + (i === idx ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>';
         }).join('');
 
@@ -33005,6 +33465,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<div class="' + P + '-qtitle"><span class="' + P + '-eyebrow">' + esc(subj.code) + ' &middot; Chapter ' + esc(S.chapterNumber) + '</span>' +
             '<span class="' + P + '-qtitle-t">' + esc(S.chapterTitle || '') + '</span></div>' +
             '<div class="' + P + '-qstats">' +
+            (CF && nAnswered && !(isLast && done) ? '<button type="button" class="' + P + '-link ' + P + '-link--sm" onclick="finishPracticeEarly()">Finish now</button>' : '') +
             '<span class="' + P + '-num" title="Correct so far">' + nOk + '/' + nAnswered + ' correct</span>' +
             '<span class="' + P + '-elapsed ' + P + '-num" data-start="' + started + '" aria-label="Time on this set">' + ICON.clock + '<span>' + fmtClock((Date.now() - started) / 1000) + '</span></span>' +
             '</div></div>' +
@@ -33017,15 +33478,16 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<div class="' + P + '-stem" id="' + P + '-stem">' + q.qText + '</div>' +
             graphHtml(q.graph, false) +
             '<ol class="' + P + '-opts' + (optGs ? ' ' + P + '-opts--graphs' : '') + '" aria-label="Answer options">' + opts + '</ol>' +
-            (multi && !done ? '<div class="' + P + '-confirm"><button type="button" class="' + P + '-btn" data-rd-key="confirm" onclick="submitQuizMultiOption()"' + (picks.length !== 2 ? ' disabled' : '') + '>Check answer</button><span class="' + P + '-muted ' + P + '-num">' + picks.length + ' of 2 selected</span></div>' : '') +
+            (CF && !done ? (multi ? '<p class="' + P + '-muted ' + P + '-num" style="margin:12px 0 0;font-size:.85rem">' + picks.length + ' of 2 selected</p>' : '') + CF.panel('chapter', multi ? picks.length === 2 : answered(ans), null) : '') +
+            (!CF && multi && !done ? '<div class="' + P + '-confirm"><button type="button" class="' + P + '-btn" data-rd-key="confirm" onclick="submitQuizMultiOption()"' + (picks.length !== 2 ? ' disabled' : '') + '>Check answer</button><span class="' + P + '-muted ' + P + '-num">' + picks.length + ' of 2 selected</span></div>' : '') +
             feedback +
             '</article>' +
             '<div class="' + P + '-qnav">' +
             '<button type="button" class="' + P + '-btn ' + P + '-btn--ghost" data-rd-key="prev" onclick="navigateQuizQuestion(-1)"' + (idx === 0 ? ' disabled' : '') + '>' + ICON.left + 'Previous</button>' +
-            '<span class="' + P + '-keys" aria-hidden="true"><kbd>1</kbd>&ndash;<kbd>' + Math.min(q.options.length, 9) + '</kbd> answer &nbsp; <kbd>Enter</kbd> next &nbsp; <kbd>F</kbd> flag</span>' +
+            '<span class="' + P + '-keys" aria-hidden="true"><kbd>1</kbd>&ndash;<kbd>' + Math.min(q.options.length, 9) + '</kbd> answer &nbsp; ' + (CF ? '<kbd>P</kbd> <kbd>S</kbd> <kbd>T</kbd> confidence &nbsp; ' : '') + '<kbd>Enter</kbd> next &nbsp; <kbd>F</kbd> flag</span>' +
             (isLast
-                ? '<button type="button" class="' + P + '-btn" data-rd-key="next" onclick="finishQuizSession()">Finish set</button>'
-                : '<button type="button" class="' + P + '-btn' + (done ? '' : ' ' + P + '-btn--ghost') + '" data-rd-key="next" onclick="navigateQuizQuestion(1)">Next' + ICON.right + '</button>') +
+                ? '<button type="button" class="' + P + '-btn" data-rd-key="next" onclick="finishQuizSession()"' + (CF && !done ? ' disabled' : '') + '>Finish set</button>'
+                : '<button type="button" class="' + P + '-btn' + (done ? '' : ' ' + P + '-btn--ghost') + '" data-rd-key="next" onclick="navigateQuizQuestion(1)"' + (CF && !done ? ' disabled' : '') + '>Next' + ICON.right + '</button>') +
             '</div></div>';
 
         var cur = host.querySelector('.' + P + '-dot.is-cur');
@@ -33041,6 +33503,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var S = qs();
         if (go && S) {
             var i = +go.getAttribute('data-goto');
+            if (window.pbConfidence && i > practiceQuizFrontier()) return;
             if (i >= 0 && i < S.questions.length && i !== S.currentIndex) {
                 S.currentIndex = i;
                 if (fn('renderQuizPlayer')) renderQuizPlayer();
@@ -33080,7 +33543,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var started = S.startedAt ? new Date(S.startedAt).getTime() : Date.now();
         return {
             subjectId: S.subjectId, chapterId: S.chapterId, chapterNumber: S.chapterNumber, chapterTitle: S.chapterTitle,
-            questions: S.questions.slice(), answers: S.userAnswers.slice(), correct: correct,
+            questions: S.questions.slice(), answers: S.userAnswers.slice(), conf: S.confidence || {}, record: S.record || null, correct: correct,
             pct: Math.round(correct / S.questions.length * 100), secs: (Date.now() - started) / 1000
         };
     }
@@ -33131,7 +33594,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             ring(R.pct, R.pct + '%', scoreText + ' of ' + n, ringTone) +
             '<div class="' + P + '-res-main"><div class="' + P + '-eyebrow">' + esc(subj.code) + ' &middot; Chapter ' + esc(R.chapterNumber) + ' &middot; Set complete</div>' +
             '<h2 class="' + P + '-h2">' + esc(R.chapterTitle || 'Chapter set') + '</h2>' +
-            '<p class="' + P + '-lede">' + verdict + ' Saved to your Dashboard, Progress and Evaluation' + (bad + skip ? '; missed questions went to your Mistake Book.' : '.') + '</p>' +
+            '<p class="' + P + '-lede">' + verdict + ' Saved to your Dashboard, Progress and Evaluation' + (bad + skip ? (R.record ? '; questions to revise are in your Mistake Book.' : '; missed questions went to your Mistake Book.') : '.') + '</p>' +
             '<dl class="' + P + '-kpis ' + P + '-kpis--inline">' +
             '<div><dt>Correct</dt><dd class="' + P + '-num is-good">' + ok + '</dd></div>' +
             '<div><dt>Incorrect</dt><dd class="' + P + '-num is-weak">' + bad + '</dd></div>' +
@@ -33144,6 +33607,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             (missedIds.length && missedIds.length < n ? '<button type="button" class="' + P + '-btn ' + P + '-btn--ghost" data-res="retry">' + ICON.retry + 'Retry the ' + missedIds.length + ' missed</button>' : '') +
             '<button type="button" class="' + P + '-btn ' + P + '-btn--ghost" onclick="startPracticeQuiz(\'' + jsq(R.subjectId) + '\', \'' + jsq(R.chapterId) + '\')">Retake chapter</button>' +
             '</div></div></section>' +
+            (R.record && window.pbConfidence ? window.pbConfidence.report(R.record) : '') +
             '<div class="' + P + '-res-grid">' +
             '<section class="' + P + '-panel"><h3 class="' + P + '-h3">Question by question</h3><p class="' + P + '-muted">Select a number to see the question and working.</p><div class="' + P + '-map ' + P + '-map--wrap">' + cells + '</div>' +
             '<div class="' + P + '-legend"><span><i class="is-ok"></i>Correct</span><span><i class="is-bad"></i>Incorrect</span><span><i class="is-todo"></i>Skipped</span></div></section>' +
@@ -33155,12 +33619,13 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         focusMode(true);
     }
 
-    function renderReview(R, onlyMistakes, focusIdx, mode) {
+    function renderReview(R, onlyMistakes, focusIdx, mode, cat) {
+        var CF = R && R.record ? window.pbConfidence : null;
         var hostId = mode === 'mock' ? 'mock-exams-portal-container' : 'practice-main-container';
         var host = $(hostId);
         if (!host || !R) return;
         var items = R.questions.map(function (q, i) { return { q: q, i: i, st: qState(q, R.answers[i]) }; })
-            .filter(function (x) { return !onlyMistakes || x.st !== 'ok' || x.i === focusIdx; });
+            .filter(function (x) { return cat ? CF && x.st !== 'skip' && CF.classify((R.conf || {})[x.i], x.st === 'ok') === cat : !onlyMistakes || x.st !== 'ok' || x.i === focusIdx; });
         var body = items.map(function (x) {
             var q = x.q, a = R.answers[x.i];
             var stem = mode === 'mock' ? esc(q.question || '') : (q.qText || q.question || '');
@@ -33176,6 +33641,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             return '<article class="' + P + '-ritem is-' + x.st + '" id="' + P + '-r' + x.i + '" tabindex="-1">' +
                 '<div class="' + P + '-ritem-h"><span class="' + P + '-num">Q' + (x.i + 1) + '</span><span class="' + P + '-rstate">' +
                 (x.st === 'ok' ? ICON.check + 'Correct' : x.st === 'bad' ? ICON.cross + 'Incorrect' : 'Not answered') + '</span>' + diffBadge(q) + '</div>' +
+                (CF && x.st !== 'skip' ? CF.verdict((R.conf || {})[x.i], x.st === 'ok') : '') +
                 '<div class="' + P + '-stem ' + P + '-stem--sm">' + stem + '</div>' +
                 graphHtml(q.graph, false) +
                 '<ol class="' + P + '-ropts' + (optGs ? ' ' + P + '-opts--graphs' : '') + '">' + opts + '</ol>' +
@@ -33187,7 +33653,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<div class="' + P + '-qtop"><button type="button" class="' + P + '-link" data-res="back">' + ICON.left + 'Results</button>' +
             '<div class="' + P + '-seg" role="radiogroup" aria-label="Which questions">' +
             '<button type="button" role="radio" class="' + P + '-seg-btn' + (onlyMistakes ? ' is-on' : '') + '" aria-checked="' + !!onlyMistakes + '" data-res="only">Mistakes only</button>' +
-            '<button type="button" role="radio" class="' + P + '-seg-btn' + (!onlyMistakes ? ' is-on' : '') + '" aria-checked="' + !onlyMistakes + '" data-res="all">All questions</button></div></div>' +
+            '<button type="button" role="radio" class="' + P + '-seg-btn' + (!onlyMistakes && !cat ? ' is-on' : '') + '" aria-checked="' + (!onlyMistakes && !cat) + '" data-res="all">All questions</button></div></div>' +
+            (CF ? CF.catChips(R.record, cat) : '') +
             (body || '<p class="' + P + '-muted">Nothing to review &mdash; every answer was correct.</p>') + '</div>';
         if (focusIdx != null) {
             var el = $(P + '-r' + focusIdx);
@@ -33203,8 +33670,9 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var mode = root.getAttribute('data-mode');
         var R = mode === 'mock' ? lastMockResult : lastPracticeResult;
         if (!R) return;
-        var t = e.target.closest('[data-res],[data-review],[data-weak],[data-mweak]');
+        var t = e.target.closest('[data-res],[data-review],[data-weak],[data-mweak],[data-cf-cat]');
         if (!t) return;
+        if (t.hasAttribute('data-cf-cat')) { renderReview(R, false, null, mode, t.getAttribute('aria-pressed') === 'true' ? null : t.getAttribute('data-cf-cat')); return; }
         if (t.hasAttribute('data-review')) { renderReview(R, false, +t.getAttribute('data-review'), mode); return; }
         if (t.hasAttribute('data-weak')) { practiseChapter(R.subjectId, t.getAttribute('data-weak')); return; }
         if (t.hasAttribute('data-mweak')) { practiseChapter(t.getAttribute('data-msub'), t.getAttribute('data-mweak')); return; }
@@ -33570,7 +34038,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             var S = qs(); if (!S) return;
             var q = S.questions[S.currentIndex]; if (!q) return;
             var multi = isMultiQ(q);
-            var done = (S.submittedInSession && S.submittedInSession[S.currentIndex]) || (!multi && answered(S.userAnswers[S.currentIndex]));
+            var done = (S.submittedInSession && S.submittedInSession[S.currentIndex]) || (!window.pbConfidence && !multi && answered(S.userAnswers[S.currentIndex]));
             if (optIdx >= 0 && optIdx < q.options.length) {
                 e.preventDefault();
                 if (!done) { if (multi) toggleQuizMultiOption(optIdx); else selectQuizOption(optIdx); }
@@ -33667,6 +34135,11 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             catch (err) { console.error('[rd-prac] click', err); }
         });
         document.addEventListener('keydown', function (e) { try { onKey(e); } catch (err) { console.error('[rd-prac] key', err); } });
+        setTimeout(function () {                             /* rd-zconfidence.js loads after this module */
+            if (!window.pbConfidence) return;
+            window.pbConfidence.on('chapter', function (l) { if (fn('setQuizConfidence')) setQuizConfidence(l); });
+            window.pbConfidence.onResume('chapter', function () { if (fn('resumePracticeQuiz')) resumePracticeQuiz(); });
+        }, 0);
 
         setInterval(function () {
             var el = document.querySelector('.' + P + '-elapsed');
@@ -39578,6 +40051,719 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 })();
 
 </script>
+<script data-redesign="rd-zconfidence.js">
+/* =====================================================================
+ * rd-zconfidence — Pakka / Shak / Tukka: confidence check and analytics
+ *
+ * Used by three quiz engines through window.pbConfidence:
+ *   chapter  the PRC/CAF chapter quiz        (startPracticeQuiz ...)
+ *   acca     the ACCA Exam Practice centre   (practice modes, not the exam simulation)
+ *   custom   the Custom Quiz Builder
+ * Mock exams and Challenge a Friend do not ask for confidence.
+ *
+ * One quiz = one attempt record, written once when the quiz is finished or
+ * abandoned. A repeat of the same question is a new record in a new attempt.
+ *   { v, id, type, sid, ch, lab, at, fin, st: 'completed'|'abandoned',
+ *     n, skip, noconf, q: [[questionId, chapterId, selected, correct, 'P'|'S'|'T', 1|0], ...] }
+ * Option numbers are positions in the question bank, not the shuffled screen order.
+ *
+ * Storage: localStorage pb_confidence_<uid>, mirrored to Firestore
+ *   users/{uid}/data/confidence_<yyyy-mm>_<1|2>   (the existing rules already limit
+ *   users/{uid}/** to that student and admins). Two documents a month keep each one
+ *   far below Firestore's size limit.
+ *   pb_quiz_active_<uid> holds the unfinished chapter/ACCA quiz of this device.
+ *
+ * Percentages (never mixed):
+ *   accuracy     correct / all answered          reliability  Pakka+correct / all answered
+ *   pakka        Pakka+correct / all Pakka       over         Pakka+wrong / all Pakka
+ *   shak         Shak+correct / all Shak         lucky        Tukka+correct / all Tukka
+ *
+ * NOTE: static site. A student can edit records in their own browser, so these
+ * are practice records, not proof of a score.
+ * ===================================================================== */
+(function () {
+    'use strict';
+
+    var LV = {
+        P: { n: 'Pakka', m: 'I am sure', c: 'p' },
+        S: { n: 'Shak', m: 'I am not sure', c: 's' },
+        T: { n: 'Tukka', m: 'I am guessing', c: 't' }
+    };
+    var CL = {
+        PC: { n: 'Confident knowledge', l: 'P', ok: 1, d: 'Sure, and right.' },
+        PW: { n: 'Overconfidence', l: 'P', ok: 0, tag: 'OVERCONFIDENCE', d: 'Sure, but wrong. Relearn this concept first.' },
+        SC: { n: 'Correct but uncertain', l: 'S', ok: 1, d: 'Right, but not sure why. Strengthen the concept.' },
+        SW: { n: 'Uncertain knowledge gap', l: 'S', ok: 0, tag: 'UNCERTAIN_WRONG', d: 'Not sure, and wrong. Study this topic.' },
+        TC: { n: 'Lucky guess', l: 'T', ok: 1, tag: 'LUCKY_GUESS', d: 'A guess that came right. Not mastered yet.' },
+        TW: { n: 'Incorrect guess', l: 'T', ok: 0, d: 'A guess that went wrong. Learn this topic from the start.' }
+    };
+    var ORDER = ['PC', 'PW', 'SC', 'SW', 'TC', 'TW'];
+    var TYPES = { chapter: 'Chapter quiz', acca: 'ACCA practice', custom: 'Custom quiz' };
+    var LOCAL_CAP = 900000;      /* characters kept in this browser; older synced attempts stay in the cloud */
+    var MIN_TREND = 5;           /* answers behind any plotted point */
+    var MIN_COMPARE = 10;        /* answers behind each side of a comparison */
+    var STEADY = 5;              /* percentage points */
+
+    /* ---------------------------------------------------------- helpers */
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+    function pct(a, b) { return b ? Math.round(100 * a / b) : null; }
+    function show(p) { return p === null ? 'N/A' : p + '%'; }
+    function uid() {
+        try { if (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) return currentUser.uid; } catch (e) { /* not ready */ }
+        try { return (getSession() || {}).uid || 'local'; } catch (e) { return 'local'; }
+    }
+    function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } }
+    function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+    function subject(sid) { try { return mmSubjectsList.filter(function (s) { return s.id === sid; })[0] || null; } catch (e) { return null; } }
+    function code(sid) { return (subject(sid) || {}).code || String(sid || '').toUpperCase(); }
+    function chapter(sid, cid) {
+        var c = null;
+        try { c = (mmDataStore[sid] || []).filter(function (x) { return x.id === cid; })[0]; } catch (e) { /* no table */ }
+        return c ? { id: cid, num: c.chapterNumber != null ? c.chapterNumber : (c.num || ''), title: c.title || cid } : { id: cid, num: '', title: String(cid || '') };
+    }
+    function chName(sid, cid) { var c = chapter(sid, cid); return (c.num !== '' ? 'Ch ' + c.num + ' ' : '') + c.title; }
+    function day(t, y) { return new Date(t).toLocaleDateString('en-GB', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }); }
+    function svg(d, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+    var ICON = {
+        P: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+        S: '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.2h.01"/>',
+        T: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>'
+    };
+
+    function classify(conf, ok) { return LV[conf] ? conf + (ok ? 'C' : 'W') : null; }
+
+    /* ==================================================================
+     * 1. ATTEMPT STORE
+     * ================================================================== */
+    var mem = null, memUid = null, pulled = false;
+    function key() { return 'pb_confidence_' + uid(); }
+    function sane(a) { return !!(a && a.id && a.sid && TYPES[a.type] && Array.isArray(a.q) && (a.st === 'completed' || a.st === 'abandoned') && a.fin); }
+    function all() {
+        var u = uid();
+        if (memUid !== u) {         /* another student signed in on this device */
+            memUid = u; mem = {}; pulled = false;
+            (read(key(), {}).at || []).filter(sane).forEach(function (a) { mem[a.id] = a; });
+        }
+        return mem;
+    }
+    function list() { var m = all(); return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return String(a.fin).localeCompare(String(b.fin)); }); }
+    function completed() { return list().filter(function (a) { return a.st === 'completed'; }); }
+    function store() {
+        var keep = list(), size = 0, out = [];
+        for (var i = keep.length - 1; i >= 0; i--) {     /* newest first; never drop one the cloud does not have */
+            size += JSON.stringify(keep[i]).length;
+            if (size <= LOCAL_CAP || !keep[i].s) out.unshift(keep[i]);
+        }
+        if (write(key(), { v: 1, at: out })) return true;
+        return write(key(), { v: 1, at: out.filter(function (a, i) { return !a.s || i > out.length / 2; }) });
+    }
+    /* The one way in. An attempt is written once: a second submit changes nothing. */
+    function commit(a) {
+        a.v = 1;
+        if (!sane(a)) return null;
+        var m = all(), had = m[a.id];
+        if (had && had.st === 'completed') return had;
+        if (!a.q.length && a.st === 'abandoned') return null;    /* nothing was answered */
+        m[a.id] = a;
+        if (!store() && window.console) console.warn('[confidence] this browser did not let the record be saved');
+        push([a]);
+        refresh();
+        return a;
+    }
+
+    function ref(id) {
+        try { return typeof db !== 'undefined' && currentUser && currentUser.uid ? db.collection('users').doc(currentUser.uid).collection('data').doc(id) : null; } catch (e) { return null; }
+    }
+    function bucket(a) { return 'confidence_' + a.fin.slice(0, 7) + '_' + (+a.fin.slice(8, 10) <= 15 ? 1 : 2); }
+    function push(rows) {
+        var by = {}, u = uid();
+        rows.forEach(function (a) { (by[bucket(a)] = by[bucket(a)] || []).push(a); });
+        Object.keys(by).forEach(function (b) {
+            var r = ref(b), o = {};
+            if (!r) return;
+            by[b].forEach(function (a) { var c = JSON.parse(JSON.stringify(a)); delete c.s; o[a.id] = JSON.stringify(c); });
+            r.set({ uid: u, a: o }, { merge: true }).then(function () {
+                if (uid() !== u) return;
+                by[b].forEach(function (a) { a.s = 1; }); store();
+            }).catch(function () { /* offline: sent again at the next sign-in or when back online */ });
+        });
+    }
+    function pushPending() { var p = list().filter(function (a) { return !a.s; }); if (p.length) push(p); }
+    function pull() {
+        var u = uid(), q;
+        try {
+            if (typeof db === 'undefined' || !currentUser || !currentUser.uid) return Promise.resolve();
+            var id = firebase.firestore.FieldPath.documentId();
+            q = db.collection('users').doc(u).collection('data').where(id, '>=', 'confidence_').where(id, '<', 'confidence_~');
+        } catch (e) { return Promise.resolve(); }
+        all();
+        return q.get().then(function (snap) {
+            if (uid() !== u) return;
+            var m = all(), added = 0;
+            snap.forEach(function (d) {
+                var box = (d.data() || {}).a || {};
+                Object.keys(box).forEach(function (k) {
+                    var a = null;
+                    try { a = JSON.parse(box[k]); } catch (e) { return; }
+                    if (!sane(a)) return;
+                    if (!m[a.id] || (m[a.id].st !== 'completed' && a.st === 'completed')) { m[a.id] = a; added++; }
+                    if (m[a.id].st === a.st) m[a.id].s = 1;
+                });
+            });
+            pulled = true;
+            if (added) { store(); refresh(); }
+            pushPending();
+        }).catch(function () { pulled = true; /* offline: keep what this device has */ });
+    }
+    function wipe() {
+        var u = uid();
+        list().map(bucket).filter(function (b, i, x) { return x.indexOf(b) === i; }).forEach(function (b) { var r = ref(b); if (r) r.delete().catch(function () { /* offline */ }); });
+        try { localStorage.removeItem('pb_confidence_' + u); localStorage.removeItem('pb_quiz_active_' + u); } catch (e) { /* ignore */ }
+        mem = null; memUid = null;
+    }
+
+    /* Unfinished chapter / ACCA quiz, so a refresh does not lose the answers.
+       v = { state: whatever the engine needs, att: the attempt record so far }.
+       One of each kind is kept; starting to answer another one abandons it. */
+    var OPEN = 'pb_quiz_open', auto = null, resumers = {};
+    try { auto = sessionStorage.getItem(OPEN); } catch (e) { /* private mode */ }
+    function active(kind, v) {
+        var k = 'pb_quiz_active_' + uid(), m = read(k, {}), old = m[kind];
+        if (arguments.length < 2) return old && old.att && old.state ? old : null;
+        if (old && old.att && (!v || old.att.id !== v.att.id)) { delete m[kind]; write(k, m); if (v) abandon(old.att); }
+        if (v) { m[kind] = v; write(k, m); }
+        try { if (v) sessionStorage.setItem(OPEN, kind); else sessionStorage.removeItem(OPEN); } catch (e) { /* private mode */ }
+        return v;
+    }
+    function abandon(att) { att.st = 'abandoned'; att.fin = new Date().toISOString(); return commit(att); }
+    function drop(kind) { var v = active(kind); if (!v) return; active(kind, null); abandon(v.att); }
+    function setClosed() { try { sessionStorage.removeItem(OPEN); } catch (e) { /* private mode */ } }
+    /* After a refresh the quiz that was on screen comes back by itself. The page
+       redraws the chapter list while the account loads, so this runs again until
+       the student does something. */
+    function tryResume() {
+        if (!auto || !resumers[auto] || !active(auto)) return;
+        try { if (currentView !== 'practice') return; } catch (e) { return; }
+        var k = auto; clearTimeout(tryResume.t);
+        tryResume.t = setTimeout(function () { if (auto === k) resumers[k](); }, 0);
+    }
+    function resumeCard(kind, sid) {
+        var v = active(kind);
+        try { if (!v || planLevelOf(v.att.sid) !== planLevelOf(sid)) return ''; } catch (e) { return ''; }
+        return '<div class="cf-resume"><p><strong>Unfinished quiz</strong> ' + esc(v.att.lab) + ', ' + v.att.q.length + ' of ' + v.att.n + ' answered.</p><div>' +
+            '<button type="button" class="cf-btn cf-btn--main" data-cf-res="resume" data-kind="' + kind + '">Resume</button><button type="button" class="cf-btn" data-cf-res="drop" data-kind="' + kind + '">Discard</button></div></div>';
+    }
+
+    /* flat rows: every answered question with everything known about it */
+    function rows(attempts) {
+        var out = [], u = uid();
+        attempts.forEach(function (a) {
+            a.q.forEach(function (x) {
+                var c = classify(x[4], x[5]);
+                if (c) out.push({ studentId: u, attemptId: a.id, quizType: a.type, subjectId: a.sid, chapterId: x[1], questionId: x[0], selected: x[2], correct: x[3], confidence: x[4], isCorrect: !!x[5], classification: c, at: a.fin, status: a.st });
+            });
+        });
+        return out;
+    }
+    function historyOf(sid, qid) { return rows(completed()).filter(function (r) { return r.questionId === qid && r.subjectId === sid; }); }
+
+    /* ==================================================================
+     * 2. COUNTING
+     * ================================================================== */
+    function tally(rs) {
+        var t = { n: 0, ok: 0, P: 0, S: 0, T: 0 };
+        ORDER.forEach(function (c) { t[c] = 0; });
+        rs.forEach(function (r) { t.n++; if (r.isCorrect) t.ok++; t[r.confidence]++; t[r.classification]++; });
+        return t;
+    }
+    var METRIC = {
+        acc: { n: 'Overall accuracy', a: 'ok', b: 'n', of: 'answered questions', good: 1 },
+        rel: { n: 'Knowledge reliability score', a: 'PC', b: 'n', of: 'answered questions', good: 1 },
+        pak: { n: 'Pakka accuracy', a: 'PC', b: 'P', of: 'Pakka answers', good: 1 },
+        ovr: { n: 'Overconfidence rate', a: 'PW', b: 'P', of: 'Pakka answers', good: -1 },
+        shk: { n: 'Shak accuracy', a: 'SC', b: 'S', of: 'Shak answers', good: 1 },
+        lky: { n: 'Lucky guess rate', a: 'TC', b: 'T', of: 'Tukka answers', good: 0 }
+    };
+    function metric(k, t) { var m = METRIC[k]; return { p: pct(t[m.a], t[m.b]), a: t[m.a], b: t[m.b] }; }
+    function group(rs, k) { var o = {}; rs.forEach(function (r) { (o[r[k]] = o[r[k]] || []).push(r); }); return o; }
+
+    /* Same measure, two periods. Small samples say so instead of guessing a trend. */
+    function compare(k, now, was) {
+        var a = metric(k, now), b = metric(k, was), g = METRIC[k].good;
+        if (a.b < MIN_COMPARE || b.b < MIN_COMPARE) return { s: 'few', now: a, was: b, d: null };
+        var d = a.p - b.p, s = Math.abs(d) < STEADY ? 'same' : g === 0 ? (d > 0 ? 'higher' : 'lower') : (d * g > 0 ? 'up' : 'down');
+        return { s: s, now: a, was: b, d: d };
+    }
+    var STATUS = { up: 'Improving', down: 'Declining', same: 'Steady', higher: 'Higher', lower: 'Lower', few: 'Not enough answers yet' };
+
+    /* Fixed rules, no AI. */
+    function insights(a) {
+        var t = tally(rows([a])), out = [], q = function (n) { return plural(n, 'question'); };
+        if (!t.n) return out;
+        if (t.PW) out.push(['PW', 'You were Pakka on ' + q(t.P) + ', but ' + (t.PW === t.P ? (t.P === 1 ? 'it was' : 'all of them were') : t.PW + (t.PW === 1 ? ' was' : ' were')) + ' wrong. Go back to the concept before you count ' + (t.PW === 1 ? 'this topic' : 'these topics') + ' as done.']);
+        if (t.TC) out.push(['TC', 'You got ' + q(t.TC) + ' right through Tukka. A lucky guess is not mastery, so revise ' + (t.TC === 1 ? 'it' : 'them') + '.']);
+        if (t.SC) out.push(['SC', 'You got ' + q(t.SC) + ' right while on Shak. Your knowledge is there; practise more until you can say Pakka.']);
+        if (t.SW) out.push(['SW', q(t.SW) + ' on Shak ' + (t.SW === 1 ? 'was' : 'were') + ' wrong. Your doubt was fair: study ' + (t.SW === 1 ? 'that topic' : 'those topics') + ' again.']);
+        if (t.TW) out.push(['TW', q(t.TW) + ' you guessed ' + (t.TW === 1 ? 'was' : 'were') + ' wrong. ' + (t.TW === 1 ? 'It is' : 'They are') + ' not in your Mistake Bank, so read the explanation here.']);
+        if (t.P >= 5 && t.PW === 0) out.push(['PC', 'Every Pakka answer was right (' + t.PC + ' of ' + t.P + '). Your confidence matches your knowledge.']);
+        var before = tally(rows(completed().filter(function (x) { return x.sid === a.sid && x.id !== a.id && x.fin < a.fin; })));
+        if (t.P >= 5 && before.P >= 5) {
+            var d = pct(t.PC, t.P) - pct(before.PC, before.P);
+            if (Math.abs(d) >= STEADY) out.push([d > 0 ? 'PC' : 'PW', 'Your Pakka accuracy is ' + pct(t.PC, t.P) + '%, ' + (d > 0 ? 'better than' : 'below') + ' the ' + pct(before.PC, before.P) + '% of your earlier ' + code(a.sid) + ' quizzes.']);
+        }
+        return out;
+    }
+
+    /* ==================================================================
+     * 3. PIECES THE QUIZ ENGINES DRAW
+     * ================================================================== */
+    var handlers = {};
+    /* ctx names the engine; ready = an answer is chosen; value = level picked so far */
+    function panel(ctx, ready, value) {
+        return '<section class="cf-ask' + (ready ? '' : ' is-off') + '" data-cf-ask="' + ctx + '" aria-labelledby="cf-q">' +
+            '<p class="cf-ask-q"><span id="cf-q">How confident are you about your answer?</span> <small>' + (ready ? (value ? '' : 'Choose one to continue') : 'Choose an answer first') + '</small></p>' +
+            '<div class="cf-ask-b" role="radiogroup" aria-labelledby="cf-q">' + ['P', 'S', 'T'].map(function (l) {
+                var on = value === l;
+                return '<button type="button" role="radio" aria-checked="' + on + '" class="cf-lv cf-' + LV[l].c + (on ? ' is-on' : '') + '" data-cf-lv="' + l + '" data-k="cf' + l + '" data-rd-key="cf' + l + '"' + (ready ? '' : ' disabled') + '>' +
+                    '<span class="cf-lv-i">' + svg(ICON[l], 20) + '</span><span class="cf-lv-t"><strong>' + LV[l].n + '</strong><small>' + LV[l].m + '</small></span></button>';
+            }).join('') + '</div></section>';
+    }
+    /* for typed answers, where redrawing would steal the caret */
+    function sync(root, ready) {
+        var s = root && root.querySelector('[data-cf-ask]');
+        if (!s) return;
+        s.classList.toggle('is-off', !ready);
+        s.querySelectorAll('[data-cf-lv]').forEach(function (b) { b.disabled = !ready; b.classList.remove('is-on'); b.setAttribute('aria-checked', 'false'); });
+        s.querySelector('small').textContent = ready ? 'Choose one to continue' : 'Choose an answer first';
+    }
+    function chip(conf) { return LV[conf] ? '<span class="cf-chip cf-' + LV[conf].c + '">' + svg(ICON[conf], 13) + LV[conf].n + '</span>' : ''; }
+    /* level + what it turned out to be + where it went */
+    function verdict(conf, ok) {
+        var c = classify(conf, ok);
+        if (!c) return '';
+        return '<p class="cf-verdict">' + chip(conf) + '<strong>' + CL[c].n + '</strong><span>' + CL[c].d + '</span>' + (CL[c].tag ? '<em class="cf-tag">Mistake Bank: ' + tagName(c) + '</em>' : '') + '</p>';
+    }
+    function tagName(c) { return CL[c] && CL[c].tag ? CL[c].tag.replace('_', ' ') : ''; }
+
+    function sixCells(t, on, asButtons) {
+        return '<div class="cf-six">' + ORDER.map(function (c) {
+            var m = CL[c], el = asButtons ? 'button' : 'div';
+            return '<' + el + (asButtons ? ' type="button" data-cf-cat="' + c + '" aria-pressed="' + (on === c) + '"' + (t[c] ? '' : ' disabled') : '') + ' class="cf-cell cf-' + LV[m.l].c + (on === c ? ' is-on' : '') + '">' +
+                '<span class="cf-cell-h">' + svg(ICON[m.l], 14) + LV[m.l].n + ' + ' + (m.ok ? 'correct' : 'incorrect') + '</span><b>' + t[c] + '</b><span class="cf-cell-n">' + m.n + '</span></' + el + '>';
+        }).join('') + '</div>';
+    }
+    function catChips(a, on) {
+        var t = tally(rows([a]));
+        if (!t.n) return '';
+        return '<div class="cf-chips" role="group" aria-label="Show one confidence category">' + ORDER.map(function (c) {
+            return '<button type="button" class="cf-chipb cf-' + LV[CL[c].l].c + (on === c ? ' is-on' : '') + '" aria-pressed="' + (on === c) + '" data-cf-cat="' + c + '"' + (t[c] ? '' : ' disabled') + '>' + CL[c].n + ' <small>' + t[c] + '</small></button>';
+        }).join('') + '</div>';
+    }
+    /* Added under the engine's own result. `on` is the category now filtering its review. */
+    function report(a, on) {
+        if (!a) return '';
+        var rs = rows([a]), t = tally(rs);
+        if (!t.n) return '';
+        var ins = insights(a);
+        return '<section class="cf-report" aria-labelledby="cf-rep-h"><header><div><h3 id="cf-rep-h">Confidence report</h3><p>' + plural(t.n, 'question') + ' answered, ' + t.ok + ' correct, ' + (t.n - t.ok) + ' incorrect. Accuracy ' + show(pct(t.ok, t.n)) + '; knowledge reliability ' + show(pct(t.PC, t.n)) + ' <span title="Pakka and correct, out of all answered questions">(Pakka and correct, ' + t.PC + ' of ' + t.n + ')</span>.</p></div>' +
+            '<button type="button" class="cf-link" data-cf-open="1">Open Confidence Analytics</button></header>' +
+            sixCells(t, on, true) + '<p class="cf-hint">' + (on ? 'Showing ' + CL[on].n.toLowerCase() + ' in the review. Select it again to show every question.' : 'Select a box to review only those questions.') + '</p>' +
+            (ins.length ? '<ul class="cf-ins">' + ins.map(function (x) { return '<li class="cf-' + LV[CL[x[0]].l].c + '"><span>' + svg(ICON[CL[x[0]].l], 16) + '</span>' + esc(x[1]) + '</li>'; }).join('') + '</ul>' : '') +
+            (a.noconf ? '<p class="cf-hint">' + plural(a.noconf, 'answer') + ' had no confidence level when time ran out, so ' + (a.noconf === 1 ? 'it is' : 'they are') + ' left out of this report.</p>' : '') + '</section>';
+    }
+
+    /* line for a Mistake Book card */
+    function mistakeMeta(it) {
+        var h = historyOf(it.subjectId, it.qid);
+        if (!it.confClass && !h.length) return '';
+        return '<div class="cf-mb">' + (it.confTag ? '<em class="cf-tag">' + esc(it.confTag.replace('_', ' ')) + '</em>' : '') +
+            (it.confidence ? chip(it.confidence) : '') +
+            (h.length ? '<span class="cf-mb-h">' + (h.length === 1 ? '1 attempt' : 'Last ' + Math.min(6, h.length) + ' of ' + h.length + ' attempts') + ': ' + h.slice(-6).map(function (r) {
+                return esc(day(r.at)) + ' ' + LV[r.confidence].n + ' ' + (r.isCorrect ? '&#10003;' : '&#10007;');
+            }).join(' &middot; ') + '</span>' : '') + '</div>';
+    }
+
+    /* ==================================================================
+     * 4. ANALYTICS PAGE
+     * ================================================================== */
+    var F = { range: '30', from: '', to: '', sid: 'all', ch: 'all', type: 'all', cat: 'all', sort: 'book', more: 10 };
+    var tips = [], stems = {};
+
+    function windowOf() {
+        var now = Date.now(), d = 864e5;
+        if (F.range === 'all') return { a: 0, b: now + d, len: 0 };
+        if (F.range === 'custom') {
+            var a = F.from ? new Date(F.from + 'T00:00:00').getTime() : 0, b = F.to ? new Date(F.to + 'T23:59:59').getTime() : now + d;
+            return { a: a, b: b, len: F.from ? b - a : 0 };
+        }
+        return { a: now - F.range * d, b: now + d, len: F.range * d };
+    }
+    function slice(rs, a, b) { return rs.filter(function (r) { var t = Date.parse(r.at); return t >= a && t <= b; }); }
+    function scope(rs) {
+        return rs.filter(function (r) { return (F.sid === 'all' || r.subjectId === F.sid) && (F.ch === 'all' || r.chapterId === F.ch) && (F.type === 'all' || r.quizType === F.type); });
+    }
+    /* what this period is measured against */
+    function periods(rs) {
+        var w = windowOf(), cur = slice(rs, w.a, w.b), was, label;
+        if (w.len) {
+            var end = F.range === 'custom' ? w.a - 1 : w.a;
+            was = slice(rs, end - w.len, end); label = F.range === 'custom' ? 'the same number of days before' : 'the ' + F.range + ' days before';
+            return { cur: cur, now: cur, was: was, label: label };
+        }
+        var ids = []; cur.forEach(function (r) { if (ids.indexOf(r.attemptId) === -1) ids.push(r.attemptId); });
+        var half = {}; ids.slice(0, Math.floor(ids.length / 2)).forEach(function (i) { half[i] = 1; });
+        return { cur: cur, now: cur.filter(function (r) { return !half[r.attemptId]; }), was: cur.filter(function (r) { return half[r.attemptId]; }), label: 'your earlier half of quizzes', halves: true };
+    }
+
+    function opt(v, t, cur) { return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>'; }
+    function sel(name, label, opts) { return '<label class="cf-f">' + label + '<select data-cf-f="' + name + '">' + opts + '</select></label>'; }
+    function filters(rs) {
+        var sids = Object.keys(group(rs, 'subjectId')).sort(), chs = F.sid === 'all' ? [] : Object.keys(group(rs.filter(function (r) { return r.subjectId === F.sid; }), 'chapterId')).sort(byBook(F.sid));
+        return '<div class="cf-filters">' +
+            sel('range', 'Period', opt('7', 'Last 7 days', F.range) + opt('30', 'Last 30 days', F.range) + opt('90', 'Last 90 days', F.range) + opt('all', 'All time', F.range) + opt('custom', 'Custom dates', F.range)) +
+            (F.range === 'custom' ? '<label class="cf-f">From<input type="date" data-cf-f="from" value="' + esc(F.from) + '"></label><label class="cf-f">To<input type="date" data-cf-f="to" value="' + esc(F.to) + '"></label>' : '') +
+            sel('sid', 'Subject', opt('all', 'All subjects', F.sid) + sids.map(function (s) { return opt(s, code(s) + ' ' + ((subject(s) || {}).name || ''), F.sid); }).join('')) +
+            (chs.length ? sel('ch', 'Chapter', opt('all', 'All chapters', F.ch) + chs.map(function (c) { return opt(c, chName(F.sid, c), F.ch); }).join('')) : '') +
+            sel('type', 'Quiz type', opt('all', 'All quizzes', F.type) + Object.keys(TYPES).map(function (t) { return opt(t, TYPES[t], F.type); }).join('')) + '</div>';
+    }
+    function byBook(sid) {
+        var o = []; try { o = (mmDataStore[sid] || []).map(function (c) { return c.id; }); } catch (e) { /* none */ }
+        return function (a, b) { return o.indexOf(a) - o.indexOf(b); };
+    }
+
+    function tip(head, lines) { tips.push([head, lines]); return ' data-cf-tip="' + (tips.length - 1) + '" tabindex="0"'; }
+    function rateTile(k, t) {
+        var m = METRIC[k], v = metric(k, t);
+        return '<div class="cf-rate"><dt>' + m.n + '</dt><dd>' + show(v.p) + '</dd><p>' + (v.b ? v.a + ' of ' + v.b + ' ' + m.of : 'No ' + m.of + ' yet') + '</p></div>';
+    }
+
+    /* ---- charts (inline SVG) */
+    function donut(t) {
+        var r = 54, C = 2 * Math.PI * r, at = 0, gap = [t.P, t.S, t.T].filter(Boolean).length > 1 ? 2.5 : 0;
+        var arcs = ['P', 'S', 'T'].map(function (l) {
+            if (!t[l]) return '';
+            var len = t[l] / t.n * C, s = '<circle cx="70" cy="70" r="' + r + '" class="cf-arc cf-' + LV[l].c + '" stroke-dasharray="' + Math.max(0.5, len - gap).toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-at).toFixed(2) + '" transform="rotate(-90 70 70)"' +
+                tip(LV[l].n, [[t[l] + ' of ' + t.n, 'answers'], [show(pct(t[l], t.n)), 'of all answers']]) + ' aria-label="' + LV[l].n + ' ' + show(pct(t[l], t.n)) + '"/>';
+            at += len; return s;
+        }).join('');
+        return '<div class="cf-donut"><svg viewBox="0 0 140 140" role="group" aria-label="How often you choose each level">' + arcs + '<text x="70" y="68" class="cf-donut-n">' + t.n + '</text><text x="70" y="86" class="cf-donut-l">answers</text></svg>' +
+            '<ul class="cf-key">' + ['P', 'S', 'T'].map(function (l) { return '<li><i class="cf-' + LV[l].c + '"></i>' + LV[l].n + '<b>' + show(pct(t[l], t.n)) + '</b><small>' + t[l] + '</small></li>'; }).join('') + '</ul></div>';
+    }
+    function top(rs, k, name) {
+        var g = group(rs, k);
+        return Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; }).slice(0, 3).map(function (x) { return esc(name(x, g[x][0])) + ' <b>' + g[x].length + '</b>'; }).join('<br>') || '&ndash;';
+    }
+    function sixTable(rs, t, was) {
+        var max = Math.max.apply(null, ORDER.map(function (c) { return t[c]; }).concat([1])), wt = tally(was);
+        var g = group(rs, 'classification');
+        return '<div class="cf-scroll"><table class="cf-table cf-sixt"><thead><tr><th scope="col">Category</th><th scope="col">Questions</th><th scope="col">Of all answers</th><th scope="col">Within its level</th><th scope="col">Change</th><th scope="col">Mostly in subjects</th><th scope="col">Mostly in chapters</th></tr></thead><tbody>' + ORDER.map(function (c) {
+            var m = CL[c], a = pct(t[c], t.n), b = wt.n >= MIN_COMPARE && t.n >= MIN_COMPARE ? a - pct(wt[c], wt.n) : null, l = LV[m.l];
+            return '<tr><th scope="row"><strong>' + m.n + '</strong><small>' + l.n + ' + ' + (m.ok ? 'correct' : 'incorrect') + '</small></th>' +
+                '<td data-l="Questions"><span class="cf-hbar"' + tip(m.n, [[t[c] + ' of ' + t.n, 'answers']]) + '><i class="cf-' + l.c + (m.ok ? '' : ' is-wrong') + '" style="width:' + (t[c] / max * 100).toFixed(1) + '%"></i></span><b>' + t[c] + '</b></td>' +
+                '<td data-l="Of all answers">' + show(a) + '</td><td data-l="Within its level">' + show(pct(t[c], t[m.l])) + ' <small>of ' + t[m.l] + ' ' + l.n + '</small></td>' +
+                '<td data-l="Change">' + (b === null ? '<small>Not enough data</small>' : (b > 0 ? '+' : b < 0 ? '&minus;' : '') + Math.abs(b) + ' pts') + '</td>' +
+                '<td data-l="Subjects"><small>' + top(g[c] || [], 'subjectId', code) + '</small></td><td data-l="Chapters"><small>' + top(g[c] || [], 'chapterId', function (x, r) { return code(r.subjectId) + ' ' + chName(r.subjectId, x); }) + '</small></td></tr>';
+        }).join('') + '</tbody></table></div><p class="cf-key-l"><span><i class="cf-solid"></i>Correct</span><span><i class="cf-solid is-wrong"></i>Incorrect</span></p>';
+    }
+    /* one row = one subject or chapter, split into the six categories */
+    function stack(t, label) {
+        return '<span class="cf-stack">' + ORDER.map(function (c) {
+            return t[c] ? '<i class="cf-' + LV[CL[c].l].c + (CL[c].ok ? '' : ' is-wrong') + '" style="flex:' + t[c] + '"' + tip(label, [[t[c] + ' of ' + t.n, CL[c].n], [show(pct(t[c], t.n)), 'of these answers']]) + '></i>' : '';
+        }).join('') + '</span>';
+    }
+    var STACK_KEY = '<p class="cf-key-l">' + ['P', 'S', 'T'].map(function (l) { return '<span><i class="cf-' + LV[l].c + '"></i>' + LV[l].n + ' correct</span><span><i class="cf-' + LV[l].c + ' is-wrong"></i>' + LV[l].n + ' incorrect</span>'; }).join('') + '</p>';
+
+    function headCells() { return ORDER.map(function (c) { return '<th scope="col" title="' + CL[c].n + '">' + LV[CL[c].l].n + ' ' + (CL[c].ok ? '&#10003;' : '&#10007;') + '</th>'; }).join(''); }
+    function numCells(t) {
+        return ORDER.map(function (c) { return '<td data-l="' + LV[CL[c].l].n + (CL[c].ok ? ' correct' : ' incorrect') + '">' + t[c] + '</td>'; }).join('') +
+            '<td data-l="Overconfidence">' + show(pct(t.PW, t.P)) + '</td><td data-l="Lucky guess rate">' + show(pct(t.TC, t.T)) + '</td>';
+    }
+    function subjectTable(rs) {
+        var g = group(rs, 'subjectId');
+        return '<div class="cf-scroll"><table class="cf-table"><thead><tr><th scope="col">Subject</th><th scope="col">Split</th><th scope="col">Answered</th><th scope="col">Accuracy</th>' + headCells() + '<th scope="col">Overconfidence</th><th scope="col">Lucky guess</th></tr></thead><tbody>' +
+            Object.keys(g).sort().map(function (s) {
+                var t = tally(g[s]);
+                return '<tr><th scope="row"><button type="button" class="cf-link" data-cf-sid="' + esc(s) + '">' + esc(code(s)) + '</button><small>' + esc((subject(s) || {}).name) + '</small></th><td class="cf-td-stack">' + stack(t, code(s)) + '</td><td data-l="Answered">' + t.n + '</td><td data-l="Accuracy">' + show(pct(t.ok, t.n)) + '</td>' + numCells(t) + '</tr>';
+            }).join('') + '</tbody></table></div>' + STACK_KEY;
+    }
+    var FLAG = [
+        ['Strong confidence', 'good', function (t) { return t.PC / t.n >= 0.7; }],
+        ['Often overconfident', 'bad', function (t) { return t.P >= 3 && t.PW / t.P >= 0.3; }],
+        ['Many lucky guesses', 'warn', function (t) { return t.TC >= 2 && t.TC / t.n >= 0.2; }],
+        ['Right but unsure', 'warn', function (t) { return t.SC >= 2 && t.SC / t.n >= 0.25; }],
+        ['Low accuracy', 'bad', function (t) { return t.ok / t.n < 0.5; }]
+    ];
+    var SORT = {
+        book: ['Book order', null], acc: ['Lowest accuracy', function (t) { return t.ok / t.n; }], over: ['Most overconfident', function (t) { return t.P ? -t.PW / t.P : 1; }],
+        lucky: ['Most lucky guesses', function (t) { return -t.TC; }], unsure: ['Most right but unsure', function (t) { return -t.SC; }], strong: ['Strongest', function (t) { return -t.PC / t.n; }], n: ['Most answered', function (t) { return -t.n; }]
+    };
+    function chapterTable(rs) {
+        var g = group(rs, 'chapterId'), book = byBook(F.sid);
+        var list_ = Object.keys(g).map(function (c) { return { c: c, t: tally(g[c]) }; }).sort(function (a, b) {
+            var f = SORT[F.sort][1]; return (f ? f(a.t) - f(b.t) : 0) || book(a.c, b.c);
+        });
+        return '<div class="cf-bar2"><p class="cf-hint">Labels need at least ' + MIN_TREND + ' answers in a chapter.</p><label class="cf-f">Sort by<select data-cf-f="sort">' + Object.keys(SORT).map(function (k) { return opt(k, SORT[k][0], F.sort); }).join('') + '</select></label></div>' +
+            '<div class="cf-scroll"><table class="cf-table"><thead><tr><th scope="col">Chapter</th><th scope="col">Split</th><th scope="col">Answered</th><th scope="col">Accuracy</th>' + headCells() + '<th scope="col">Overconfidence</th><th scope="col">Lucky guess</th></tr></thead><tbody>' + list_.map(function (x) {
+                var t = x.t, fl = t.n >= MIN_TREND ? FLAG.filter(function (f) { return f[2](t); }).map(function (f) { return '<em class="cf-flag is-' + f[1] + '">' + f[0] + '</em>'; }).join('') : '';
+                return '<tr><th scope="row"><button type="button" class="cf-link" data-cf-ch="' + esc(x.c) + '">' + esc(chName(F.sid, x.c)) + '</button>' + fl + '</th><td class="cf-td-stack">' + stack(t, chName(F.sid, x.c)) + '</td><td data-l="Answered">' + t.n + '</td><td data-l="Accuracy">' + show(pct(t.ok, t.n)) + '</td>' + numCells(t) + '</tr>';
+            }).join('') + '</tbody></table></div>' + STACK_KEY;
+    }
+
+    /* ---- trend lines: a point only where at least MIN_TREND answers stand behind it */
+    function buckets(rs) {
+        if (!rs.length) return [];
+        var a = Date.parse(rs[0].at), z = Date.parse(rs[0].at), d = 864e5;
+        rs.forEach(function (r) { var t = Date.parse(r.at); a = Math.min(a, t); z = Math.max(z, t); });
+        var span = (z - a) / d, kind = span <= 16 ? 'day' : span <= 150 ? 'week' : 'month', o = {};
+        rs.forEach(function (r) {
+            var t = new Date(r.at), k = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+            if (kind === 'week') k.setDate(k.getDate() - (k.getDay() + 6) % 7);
+            if (kind === 'month') k.setDate(1);
+            (o[+k] = o[+k] || []).push(r);
+        });
+        return Object.keys(o).map(Number).sort(function (x, y) { return x - y; }).map(function (k) {
+            return { t: k, k: tally(o[k]), lab: kind === 'month' ? new Date(k).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' }) : day(k), long: kind === 'week' ? 'Week of ' + day(k, 1) : kind === 'month' ? new Date(k).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : day(k, 1) };
+        });
+    }
+    function lines(title, bs, keys, id) {
+        var W = 560, H = 220, L = 38, R = 12, T = 12, B = 28, n = bs.length;
+        var has = keys.map(function (k) { return bs.filter(function (b) { return metric(k[0], b.k).b >= MIN_TREND; }).length; });
+        var head = '<h3>' + title + '</h3>';
+        if (Math.max.apply(null, has) < 2) return head + '<p class="cf-empty-s">The line starts once two different days, weeks or months each have at least ' + MIN_TREND + ' answers of a kind.</p>';
+        var x = function (i) { return n === 1 ? (L + W - R) / 2 : L + (W - L - R) * (bs[i].t - bs[0].t) / (bs[n - 1].t - bs[0].t); }, y = function (p) { return T + (H - T - B) * (1 - p / 100); };
+        var grid = [0, 25, 50, 75, 100].map(function (p) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(p) + '" y2="' + y(p) + '" class="cf-grid"/><text x="' + (L - 7) + '" y="' + (y(p) + 4) + '" class="cf-ax" text-anchor="end">' + p + '%</text>'; }).join('');
+        var last = -99, labs = bs.map(function (b, i) { if (x(i) - last < 62 || (i < n - 1 && i > 0 && x(n - 1) - x(i) < 62)) return ''; last = x(i); return '<text x="' + x(i) + '" y="' + (H - 8) + '" class="cf-ax" text-anchor="' + (i === 0 && n > 1 ? 'start' : i === n - 1 && n > 1 ? 'end' : 'middle') + '">' + esc(b.lab) + '</text>'; }).join('');
+        var body = keys.map(function (k) {
+            var pts = bs.map(function (b, i) { var m = metric(k[0], b.k); return m.b >= MIN_TREND ? [x(i), y(m.p)] : null; }).filter(Boolean);
+            return '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + '" class="cf-line ' + k[1] + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" class="cf-pt ' + k[1] + '"/>'; }).join('');
+        }).join('');
+        var hit = bs.map(function (b, i) {
+            var a = i ? (x(i - 1) + x(i)) / 2 : L, z = i < n - 1 ? (x(i) + x(i + 1)) / 2 : W - R;
+            return '<g class="cf-hit"><line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + T + '" y2="' + (H - B) + '" class="cf-cross"/><rect x="' + a + '" y="' + T + '" width="' + Math.max(1, z - a) + '" height="' + (H - T - B) + '"' +
+                tip(b.long, keys.map(function (k) { var m = metric(k[0], b.k); return [m.b >= MIN_TREND ? show(m.p) : (m.b ? 'Only ' + m.b : 'None'), METRIC[k[0]].n + (m.b >= MIN_TREND ? ' (' + m.a + ' of ' + m.b + ')' : ''), k[1]]; })) + '/></g>';
+        }).join('');
+        return head + '<p class="cf-key-l cf-key-line">' + keys.map(function (k) { return '<span><i class="' + k[1] + '"></i>' + METRIC[k[0]].n + '</span>'; }).join('') + '</p>' +
+            '<svg viewBox="0 0 ' + W + ' ' + H + '" class="cf-chart" role="group" aria-label="' + esc(title) + '">' + grid + labs + body + hit + '</svg>' +
+            '<details class="cf-det"><summary>Show the numbers</summary><div class="cf-scroll"><table class="cf-table"><thead><tr><th scope="col">Period</th>' + keys.map(function (k) { return '<th scope="col">' + METRIC[k[0]].n + '</th>'; }).join('') + '</tr></thead><tbody>' + bs.map(function (b) {
+                return '<tr><th scope="row">' + esc(b.long) + '</th>' + keys.map(function (k) { var m = metric(k[0], b.k); return '<td data-l="' + METRIC[k[0]].n + '">' + show(m.p) + ' <small>' + m.a + ' of ' + m.b + '</small></td>'; }).join('') + '</tr>';
+            }).join('') + '</tbody></table></div></details>';
+    }
+
+    function progress(p) {
+        var now = tally(p.now), was = tally(p.was);
+        return '<ul class="cf-prog">' + ['pak', 'ovr', 'shk', 'lky', 'acc', 'rel'].map(function (k) {
+            var c = compare(k, now, was);
+            return '<li class="is-' + c.s + '"><span class="cf-prog-n">' + METRIC[k].n + '</span><b>' + show(c.now.p) + '</b><span class="cf-prog-s">' + (c.s === 'up' ? '&#9650; ' : c.s === 'down' ? '&#9660; ' : '') + STATUS[c.s] + '</span><small>' +
+                (c.s === 'few' ? c.now.b + ' now and ' + c.was.b + ' before; each needs ' + MIN_COMPARE + ' ' + METRIC[k].of : 'was ' + c.was.p + '% (' + c.was.a + ' of ' + c.was.b + '), now ' + c.now.a + ' of ' + c.now.b) + '</small></li>';
+        }).join('') + '</ul>';
+    }
+
+    /* ---- questions behind the numbers */
+    function strip(s) { var d = document.createElement('div'); d.innerHTML = String(s || '').replace(/<br\s*\/?>/gi, ' '); return (d.textContent || '').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim(); }
+    function loadStems(sid) {
+        if (stems[sid]) return;
+        stems[sid] = { wait: 1, by: {} };
+        var done = function (by) { stems[sid] = { by: by }; if (onPage()) drawList(); };
+        if (sid.indexOf('acf') === 0 && window.accaPractice) {
+            window.accaPractice.loadPack(sid).then(function (qs) {
+                var by = {};
+                qs.forEach(function (q) { by[q.id] = { s: (q.sc ? q.sc + ' ' : '') + q.q, a: function (v) { return window.accaPractice.plainAnswer(q, v); }, x: q.x }; });
+                done(by);
+            }).catch(function () { done({}); });
+            return;
+        }
+        var by = {}, box = {};
+        try { box = practiceDataStore[sid] || {}; } catch (e) { /* not loaded */ }
+        Object.keys(box).forEach(function (c) {
+            (box[c] || []).forEach(function (q) { by[q.id] = { s: q.qText || q.question, a: function (v) { return (Array.isArray(v) ? v : [v]).map(function (i) { return strip(q.options[i]); }).join(' | '); }, x: strip(q.working || q.explanation) }; });
+        });
+        if (Object.keys(by).length) stems[sid] = { by: by }; else delete stems[sid];
+    }
+    function questionList(rs) {
+        var t = tally(rs), cat = F.cat === 'all' ? rs : rs.filter(function (r) { return r.classification === F.cat; });
+        var show_ = cat.slice().reverse().slice(0, F.more);
+        return '<div class="cf-chips" role="radiogroup" aria-label="Confidence category">' + ['all'].concat(ORDER).map(function (c) {
+            var on = F.cat === c, n = c === 'all' ? t.n : t[c];
+            return '<button type="button" role="radio" aria-checked="' + on + '" class="cf-chipb' + (on ? ' is-on' : '') + '" data-cf-pick="' + c + '"' + (n ? '' : ' disabled') + '>' + (c === 'all' ? 'All' : CL[c].n) + ' <small>' + n + '</small></button>';
+        }).join('') + '</div>' + (show_.length ? '<div class="cf-qs">' + show_.map(function (r) {
+            loadStems(r.subjectId);
+            var b = stems[r.subjectId] || {}, q = (b.by || {})[r.questionId], h = historyOf(r.subjectId, r.questionId);
+            var tm = q ? strip(q.s) : (b.wait ? 'Opening the question…' : 'This question is no longer in the question bank.');
+            return '<details class="cf-qi"><summary><span class="cf-qi-s">' + esc(tm.length > 150 ? tm.slice(0, 147) + '…' : tm) + '</span><span class="cf-qi-m">' + chip(r.confidence) + '<span class="cf-res ' + (r.isCorrect ? 'is-ok' : 'is-bad') + '">' + (r.isCorrect ? '&#10003; Correct' : '&#10007; Incorrect') + '</span></span></summary><div class="cf-qi-b">' +
+                (q ? '<p>' + esc(tm) + '</p><p><b>Your answer:</b> ' + esc(q.a(r.selected)) + '</p><p><b>Correct answer:</b> ' + esc(q.a(r.correct)) + '</p>' + (q.x ? '<p class="cf-x">' + esc(q.x) + '</p>' : '') : '') +
+                '<p class="cf-hint">' + esc(CL[r.classification].n) + ' &middot; ' + esc(code(r.subjectId)) + ', ' + esc(chName(r.subjectId, r.chapterId)) + ' &middot; ' + TYPES[r.quizType] + ', ' + esc(day(r.at, 1)) + (CL[r.classification].tag ? ' &middot; sent to Mistake Bank' : '') + '</p>' +
+                (h.length > 1 ? '<p class="cf-hint">All ' + h.length + ' attempts: ' + h.map(function (x) { return esc(day(x.at)) + ' ' + LV[x.confidence].n + ' ' + (x.isCorrect ? '&#10003;' : '&#10007;'); }).join(' &middot; ') + '</p>' : '') + '</div></details>';
+        }).join('') + '</div>' + (cat.length > F.more ? '<button type="button" class="cf-btn" data-cf-more="1">Show more (' + (cat.length - F.more) + ' left)</button>' : '') : '<p class="cf-empty-s">No questions in this category for the period you chose.</p>');
+    }
+    function drawList() { var b = $('cf-list'); if (b) b.innerHTML = questionList(periods(scope(rows(completed()))).cur); }
+
+    function quizList(atts) {
+        var w = windowOf(), l = atts.filter(function (a) { var t = Date.parse(a.fin); return t >= w.a && t <= w.b && (F.sid === 'all' || a.sid === F.sid) && (F.type === 'all' || a.type === F.type); }).reverse();
+        return l.length ? '<ul class="cf-quizzes">' + l.slice(0, 12).map(function (a) {
+            var t = tally(rows([a]));
+            return '<li><span class="cf-qz-t"><strong>' + esc(a.lab || code(a.sid)) + '</strong><small>' + esc(day(a.fin, 1)) + ' &middot; ' + TYPES[a.type] + (a.st === 'completed' ? '' : ' &middot; not finished') + '</small></span>' + stack(t, a.lab || code(a.sid)) + '<b>' + t.ok + '/' + t.n + '</b></li>';
+        }).join('') + '</ul>' + (l.length > 12 ? '<p class="cf-hint">Showing the latest 12 of ' + l.length + '.</p>' : '') : '<p class="cf-empty-s">None in this period.</p>';
+    }
+
+    function onPage() { try { return currentView === 'confidence'; } catch (e) { return false; } }
+    function card(cls, title, note, body) { return '<section class="cf-card ' + cls + '">' + (title ? '<h3>' + title + '</h3>' : '') + (note ? '<p class="cf-hint">' + note + '</p>' : '') + body + '</section>'; }
+
+    function render() {
+        var host = $('cf-root');
+        if (!host) return;
+        tips = [];
+        var ae = document.activeElement, fk = ae && host.contains(ae) ? ae.getAttribute('data-cf-f') : null;
+        var done = completed(), every = rows(done), open = list().filter(function (a) { return a.st !== 'completed'; });
+        if (!every.length) {
+            var wait = !pulled && uid() !== 'local' && navigator.onLine !== false && !render.waited;
+            if (wait) { render.waited = true; setTimeout(function () { if (onPage()) render(); }, 3500); }
+            host.innerHTML = wait ? '<div class="cf-load" role="status"><span aria-hidden="true"></span>Loading your results&hellip;</div>' :
+                '<div class="cf-zero"><div class="cf-zero-i">' + ['P', 'S', 'T'].map(function (l) { return '<span class="cf-' + LV[l].c + '">' + svg(ICON[l], 24) + '</span>'; }).join('') + '</div><h2>No finished quiz with Pakka, Shak or Tukka yet</h2><p>Finish one chapter quiz or custom quiz. After every answer, say how sure you are. This page then shows whether your confidence matches what you know.</p><button type="button" class="cf-btn cf-btn--main" data-cf-go="practice">Open Practice Centre</button></div>';
+            return;
+        }
+        if (F.sid !== 'all' && !every.some(function (r) { return r.subjectId === F.sid; })) { F.sid = 'all'; F.ch = 'all'; }
+        var p = periods(scope(every)), t = tally(p.cur), bs = buckets(p.cur);
+        var html = filters(every);
+        if (!t.n) html += '<div class="cf-zero"><h2>No answers match these filters</h2><p>Choose a longer period or another subject.</p><button type="button" class="cf-btn cf-btn--main" data-cf-go="reset">Show everything</button></div>';
+        else html +=
+            '<dl class="cf-kpis"><div class="cf-kpi"><dt>Questions attempted</dt><dd>' + t.n + '</dd></div>' + [['PC', 'Confident and correct'], ['PW', 'Overconfidence'], ['SC', 'Correct but uncertain'], ['TC', 'Lucky guess'], ['SW', 'Incorrect and uncertain'], ['TW', 'Incorrect guess']].map(function (k) {
+                return '<div class="cf-kpi cf-' + LV[CL[k[0]].l].c + '"><dt>' + svg(ICON[CL[k[0]].l], 14) + k[1] + '</dt><dd>' + t[k[0]] + '</dd></div>';
+            }).join('') + '</dl>' +
+            '<dl class="cf-rates">' + ['acc', 'pak', 'ovr', 'lky', 'rel'].map(function (k) { return rateTile(k, t); }).join('').replace('Pakka accuracy', 'Confidence accuracy') + '</dl>' +
+            '<div class="cf-grid2">' + card('', 'How you answer', '', donut(t)) +
+            card('', 'Your progress', 'Compared with ' + p.label + '. A change under ' + STEADY + ' points counts as steady.', progress(p)) + '</div>' +
+            card('', 'The six categories', 'Change is in percentage points of all answers, against ' + p.label + '.', sixTable(p.cur, t, p.was)) +
+            '<div class="cf-grid2">' + card('', '', '', lines('Accuracy over time', bs, [['pak', 'cf-p'], ['acc', 'cf-m1'], ['rel', 'cf-m2']], 'a')) + card('', '', '', lines('Overconfidence and lucky guesses', bs, [['ovr', 'cf-m3'], ['lky', 'cf-t']], 'b')) + '</div>' +
+            (F.ch === 'all' ? (F.sid === 'all' ? card('', 'Subject by subject', 'Select a subject to see its chapters.', subjectTable(p.cur)) : card('', esc(code(F.sid)) + ' chapter by chapter', '', chapterTable(p.cur))) : '') +
+            card('', 'Your questions', 'Latest first.', '<div id="cf-list">' + questionList(p.cur) + '</div>') +
+            card('', 'Finished quizzes', '', quizList(done));
+        if (open.length) html += card('cf-open', 'Not finished', 'These quizzes were left before the end. They are kept here and are not part of any figure above.', quizList(open));
+        html += '<p class="cf-hint cf-foot">Only finished quizzes from the Practice Centre and Custom Quiz Builder count, from the day this check was added. Mock exams are not included.</p>';
+        host.innerHTML = html;
+        if (fk) { var el = host.querySelector('[data-cf-f="' + fk + '"]'); if (el) el.focus({ preventScroll: true }); }
+    }
+
+    /* small card on the Dashboard */
+    function dashCard() {
+        var t = tally(rows(completed())), dc = 'rd-dash-card cf-dash';
+        var top_ = '<div class="rd-dash-card-top"><div><h2 class="rd-dash-h">Confidence Analytics</h2><p class="rd-dash-fine">' + (t.n ? 'Does your confidence match what you know?' : 'Say Pakka, Shak or Tukka in your next quiz and see if your confidence matches your knowledge.') + '</p></div>' +
+            '<button type="button" class="rd-dash-btn rd-dash-btn-sm rd-dash-btn-soft" data-cf-open="1">' + (t.n ? 'Open analytics' : 'See how it works') + '</button></div>';
+        if (!t.n) return '<section class="' + dc + '">' + top_ + '</section>';
+        return '<section class="' + dc + '">' + top_ + '<dl class="cf-rates cf-rates--s">' + ['rel', 'pak', 'ovr', 'lky'].map(function (k) { return rateTile(k, t); }).join('') + '</dl></section>';
+    }
+
+    /* ==================================================================
+     * 5. EVENTS AND WIRING
+     * ================================================================== */
+    var pend = 0;
+    function refresh() {
+        clearTimeout(pend);
+        pend = setTimeout(function () { if (onPage()) render(); if (typeof renderRealStats === 'function') try { renderRealStats(); } catch (e) { /* not ready */ } }, 60);
+    }
+    function go(v) { if (typeof switchView === 'function') switchView(v); }
+    function onClick(e) {
+        var t = e.target.closest ? e.target.closest('[data-cf-res],[data-cf-lv],[data-cf-open],[data-cf-sid],[data-cf-ch],[data-cf-pick],[data-cf-more],[data-cf-go]') : null;
+        if (!t || t.disabled) return;
+        if (t.hasAttribute('data-cf-res')) {
+            var kind = t.getAttribute('data-kind');
+            if (t.getAttribute('data-cf-res') === 'resume') { if (resumers[kind]) resumers[kind](); }
+            else { drop(kind); var c = t.closest('.cf-resume'); if (c) c.remove(); }
+        }
+        else if (t.hasAttribute('data-cf-lv')) {
+            var box = t.closest('[data-cf-ask]'), h = box && handlers[box.getAttribute('data-cf-ask')];
+            if (h) h(t.getAttribute('data-cf-lv'));
+        }
+        else if (t.hasAttribute('data-cf-open')) go('confidence');
+        else if (t.hasAttribute('data-cf-sid')) { F.sid = t.getAttribute('data-cf-sid'); F.ch = 'all'; F.more = 10; render(); toTop(); }
+        else if (t.hasAttribute('data-cf-ch')) { F.ch = t.getAttribute('data-cf-ch'); F.more = 10; render(); toTop(); }
+        else if (t.hasAttribute('data-cf-pick')) { F.cat = t.getAttribute('data-cf-pick'); F.more = 10; drawList(); var b = document.querySelector('[data-cf-pick="' + F.cat + '"]'); if (b) b.focus({ preventScroll: true }); }
+        else if (t.hasAttribute('data-cf-more')) { F.more += 20; drawList(); }
+        else if (t.getAttribute('data-cf-go') === 'practice') go('practice');
+        else { F = { range: 'all', from: '', to: '', sid: 'all', ch: 'all', type: 'all', cat: 'all', sort: 'book', more: 10 }; render(); }
+    }
+    function toTop() { var m = document.querySelector('.content-area'); if (m) m.scrollTop = 0; }
+    function onChange(e) {
+        var k = e.target.getAttribute && e.target.getAttribute('data-cf-f');
+        if (!k) return;
+        F[k] = e.target.value; F.more = 10;
+        if (k === 'sid') F.ch = 'all';
+        render();
+    }
+    function onTip(e) {
+        var box = $('cf-tip'), t = e.target.closest ? e.target.closest('[data-cf-tip]') : null;
+        if (!t || e.type === 'focusout' || e.type === 'pointerleave') { if (box) box.hidden = true; return; }
+        var d = tips[+t.getAttribute('data-cf-tip')];
+        if (!d) return;
+        if (!box) { box = document.createElement('div'); box.id = 'cf-tip'; box.setAttribute('role', 'status'); document.body.appendChild(box); }
+        box.textContent = '';
+        var h = document.createElement('div'); h.className = 'cf-tip-h'; h.textContent = d[0]; box.appendChild(h);
+        d[1].forEach(function (l) {
+            var r = document.createElement('div'), i = document.createElement('i'), b = document.createElement('b'), s = document.createElement('span');
+            if (l[2]) { i.className = l[2]; r.appendChild(i); }
+            b.textContent = l[0]; s.textContent = l[1]; r.appendChild(b); r.appendChild(s); box.appendChild(r);
+        });
+        box.hidden = false;
+        var q = t.getBoundingClientRect(), x = e.clientX || q.left + q.width / 2, y = e.clientY || q.top, w = box.offsetWidth, hh = box.offsetHeight;
+        box.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x + 14)) + 'px';
+        box.style.top = Math.max(8, y - hh - 12 < 8 ? y + 18 : y - hh - 12) + 'px';
+    }
+    function onKey(e) {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !/^[pst]$/i.test(e.key) || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') || document.querySelector('dialog[open], #sc-pop.is-open')) return;
+        try { if (currentView !== 'practice') return; } catch (x) { return; }
+        var b = [].slice.call(document.querySelectorAll('[data-cf-ask] [data-cf-lv="' + e.key.toUpperCase() + '"]')).filter(function (n) { return n.offsetParent && !n.disabled; })[0];
+        if (b) { e.preventDefault(); b.click(); }
+    }
+    function after(name, run, before) {
+        var orig = window[name];
+        if (typeof orig !== 'function') return;
+        window[name] = function () {
+            if (before) try { before.apply(null, arguments); } catch (e) { console.error('[confidence] ' + name, e); }
+            var r = orig.apply(this, arguments);
+            try { run.apply(null, [r].concat([].slice.call(arguments))); } catch (e) { console.error('[confidence] ' + name, e); }
+            return r;
+        };
+    }
+    function boot() {
+        if (window.__pbVerifyRoute) return;
+        document.addEventListener('click', onClick);
+        /* once an answer is chosen, the confidence buttons should be on screen (small phones) */
+        document.addEventListener('click', function () {
+            var was = document.querySelector('[data-cf-ask].is-off');
+            if (was) setTimeout(function () {
+                var p = document.querySelector('[data-cf-ask]:not(.is-off)');
+                if (p && p.getBoundingClientRect().bottom > window.innerHeight - parseFloat(getComputedStyle(p).scrollMarginBottom || 0)) p.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            }, 0);
+        }, true);
+        document.addEventListener('change', onChange);
+        document.addEventListener('keydown', onKey);
+        ['pointermove', 'focusin', 'focusout'].forEach(function (n) { document.addEventListener(n, onTip); });
+        document.addEventListener('scroll', function () { var b = $('cf-tip'); if (b) b.hidden = true; }, true);
+        window.addEventListener('online', pushPending);
+        window.addEventListener('storage', function (e) { if (e.key === key()) { memUid = null; refresh(); } });
+        window.addEventListener('pb:bank-ready', function () { if (onPage()) drawList(); });
+        ['pointerdown', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { auto = null; }, true); });
+        after('renderPracticeChapterGrid', tryResume);
+        window.addEventListener('pb:bank-ready', tryResume);
+        window.addEventListener('load', function () { setTimeout(tryResume, 0); });
+        after('applyView', function (r, v) { if (v === 'confidence') render(); });
+        after('fsPullData', function (p) { Promise.resolve(p).then(pull, pull); });
+        after('fsClearCloudData', function () { }, wipe);
+        if (onPage()) render();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+
+    window.pbConfidence = {
+        LEVELS: LV, CLASSES: CL, classify: classify, commit: commit, active: active, drop: drop, abandon: abandon, setClosed: setClosed, resumeCard: resumeCard, onResume: function (k, fn) { resumers[k] = fn; },
+        panel: panel, sync: sync, chip: chip, verdict: verdict, report: report, catChips: catChips, mistakeMeta: mistakeMeta, dashCard: dashCard,
+        on: function (ctx, fn) { handlers[ctx] = fn; },
+        attempts: list, completed: completed, records: function () { return rows(list()); }, tally: tally, metric: metric, compare: compare, insights: insights, historyOf: historyOf,
+        pull: pull, render: render
+    };
+})();
+</script>
 <script data-redesign="rd-zcustom-quiz.js">
 /* =====================================================================
  * rd-zcustom-quiz.js — CUSTOM QUIZ BUILDER (Practice Centre, PRC + ACCA Foundation)
@@ -39875,7 +41061,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             cfg: { n: n, diff: cfg.diff, mode: cfg.mode, alloc: cfg.mode === 'priority' ? pickAlloc(cfg) : {}, shufQ: !!cfg.shufQ, shufO: !!cfg.shufO, mins: cfg.timer ? cfg.mins : 0 },
             q: picked.map(function (it) { return it.id; }),
             p: picked.map(function (it) { return optionOrder(it, cfg.shufO); }),
-            a: picked.map(function () { return null; }), f: picked.map(function () { return 0; }), s: picked.map(function () { return 0; }),
+            a: picked.map(function () { return null; }), c: picked.map(function () { return null; }), f: picked.map(function () { return 0; }), s: picked.map(function () { return 0; }),
             i: 0, at: new Date().toISOString(), spent: 0, u: 0
         } };
     }
@@ -39926,6 +41112,30 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         return sane(a) && a.level === l && !doneList().some(function (d) { return d.id === a.id; }) ? a : null;
     }
     function putActive(l, att) { var m = read(kActive(), {}); if (att) m[l] = att; else delete m[l]; return write(kActive(), m); }
+    /* confidence check (rd-zconfidence.js): every answer needs Pakka, Shak or Tukka */
+    var CF = window.pbConfidence || null;
+    function whole(i) { var it = banks[A.sid].byId[A.q[i]]; return has(A.a[i]) && (!it.multi || A.a[i].length === it.key.length); }
+    function settled(i) { return !CF || (whole(i) && !!A.c[i]); }
+    function frontier() { for (var i = 0; i < A.q.length; i++) if (!settled(i)) return i; return A.q.length; }
+    function setConf(l) { if (ui.screen !== 'play' || !A || A.fin || !whole(A.i)) return; A.c[A.i] = l; save(); render(); }
+    /* the attempt as the confidence record keeps it; null for quizzes taken before the check existed */
+    function confRecord(att, st) {
+        var b = banks[att.sid], rows = [], no = 0;
+        if (!CF || !b || !Array.isArray(att.c)) return null;
+        att.q.forEach(function (id, i) {
+            var it = b.byId[id];
+            if (!it || !has(att.a[i])) return;
+            if (!att.c[i]) { no++; return; }
+            rows.push([id, it.ch, att.a[i], it.multi ? it.key : it.key[0], att.c[i], right(it, att.a[i]) ? 1 : 0]);
+        });
+        return rows.length || !no ? { id: att.id, type: 'custom', sid: att.sid, ch: att.ch.length === 1 ? att.ch[0] : '', lab: code(att.sid) + ' Custom quiz', at: att.at, fin: att.fin || new Date().toISOString(), st: st, n: att.q.length, skip: att.q.length - rows.length - no, noconf: no, q: rows } : null;
+    }
+    /* thrown away unfinished: kept as an abandoned record, never counted */
+    function discard(l) {
+        var old = activeFor(l);
+        putActive(l, null);
+        if (old && CF) loadBank(old.sid).then(function () { var rec = confRecord(old, 'abandoned'); if (rec) CF.abandon(rec); }).catch(function () { /* nothing to record */ });
+    }
     function save() {
         if (!A || A.fin) return;
         A.u++;
@@ -39965,20 +41175,21 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     /* The finished quiz as an ordinary practice session (same shape the chapter
        quiz writes), with the custom quiz details alongside. */
     function sessionOf(att, r) {
-        var b = banks[att.sid], items = att.q.map(function (id) { return b.byId[id]; });
+        var b = banks[att.sid], items = att.q.map(function (id) { return b.byId[id]; }), cf = att.c || [];
+        function snap(it, i) {
+            var q = it.raw, t = it.acca ? esc : function (x) { return x; };
+            return { qid: it.id, subjectId: att.sid, chapter: it.ch, qText: (it.scenario ? t(it.scenario) + '<br><br>' : '') + t(it.stem), options: it.opts.map(t),
+                chosen: has(att.a[i]) ? att.a[i] : null, correct: it.multi ? it.key : it.key[0],
+                working: it.acca ? t([q.x].concat(q.st || []).join(' ')) : (q.working || q.explanation || ''), at: att.fin, source: 'Custom quiz' };
+        }
         return clone({
             version: 'custom-1', sessionId: att.id, mode: 'CUSTOM_QUIZ', uid: uid(), level: att.level, subjectId: att.sid,
             label: code(att.sid) + ' - Custom quiz', chapterIds: att.ch, config: att.cfg, timeTakenSeconds: att.secs,
             startedAt: att.at, finishedAt: att.fin,
             questions: items.map(function (it, i) { return { id: it.id, subjectId: att.sid, chapter: it.ch, marks: 1, status: has(att.a[i]) ? 'answered' : 'unanswered' }; }),
-            results: items.map(function (it, i) { var ok = r.st[i] === 'ok'; return { questionId: it.id, awarded: ok ? 1 : 0, maxMarks: 1, percent: ok ? 100 : 0, answered: has(att.a[i]) }; }),
-            wrong: items.map(function (it, i) {
-                if (r.st[i] === 'ok') return null;
-                var q = it.raw, t = it.acca ? esc : function (x) { return x; };
-                return { qid: it.id, subjectId: att.sid, chapter: it.ch, qText: (it.scenario ? t(it.scenario) + '<br><br>' : '') + t(it.stem), options: it.opts.map(t),
-                    chosen: has(att.a[i]) ? att.a[i] : null, correct: it.multi ? it.key : it.key[0],
-                    working: it.acca ? t([q.x].concat(q.st || []).join(' ')) : (q.working || q.explanation || ''), at: att.fin, source: 'Custom quiz' };
-            }).filter(Boolean),
+            results: items.map(function (it, i) { var ok = r.st[i] === 'ok'; return { questionId: it.id, awarded: ok ? 1 : 0, maxMarks: 1, percent: ok ? 100 : 0, answered: has(att.a[i]), confidence: cf[i] || null }; }),
+            wrong: items.map(function (it, i) { return r.st[i] === 'ok' ? null : snap(it, i); }).filter(Boolean),
+            lucky: items.map(function (it, i) { return r.st[i] === 'ok' && cf[i] === 'T' ? snap(it, i) : null; }).filter(Boolean),
             totals: { questions: r.n, awarded: r.ok, marks: r.n, percentage: r.pct }
         });
     }
@@ -39987,6 +41198,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         if (!r || !fn('practiceCentrePersistSession')) return false;
         var all = read('pc_sessions', []);
         if (!Array.isArray(all) || !all.some(function (s) { return s && s.sessionId === att.id; })) practiceCentrePersistSession(sessionOf(att, r));
+        var rec = confRecord(att, 'completed');
+        if (rec) CF.commit(rec);
         var list = doneList();
         list.forEach(function (d) { if (d.id === att.id) d.log = 1; });
         putDone(list);
@@ -40010,6 +41223,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         ui.loading = true; ui.err = ''; render();
         loadBank(ui.cfg.sid).then(function () {
             ui.loading = false;
+            if (activeFor(l)) discard(l);
             var g = generate(ui.cfg, l);
             if (g.error) { ui.step = g.error.step; ui.err = g.error.msg; render(); return; }
             A = g.attempt; A.s[0] = 1; ui.filter = 'all'; ui.notice = '';
@@ -40025,10 +41239,11 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         ui.loading = true; ui.screen = 'play'; A = null; render();
         loadBank(att.sid).then(function (b) {
             ui.loading = false;
+            if (!Array.isArray(att.c) || att.c.length !== att.q.length) att.c = att.q.map(function () { return null; });   /* started before the confidence check */
             /* a question withdrawn from the bank since then cannot be marked */
             var keep = att.q.map(function (id) { return !!b.byId[id]; });
             if (keep.indexOf(false) !== -1) {
-                ['q', 'p', 'a', 'f', 's'].forEach(function (k) { att[k] = att[k].filter(function (x, i) { return keep[i]; }); });
+                ['q', 'p', 'a', 'c', 'f', 's'].forEach(function (k) { att[k] = att[k].filter(function (x, i) { return keep[i]; }); });
                 att.i = Math.min(att.i, Math.max(0, att.q.length - 1));
                 ui.notice = 'Some questions in this quiz are no longer in the question bank, so they were taken out.';
                 if (!att.q.length) { putActive(l, null); A = null; show('build'); render(); return; }
@@ -40328,7 +41543,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var picks = it.multi ? (cur || []) : (cur === null ? [] : [cur]);
         var c = { ans: 0, seen: 0, 'new': 0, flag: 0 };
         A.q.forEach(function (q, k) { c[state(k)]++; if (A.f[k]) c.flag++; });
-        var optG = it.raw.optionGraphs;
+        var optG = it.raw.optionGraphs, front = frontier();
         var opts = order.map(function (o, k) {
             var on = picks.indexOf(o) !== -1;
             return '<li><button type="button" class="' + P + '-opt' + (on ? ' is-picked' : '') + '" ' + (it.multi ? 'role="checkbox" aria-checked' : 'aria-pressed') + '="' + on + '" data-cq="pick" data-v="' + o + '" data-k="o' + k + '">' +
@@ -40336,7 +41551,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         }).join('');
         var pal = A.q.map(function (q, k) {
             var st = state(k);
-            return '<button type="button" class="' + P + '-dot cq-dot is-' + st + (A.f[k] ? ' is-flag' : '') + (k === i ? ' is-cur' : '') + '" data-cq="goto" data-v="' + k + '" data-k="p' + k + '" aria-label="Question ' + (k + 1) + ', ' + STATE_TXT[st] + (A.f[k] ? ', marked for review' : '') + '"' + (k === i ? ' aria-current="step"' : '') + '>' + (k + 1) + '</button>';
+            return '<button type="button" class="' + P + '-dot cq-dot is-' + st + (A.f[k] ? ' is-flag' : '') + (k === i ? ' is-cur' : '') + (k > front ? ' is-lock" disabled title="Answer the questions before this one first' : '') + '" data-cq="goto" data-v="' + k + '" data-k="p' + k + '" aria-label="Question ' + (k + 1) + ', ' + STATE_TXT[st] + (A.f[k] ? ', marked for review' : '') + '"' + (k === i ? ' aria-current="step"' : '') + '>' + (k + 1) + '</button>';
         }).join('');
         var ch = chapter(A.sid, it.ch);
         return '<div class="cq-play"><header class="cq-pbar"><div class="cq-pbar-t"><span class="' + P + '-eyebrow">Custom quiz &middot; ' + esc(code(A.sid)) + '</span>' +
@@ -40352,9 +41567,10 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<h3 class="' + P + '-stem" id="cq-stem">' + rich(it.stem) + '</h3>' + graph(it.raw.graph, false) +
             (it.multi ? '<p class="cq-hint" aria-live="polite">Select ' + it.key.length + '. <strong>' + picks.length + ' chosen.</strong>' + (ui.full ? ' Remove one before you choose another.' : '') + '</p>' : '') +
             '<ol class="' + P + '-opts' + (optG ? ' ' + P + '-opts--graphs' : '') + '" aria-labelledby="cq-stem">' + opts + '</ol>' +
+            (CF ? CF.panel('custom', whole(i), A.c[i]) : '') +
             '<div class="' + P + '-qnav"><button type="button" class="' + P + '-btn ' + P + '-btn--ghost" data-cq="goto" data-v="' + (i - 1) + '" data-k="prev"' + (i ? '' : ' disabled') + '>' + ICON.left + 'Previous</button>' +
             '<button type="button" class="' + P + '-link cq-clear" data-cq="clear" data-k="clear"' + (has(cur) ? '' : ' disabled') + '>Clear response</button>' +
-            (i < n - 1 ? '<button type="button" class="' + P + '-btn" data-cq="goto" data-v="' + (i + 1) + '" data-k="next">Next' + ICON.right + '</button>' : '<button type="button" class="' + P + '-btn" data-cq="ask" data-k="next">Submit quiz</button>') +
+            (i < n - 1 ? '<button type="button" class="' + P + '-btn" data-cq="goto" data-v="' + (i + 1) + '" data-k="next"' + (front > i ? '' : ' disabled') + '>Next' + ICON.right + '</button>' : '<button type="button" class="' + P + '-btn" data-cq="ask" data-k="next"' + (settled(i) ? '' : ' disabled') + '>Submit quiz</button>') +
             '</div></article>' +
             '<aside class="' + P + '-panel cq-pal"><h3 class="' + P + '-h3">Questions</h3><div class="cq-dots">' + pal + '</div>' +
             '<ul class="cq-leg"><li><i class="is-ans"></i>Answered<b>' + c.ans + '</b></li><li><i class="is-seen"></i>Not answered<b>' + c.seen + '</b></li><li><i class="is-new"></i>Not visited<b>' + c['new'] + '</b></li><li><i class="is-flag"></i>Marked for review<b>' + c.flag + '</b></li></ul>' +
@@ -40367,6 +41583,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var i = A.i, it = banks[A.sid].byId[A.q[i]];
         if (!(o >= 0 && o < it.opts.length)) return;
         ui.full = false;
+        var was = JSON.stringify(A.a[i]);
         if (!it.multi) A.a[i] = o;
         else {
             var cur = (A.a[i] || []).slice(), at = cur.indexOf(o);
@@ -40375,10 +41592,11 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             else ui.full = true;
             A.a[i] = cur.length ? cur : null;
         }
+        if (JSON.stringify(A.a[i]) !== was) A.c[i] = null;      /* a different answer needs its own confidence */
         save(); render();
     }
     function go(k) {
-        if (!(k >= 0 && k < A.q.length)) return;
+        if (!(k >= 0 && k < A.q.length) || k > frontier()) return;
         A.i = k; A.s[k] = 1; ui.full = false;
         save(); render();
         var card = document.querySelector('#cq-root .' + P + '-card');
@@ -40396,6 +41614,12 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     }
     function closeAsk() { var d = $('cq-ask'); if (d && d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
     function askSubmit() {
+        var gap = CF ? A.q.map(function (q, i) { return has(A.a[i]) && !settled(i); }).indexOf(true) : -1;
+        if (gap !== -1) {
+            if (gap !== A.i) go(gap);
+            ask('Question ' + (gap + 1) + ' is not finished', '<p>' + (whole(gap) ? 'Choose Pakka, Shak or Tukka for it' : 'Complete your answer and choose Pakka, Shak or Tukka') + ', or clear the response to leave it unanswered.</p>', [['Go back to it', 'noask']]);
+            return;
+        }
         var ans = 0, part = 0, fl = 0;
         A.q.forEach(function (id, i) {
             if (has(A.a[i])) ans++;
@@ -40427,6 +41651,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var r = grade(A), head = '<div class="' + P + '-qtop"><button type="button" class="' + P + '-link" data-cq="close" data-k="close">' + ICON.left + 'Practice Centre</button></div>';
         if (!r) return head + '<div class="cq-empty"><p>Some questions from this quiz are no longer in the question bank, so it cannot be reviewed. Your recorded score was ' + ((A.r || {}).ok || 0) + ' out of ' + A.q.length + '.</p></div>';
         var x = insight(r), C = 2 * Math.PI * 52;
+        var rec = confRecord(A, 'completed'), cat = CF && CF.CLASSES[ui.filter] ? ui.filter : null;
+        var shown = function (s, i) { return cat ? s !== 'skip' && CF.classify((A.c || [])[i], s === 'ok') === cat : ui.filter === 'all' || ui.filter === s; };
         var kpi = function (k, v, t) { return '<div><dt>' + k + '</dt><dd class="' + P + '-num' + (t || '') + '">' + v + '</dd></div>'; };
         var rows = Object.keys(r.by).map(function (c) {
             var b = r.by[c], p = pct(b.ok, b.n), ch = chapter(A.sid, c);
@@ -40456,12 +41682,13 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<p class="' + P + '-lede">' + esc(chNums(A)) + ' &middot; ' + esc(diffName(A.cfg.diff)) + ' difficulty</p>' +
             '<dl class="' + P + '-kpis ' + P + '-kpis--inline">' + kpi('Questions', r.n) + kpi('Attempted', r.ok + r.bad) + kpi('Correct', r.ok, ' is-good') + kpi('Incorrect', r.bad, ' is-weak') + kpi('Unanswered', r.skip) + kpi('Time taken', clock(A.secs || 0)) + '</dl>' +
             '<div class="' + P + '-res-acts"><button type="button" class="' + P + '-btn" data-cq="open" data-k="again">Build another quiz</button><button type="button" class="' + P + '-btn ' + P + '-btn--ghost" data-cq="challenge" data-k="challenge">Challenge a Friend</button></div></div></section>' +
+            (rec ? CF.report(rec, cat) : '') +
             '<section class="' + P + '-panel cq-sec"><h3 class="' + P + '-h3">Chapter by chapter</h3><table class="cq-table"><thead><tr><th scope="col">Chapter</th><th scope="col">Questions</th><th scope="col">Correct</th><th scope="col">Incorrect</th><th scope="col">Unanswered</th><th scope="col">Score</th></tr></thead><tbody>' + rows + '</tbody></table></section>' +
             '<div class="cq-two"><section class="' + P + '-panel"><h3 class="' + P + '-h3">What this tells you</h3>' + ana + '</section>' +
             '<section class="' + P + '-panel"><h3 class="' + P + '-h3">Question map</h3><p class="cq-hint">Select a number to open that question.</p><div class="cq-dots">' + cells + '</div>' +
             '<div class="' + P + '-legend"><span><i class="is-ok"></i>Correct</span><span><i class="is-bad"></i>Incorrect</span><span><i></i>Unanswered</span></div></section></div>' +
-            '<section class="cq-rev"><div class="cq-bar"><h3 class="cq-q">Answer review</h3><div class="cq-chips" role="radiogroup" aria-label="Which questions to show">' + tabs + '</div></div>' +
-            r.st.map(function (s, i) { return ui.filter === 'all' || ui.filter === s ? reviewItem(i, s) : ''; }).join('') + '</section>';
+            '<section class="cq-rev"><div class="cq-bar"><h3 class="cq-q">Answer review</h3><div class="cq-chips" role="radiogroup" aria-label="Which questions to show">' + tabs + '</div></div>' + (rec ? CF.catChips(rec, cat) : '') +
+            r.st.map(function (s, i) { return shown(s, i) ? reviewItem(i, s) : ''; }).join('') + '</section>';
     }
 
     function reviewItem(i, st) {
@@ -40480,6 +41707,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             : part('Explanation', rich(q.working || q.explanation)) + part('Examiner tip', q.examTip ? rich(q.examTip) : '') + part('Roman Urdu', q.romanUrdu ? rich(q.romanUrdu) : '');
         return '<article class="' + P + '-ritem is-' + st + '" id="cq-r' + i + '" tabindex="-1"><div class="' + P + '-ritem-h"><span>Question ' + (i + 1) + '</span><span class="' + P + '-rstate">' +
             (st === 'ok' ? ICON.check + 'Correct' : st === 'bad' ? ICON.cross + 'Incorrect' : 'Unanswered') + '</span>' + (it.d ? '<span>' + diffName(it.d) + '</span>' : '') + '</div>' +
+            (CF && st !== 'skip' ? CF.verdict((A.c || [])[i], st === 'ok') : '') +
             '<p class="cq-chref">' + chName(A.sid, it.ch) + '</p>' + (it.scenario ? '<div class="cq-scn">' + rich(it.scenario) + '</div>' : '') +
             '<div class="' + P + '-stem ' + P + '-stem--sm">' + rich(it.stem) + '</div>' + graph(q.graph, false) +
             '<ol class="' + P + '-ropts">' + opts + '</ol><p class="cq-yours">Your answer: <b>' + (mine.length ? let_(mine) : 'none') + '</b> &middot; Correct answer: <b>' + let_(it.key) + '</b></p>' +
@@ -40505,6 +41733,15 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
      * 9. EVENTS
      * ================================================================== */
     function onClick(e) {
+        var cat = CF && e.target.closest ? e.target.closest('#cq-root [data-cf-cat]') : null;
+        if (cat) {
+            if (cat.disabled || ui.screen !== 'result') return;
+            var on = cat.getAttribute('data-cf-cat'), rep = !!cat.closest('.cf-report');
+            ui.filter = ui.filter === on ? 'all' : on; render();
+            var rv = rep && ui.filter === on ? document.querySelector('#cq-root .cq-rev') : null;
+            if (rv) rv.scrollIntoView({ block: 'start' });
+            return;
+        }
         var t = e.target.closest ? e.target.closest('[data-cq]') : null;
         if (!t || t.disabled || !t.closest('#cq-root, #cq-launcher, #cq-ask, #cq-progress')) return;
         var act = t.getAttribute('data-cq'), v = t.getAttribute('data-v'), c = ui.cfg;
@@ -40513,8 +41750,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             case 'challenge': if (window.pbChallenge) window.pbChallenge.create(A); break;
             case 'close': close(); top(); break;
             case 'resume': resume(level()); break;
-            case 'discard': ask('Discard this quiz?', '<p>Your answers will be deleted and the quiz will not be marked or recorded.</p>', [['Keep it', 'noask', ' ' + P + '-btn--ghost'], ['Discard quiz', 'dodiscard', ' ' + P + '-btn--danger']]); break;
-            case 'dodiscard': closeAsk(); putActive(level(), null); refresh(); break;
+            case 'discard': ask('Discard this quiz?', '<p>The quiz will not be marked and will not count in your results.</p>', [['Keep it', 'noask', ' ' + P + '-btn--ghost'], ['Discard quiz', 'dodiscard', ' ' + P + '-btn--danger']]); break;
+            case 'dodiscard': closeAsk(); discard(level()); refresh(); break;
             case 'noask': closeAsk(); break;
             case 'result':
                 var d = doneList().filter(function (a) { return a.id === v; })[0];
@@ -40534,15 +41771,15 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             case 'mode': if (v === 'priority' && c.mode !== v) { c.alloc = {}; reAlloc(); } c.mode = v; tidy(); render(); break;
             case 'inc': case 'dec': c.alloc[v] = Math.max(0, (c.alloc[v] || 0) + (act === 'inc' ? 1 : -1)); tidy(); render(); break;
             case 'generate':
-                if (activeFor(ui.level)) ask('Start a new quiz?', '<p>Your unfinished quiz will be deleted. It will not be marked or recorded.</p>', [['Resume the old one', 'resume2', ' ' + P + '-btn--ghost'], ['Start new quiz', 'fresh']]);
+                if (activeFor(ui.level)) ask('Start a new quiz?', '<p>Your unfinished quiz will be closed. It will not be marked and will not count in your results.</p>', [['Resume the old one', 'resume2', ' ' + P + '-btn--ghost'], ['Start new quiz', 'fresh']]);
                 else start();
                 break;
-            case 'fresh': closeAsk(); putActive(ui.level, null); start(); break;
+            case 'fresh': closeAsk(); discard(ui.level); start(); break;
             case 'resume2': closeAsk(); resume(ui.level); break;
             case 'pick': pick(+v); break;
             case 'goto': go(+v); break;
             case 'flag': A.f[A.i] = A.f[A.i] ? 0 : 1; save(); render(); break;
-            case 'clear': A.a[A.i] = null; ui.full = false; save(); render(); break;
+            case 'clear': A.a[A.i] = null; A.c[A.i] = null; ui.full = false; save(); render(); break;
             case 'exit': close(); top(); break;
             case 'ask': askSubmit(); break;
             case 'submit': submit(false); break;
@@ -40647,6 +41884,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         if (window.__pbVerifyRoute || !mount()) return;
         document.addEventListener('click', onClick);
         $('cq-root').addEventListener('input', onInput);
+        if (CF) CF.on('custom', setConf);
         document.addEventListener('keydown', onKey);
         window.addEventListener('storage', onStorage);
         window.addEventListener('pagehide', save);
@@ -41180,6 +42418,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             ['practice', 'Practice Centre', 'Chapter-wise MCQs, weak areas & focused drills', 'practice mcq quiz questions'],
             ['mockexams', 'Mock Examinations', 'Timed CBE / CBA simulated final exams', 'mock exam timed test'],
             ['evaluation', 'Evaluation Engine', 'Readiness gauge, numerical accuracy & focus areas', 'evaluation readiness analytics'],
+            ['confidence', 'Confidence Analytics', 'Pakka, Shak and Tukka: does your confidence match your knowledge?', 'confidence pakka shak tukka overconfidence lucky guess analytics'],
             ['mistakes', 'Mistake Book', 'Review & retry incorrectly answered questions', 'mistakes errors review'],
             ['progress', 'Study Progress Log', 'Timeline, study log & module completion', 'progress history timeline'],
             ['calc', 'Scientific Calculator', 'Built-in exam calculator', 'calculator math casio'],
