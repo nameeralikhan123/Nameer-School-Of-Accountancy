@@ -10789,6 +10789,162 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
 }
 
 </style>
+<style data-redesign="rd-zmobile.css">
+/* ==========================================================================
+   rd-zmobile.css: phones and small tablets.
+   Up to 1024px the side menu is a drawer, so the bottom bar must lead to it.
+   Up to 760px every row of choices wraps, so no option hides off the edge.
+   Wider screens are not touched.
+   ========================================================================== */
+.mob-search, .mob-pdf { display: none; }
+
+@media (max-width: 1024px) {
+    /* ---- menu drawer: above the bottom bar, so its last rows can be reached */
+    .sidebar { z-index: 70; width: min(300px, 86vw); }
+    .sidebar-scrim { z-index: 69; }
+    .sidebar-header { height: 64px; flex: none; }
+    .sidebar-nav { padding-top: 12px; overscroll-behavior: contain; }
+    .nav-item { min-height: 44px; flex: none; }
+    .sidebar-footer { padding: 12px 16px; flex: none; } .logout-btn { width: 44px; height: 44px; }
+    .sidebar-credit { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .mob-search {
+        display: flex; align-items: center; gap: 10px; flex: none; width: 100%; min-height: 44px; margin: 0 0 10px; padding: 0 14px;
+        font: 500 0.9rem var(--font-sans); color: var(--text-muted); text-align: left; background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-color-hover); border-radius: 10px; cursor: pointer;
+    }
+    /* three bars say "menu"; the panel glyph did not */
+    .app-container .sidebar-toggle-btn .glyph-when-closed { display: none !important; }
+    .app-container .sidebar-toggle-btn .glyph-when-open { display: inline !important; }
+    #sidebar-toggle-btn { width: 40px; height: 40px; }
+
+    /* ---- bottom bar */
+    .mobile-nav { height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); justify-content: stretch; }
+    .mobile-nav-item { flex: 1 1 0; min-width: 0; min-height: 52px; justify-content: center; padding: 4px 2px; font-size: 0.7rem; font-family: var(--font-sans); background: none; border: 0; cursor: pointer; }
+    .content-area { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+    /* ---- alerts open inside the screen */
+    .pb-notif-wrap { position: static; }
+    .pb-notif-popover { left: 12px; right: 12px; top: calc(100% + 8px); width: auto; max-width: 420px; margin-left: auto; }
+
+    /* ---- the search window: no keyboard hints on a touch screen */
+    .rd-cmdk-foot > span:first-child { display: none; }
+    #rd-cmdk-close { min-height: 40px; min-width: 52px; font-size: 0; } #rd-cmdk-close::after { content: "Close"; font-size: 0.8rem; }
+
+    /* ---- iPhone zooms the whole page into any field under 16px */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+
+    /* ---- every choice on screen: rows of levels and subjects wrap */
+    .tabstrip-btn { display: none !important; }
+    .tabstrip-track, .study-level-tabs, .mm-subject-tabs {
+        display: grid !important; grid-template-columns: repeat(auto-fit, minmax(var(--mob-tab, 170px), 1fr)); gap: 8px; width: 100%;
+        overflow: visible !important; padding: 0; margin-bottom: 18px;
+    }
+
+    .study-level-btn, .mm-subj-btn { white-space: normal; flex-wrap: wrap; min-width: 0; min-height: 44px; }
+
+    /* ---- study text reader */
+    #pdf-reader-modal { height: 100dvh !important; }
+}
+
+@media (max-width: 760px) {
+    /* ---- 1. every choice on screen: levels, subjects, books, tracks */
+    :root { --mob-tab: 100px; }
+    .study-level-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .study-level-tabs > *, .mm-subject-tabs > * { min-width: 0; }
+    .study-level-btn, .mm-subj-btn {
+        justify-content: center; flex-wrap: wrap; min-height: 46px; padding: 6px 8px; white-space: normal; text-align: center;
+        font-size: 0.8rem; line-height: 1.25; transform: none !important;
+    }
+    .study-level-btn svg, .mm-subj-btn svg, .study-level-btn .badge { display: none; }
+    #revision-subject-tabs .mm-subj-btn { flex-direction: column; gap: 3px; }
+
+    .rd-lib-tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+    .rd-lib-track { padding: 8px 4px 10px; align-items: center; text-align: center; }
+    .rd-lib-track-name { font-size: 0.82rem; line-height: 1.2; min-height: 2.4em; }
+    .rd-lib-track::after { left: 4px; right: 4px; }
+    .rd-lib-shelf-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding: 0; }
+    .rd-lib-shelf-list > .rd-lib-card { max-width: none; }
+    .rd-lib-shelf-list .rd-lib-card-main { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px 10px 13px; flex: 1; }
+    .rd-lib-shelf-list .rd-lib-card-main > * { max-width: 100%; }
+    .rd-lib-shelf-list .rd-lib-mono { display: none; }
+    .rd-lib-shelf-list .rd-lib-btn { padding: 0 8px; flex: 1; }
+    .rd-lib-shelf-list .rd-lib-card-title { -webkit-line-clamp: 4; }
+    .rd-lib-shelf-list .rd-lib-card-main::after { left: auto; right: 6px; top: auto; bottom: 6px; width: 52px; }
+    .rd-lib-shelf-list .rd-lib-card-foot { padding: 8px 10px 10px 13px; } .rd-lib-shelf-list .rd-lib-card-foot > :not(.rd-lib-btn):not(button) { display: none; }
+    .rd-lib-shelf-list .rd-lib-card-meta { flex-direction: column; align-items: flex-start; gap: 0; }
+
+    /* ---- 2. inside a quiz only the quiz is shown */
+    #view-practice.rd-prac-focusmode :is(.section-title, #cq-launcher),
+    #view-practice:is(.cq-open, .pcx-open) :is(.section-title, #practice-level-tabs),
+    #view-practice:has(.ap-player) :is(.section-title, #practice-level-tabs, #practice-subject-tabs, #cq-launcher) { display: none !important; }
+    /* the wrapper of a hidden strip keeps no height */
+    #view-practice .tabstrip { min-height: 0; }
+    /* question numbers stay on one line that follows the current question */
+    .ap-root .ap-palette { flex-wrap: nowrap; overflow-x: auto; padding: 4px 3px 8px; margin: 10px -3px; scrollbar-width: none; }
+    .ap-root .ap-dot, .rd-prac-dot { flex: none; width: 38px; height: 38px; font-size: 0.82rem; }
+    .rd-prac-map { scrollbar-width: none; gap: 6px; }
+    .rd-prac-map:not(.rd-prac-map--wrap), .ap-palette { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+
+    .ap-root .ap-qtext + * { margin-top: 12px; }
+
+    /* ---- 3. a finger needs about 40px */
+    .btn, button.badge, .rd-prac-seg-btn, .rd-prac-link, .rd-lib-btn, .rd-lib-iconbtn, .rd-lib-chip, .rd-dash-link, .rd-dash-tab, .rd-dash-btn,
+    .pb-ach-track-btn, .pb-btn, .rv-filter-btn, .rv-page-btn, .rv-open-btn, #pl-range-toggle button, .pl-link-btn, .eval-viewall, .eval-tab,
+    .cf-link, .rd-prac-flag, .ap-root .ap-btn, #view-mistakes input, .cq input[type="number"] { min-height: 40px; }
+    .rd-lib-chtitle { min-height: 40px; display: flex; align-items: center; }
+    .rv-page-btn { min-width: 48px; }
+    .pr-camera { width: 40px !important; height: 40px !important; }
+    .icon-btn { width: 40px; height: 40px; }
+
+    /* ---- 4. nothing smaller than can be read */
+    .rd-dash-btn-k, .rd-dash-wk-d, .rd-lib-mono.is-lg small, .rv-root .rv-header-kicker, .rv-idx, .rv-kind, .rv-page-btn, .info-tip, .mm-ch-count, .pl-banner-tag, .pl-eyebrow, .pl-sync, .eval-gauge-scale span,
+    #view-profile span, .cf-chipb small { font-size: max(0.72rem, 11.5px); }
+
+    /* ---- 5. page heads take less room */
+    .section-title { font-size: 0.95rem; letter-spacing: 0.03em; }
+    .header-titles { min-width: 0; } #header-page-title { overflow: hidden; text-overflow: ellipsis; }
+    .eval-metric-val { margin-left: auto; }
+    .eval-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); overflow: visible; } .eval-tab { padding: 8px 4px; white-space: normal; }
+    .rd-dash-delta { white-space: normal; }
+
+    /* ---- 6. the performance table: one block per subject, each figure with its own label */
+    .eval-table, .eval-table tbody { display: block; } .eval-table thead { display: none; } .eval-table-wrap { overflow: visible; }
+    .eval-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; padding: 14px 0; border-top: 1px solid var(--border-color); }
+    .eval-table tbody tr:first-child { border-top: 0; }
+    .eval-table td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; } .eval-table td:first-child, .eval-table td[colspan] { grid-column: 1 / -1; }
+    .eval-table td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 0.74rem; color: var(--text-muted); }
+
+    /* ---- 7. calculator: arrows wide enough for a finger */
+    .sc-r0 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sc-key.nav { min-height: 40px; }
+    .sc-r0 > [data-k="shift"] { order: 1; } .sc-r0 > [data-k="var"] { order: 2; } .sc-r0 > [data-k="mode"] { order: 3; } .sc-r0 > [data-k="setup"] { order: 4; } .sc-r0 > .nav { order: 5; }
+    .sc-stat button { min-height: 36px; min-width: 48px; }
+}
+@media (max-width: 380px) {
+    .content-area { padding-left: 12px; padding-right: 12px; }
+}
+/* a phone held sideways has very little height */
+@media (max-width: 1024px) and (max-height: 480px) {
+    .mobile-nav { height: 44px; } .mobile-nav-item { min-height: 40px; flex-direction: row; gap: 6px; } .mobile-nav-item svg { width: 17px; height: 17px; }
+    .content-area { padding-bottom: 60px; } .sidebar-credit { display: none; }
+}
+
+/* ---------- study text reader for phones ---------- */
+#pdf-reader-modal.is-mob #pdf-frame, #pdf-reader-modal.is-mob #pdf-fullscreen-btn { display: none !important; }
+#pdf-reader-modal.is-mob .mob-pdf { display: flex; flex-direction: column; position: absolute; inset: 0; }
+.mob-pdf-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #1e293b; }
+.mob-pdf-pages { margin: 0 auto; padding: 8px 0; }
+.mob-pdf-page { position: relative; margin: 0 auto 8px; background: #fff; overflow: hidden; }
+.mob-pdf-page canvas { display: block; width: 100%; height: 100%; }
+.mob-pdf-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg-surface); border-top: 1px solid var(--border-color); color: var(--text-main); }
+.mob-pdf-bar button, .mob-pdf-bar select { height: 44px; min-width: 42px; border-radius: 10px; border: 1px solid var(--border-color-hover); background: var(--bg-card); color: var(--text-main); font: 700 1.05rem var(--font-sans); }
+.mob-pdf-bar button:disabled { opacity: 0.4; }
+.mob-pdf-bar select { flex: 1 1 0; min-width: 0; max-width: 190px; padding: 0 8px; font-weight: 600; }
+.mob-pdf-bar label { display: flex; align-items: center; gap: 5px; font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
+.mob-pdf-bar input { width: 52px; height: 44px; text-align: center; border-radius: 10px; border: 1px solid var(--border-color-hover); background: var(--bg-card); color: var(--text-main); }
+.mob-pdf-msg { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; color: #e2e8f0; background: #0f172a; font-size: 0.95rem; line-height: 1.55; }
+.mob-pdf-msg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 10px; background: #2dd4bf; color: #06201d; font-weight: 700; text-decoration: none; }
+@media (max-width: 359px) { .mob-pdf-bar label span { display: none; } }
+</style>
 <!-- ==== end REDESIGN STYLES ==== -->
 </head>
 
@@ -12570,13 +12726,6 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
                 </svg>
                 <span>Tests</span>
             </div>
-            <div class="mobile-nav-item" onclick="switchView('profile', this)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>Profile</span>
-            </div>
             <div class="mobile-nav-item" onclick="switchView('calc', this)">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="5" y="2" width="14" height="20" rx="2" />
@@ -12588,6 +12737,14 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
                 </svg>
                 <span>Calc</span>
             </div>
+            <button type="button" class="mobile-nav-item" id="mob-menu" onclick="toggleSidebar()" aria-controls="app-sidebar" aria-expanded="false" aria-label="Menu, all sections">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+                <span>Menu</span>
+            </button>
         </nav>
 
     </div>
@@ -18927,8 +19084,8 @@ function renderRevisionSubjectTabs() {
     if (badge) {
         const active = mmSubjectsList.find(function (s) { return s.id === revisionState.subjectId; });
         const score = rvSubjectScore(revisionState.subjectId);
-        badge.textContent = (active ? active.code : '') + ' &bull; ' +
-            score.rules + ' rules &bull; ' + score.tips + ' exam tips';
+        badge.textContent = (active ? active.code : '') + ' \u2022 ' +
+            score.rules + ' rules \u2022 ' + score.tips + ' exam tips';
     }
 
     enhanceTabStrip(container);
@@ -33188,7 +33345,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var v = $('view-practice'); if (v) v.classList.toggle(P + '-focusmode', !!on);
     }
     function toTop() {
-        try { toTop(); window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+        try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     }
 
     function bar(p, label) {
@@ -43076,5 +43233,267 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     }
 })();
 
+</script>
+<script data-redesign="rd-zmobile.js">
+/* ==========================================================================
+   rd-zmobile.js: what a phone needs beyond layout.
+     1. "Menu" in the bottom bar and Search in the drawer, so every section can
+        be reached
+     2. the phone's Back button goes back inside the portal
+     3. study texts: Android browsers do not show a PDF inside a page and
+        iPhones show only its first page, so phones get a reader drawn with
+        PDF.js. It downloads only the pages that are read.
+     4. the current question stays in view
+   ========================================================================== */
+(function () {
+    'use strict';
+    var narrow = window.matchMedia('(max-width: 1024px)');
+    var UA = navigator.userAgent || '';
+    /* iPadOS calls itself a Mac; Android without an inline viewer says so */
+    var NEEDS_READER = /Android|iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ||
+        (navigator.pdfViewerEnabled === false && window.matchMedia('(pointer: coarse)').matches);
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    /* ---------------------------------------------------------- 1. menu */
+    function drawerOpen() { var a = document.querySelector('.app-container'); return !!a && a.classList.contains('sidebar-drawer-open'); }
+    function markMenu() {
+        var m = $('mob-menu'); if (!m) return;
+        var other = !document.querySelector('.mobile-nav-item.active:not(#mob-menu)');
+        m.classList.toggle('active', other); m.setAttribute('aria-expanded', drawerOpen());
+    }
+    function addSearch() {
+        var nav = document.querySelector('.sidebar-nav');
+        if (!nav || nav.querySelector('.mob-search')) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mob-search';
+        b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search chapters and pages</span>';
+        b.addEventListener('click', function () {
+            closeSidebar();
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+        });
+        nav.insertBefore(b, nav.firstChild);
+    }
+
+    /* ---------------------------------------------------------- 2. Back button */
+    function layer() { return history.state && history.state.pbLayer; }
+    var skip = false;                              /* the pop that our own history.back() causes */
+    function pushLayer(n) { if (narrow.matches && layer() !== n) history.pushState({ pbLayer: n, view: currentView }, ''); }
+    function popLayer(n) { if (layer() === n) { skip = true; history.back(); } }
+    function wrap(name, fn) {
+        var o = window[name];
+        if (typeof o !== 'function') return;
+        window[name] = function () { return fn.call(this, o, arguments); };
+    }
+    function navigation() {
+        if (narrow.matches && !location.hash && !document.documentElement.hasAttribute('data-pb-verify')) history.replaceState({ view: currentView }, '', '#/' + currentView);
+        wrap('switchView', function (o, a) {
+            var v = a[0];
+            if (narrow.matches && VIEW_META[v]) {
+                if (layer() === 'menu') history.replaceState({ view: v }, '', '#/' + v);
+                else if (v !== currentView) history.pushState({ view: v }, '', '#/' + v);
+            }
+            return o.apply(this, a);
+        });
+        wrap('applyView', function (o, a) { var r = o.apply(this, a); markMenu(); return r; });
+        wrap('applySidebarState', function (o, a) {
+            var was = drawerOpen(), r = o.apply(this, a), is = drawerOpen();
+            if (is && !was) pushLayer('menu');
+            if (was && !is) popLayer('menu');
+            markMenu();
+            return r;
+        });
+        wrap('openPdfReader', function (o, a) { var r = o.apply(this, a); if (pdfState.open) pushLayer('pdf'); return r; });
+        wrap('closePdfReader', function (o, a) { var r = o.apply(this, a); stop(); popLayer('pdf'); return r; });
+        window.addEventListener('popstate', function () {
+            if (skip) { skip = false; return; }
+            if (pdfState.open) closePdfReader();
+            else if (drawerOpen()) closeSidebar();
+        });
+    }
+
+    /* ---------------------------------------------------------- 3. study text reader */
+    var LIB = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/', lib = null;
+    var R = null;                                  /* the open book */
+    function pdfjs() {
+        return lib || (lib = import(LIB + 'legacy/build/pdf.min.mjs').then(function (m) {
+            m.GlobalWorkerOptions.workerSrc = LIB + 'legacy/build/pdf.worker.min.mjs';
+            return m;
+        }).catch(function (e) { lib = null; throw e; }));
+    }
+    function box() {
+        var b = $('mob-pdf');
+        if (b) return b;
+        b = document.createElement('div'); b.id = 'mob-pdf'; b.className = 'mob-pdf';
+        b.innerHTML = '<div class="mob-pdf-scroll" tabindex="0" aria-label="Book pages"><div class="mob-pdf-pages"></div></div>' +
+            '<div class="mob-pdf-bar"><button type="button" data-mp="out" aria-label="Zoom out">&minus;</button><button type="button" data-mp="in" aria-label="Zoom in">+</button>' +
+            '<select aria-label="Go to chapter"></select><label><span>Page</span><input type="text" inputmode="numeric" aria-label="Page number"><b></b></label></div>';
+        $('pdf-viewer-stage').appendChild(b);
+        b.querySelector('.mob-pdf-scroll').addEventListener('scroll', function () { if (R && !R.raf) R.raf = requestAnimationFrame(function () { if (R) { R.raf = 0; paint(); } }); }, { passive: true });
+        b.addEventListener('click', function (e) { var t = e.target.closest('[data-mp]'); if (t) zoom(t.getAttribute('data-mp') === 'in' ? 1 : -1); });
+        b.querySelector('select').addEventListener('change', function () { if (R && this.value) goTo(+this.value + R.off); });
+        var inp = b.querySelector('input');
+        inp.addEventListener('change', function () { var n = parseInt(inp.value, 10); if (R && R.doc && n) goTo(n + R.off); inp.blur(); });
+        inp.addEventListener('focus', function () { inp.select(); });
+        return b;
+    }
+    function message(text, url) {
+        var b = box(), m = b.querySelector('.mob-pdf-msg');
+        if (m) m.remove();
+        if (!text) return;
+        m = document.createElement('div'); m.className = 'mob-pdf-msg'; m.setAttribute('role', 'alert');
+        m.innerHTML = '<p>' + esc(text) + '</p><a href="' + esc(url) + '" target="_blank" rel="noopener">Open the book in a new tab</a>';
+        b.appendChild(m);
+    }
+    function stop() {
+        if (!R) return;
+        var old = R; R = null;
+        cancelAnimationFrame(old.raf); clearTimeout(old.late);
+        Object.keys(old.live).forEach(function (n) { if (old.live[n].task) old.live[n].task.cancel(); });
+        if (old.load) old.load.destroy();
+        if ($('mob-pdf')) $('mob-pdf').querySelector('.mob-pdf-pages').textContent = '';
+    }
+    function open(url, token) {
+        stop();
+        var b = box(), file = url.split('#')[0], want = parseInt((/page=(\d+)/.exec(url) || [])[1], 10) || 1;
+        $('pdf-reader-modal').classList.add('is-mob');
+        var me = R = { off: pdfState.offset || 0, z: 1, live: {}, page: want, ratio: 1.414 };
+        message(''); pdfSetLoading(true);
+        b.querySelector('select').innerHTML = '<option value="">Chapters</option>' + (pdfState.chapters || []).map(function (c) { return '<option value="' + (+c.p || 1) + '">' + esc('Ch ' + c.n + ': ' + c.t) + '</option>'; }).join('');
+        b.querySelector('select').disabled = !(pdfState.chapters || []).length;
+        pdfjs().then(function (m) {
+            if (R !== me) return null;
+            me.load = m.getDocument({ url: file, rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true, isEvalSupported: false, cMapUrl: LIB + 'cmaps/', cMapPacked: true, standardFontDataUrl: LIB + 'standard_fonts/' });
+            return me.load.promise;
+        }).then(function (doc) {
+            if (!doc || R !== me) return null;
+            me.doc = doc;
+            return doc.getPage(Math.min(want, doc.numPages)).then(function (p) {
+                if (R !== me) return;
+                var v = p.getViewport({ scale: 1 }); me.ratio = v.height / v.width;
+                b.querySelector('b').textContent = '/ ' + (doc.numPages - me.off);
+                pdfSetLoading(false);
+                layout(Math.min(want, doc.numPages));
+            });
+        }).catch(function (e) {
+            if (R !== me || !pdfState.open || pdfState.loadToken !== token) return;
+            if (e && (e.name === 'MissingPDFException' || e.status === 404)) return;      /* the page tries the other file names, then says so */
+            pdfSetLoading(false);
+            message('The book could not be opened here. Check your internet connection, or open it in your browser.', file);
+        });
+    }
+    /* one empty sheet per page, so the scroll bar is right before anything is drawn */
+    function layout(at, inside) {
+        var b = box(), sc = b.querySelector('.mob-pdf-scroll'), host = b.querySelector('.mob-pdf-pages');
+        Object.keys(R.live).forEach(drop);
+        R.w = Math.floor((sc.clientWidth || 360) * R.z); R.h = Math.round(R.w * R.ratio) + 8;
+        host.style.width = R.w + 'px';
+        var n = R.doc.numPages, html = '';
+        if (host.childElementCount !== n) { for (var i = 1; i <= n; i++) html += '<div class="mob-pdf-page" data-n="' + i + '"></div>'; host.innerHTML = html; }
+        Array.prototype.forEach.call(host.children, function (d) { d.style.width = R.w + 'px'; d.style.height = (R.h - 8) + 'px'; });
+        sc.scrollTop = 8 + (at - 1) * R.h + (inside || 0) * R.h;
+        if (R.z > 1) sc.scrollLeft = (R.w - sc.clientWidth) / 2;
+        b.querySelector('[data-mp="out"]').disabled = R.z <= 1; b.querySelector('[data-mp="in"]').disabled = R.z >= 3;
+        paint();
+    }
+    function goTo(n) { if (!R || !R.doc) return; n = Math.max(1, Math.min(R.doc.numPages, n)); box().querySelector('.mob-pdf-scroll').scrollTop = 8 + (n - 1) * R.h; }
+    function zoom(d) {
+        if (!R || !R.doc) return;
+        var z = Math.max(1, Math.min(3, R.z + d * 0.5)); if (z === R.z) return;
+        var top = box().querySelector('.mob-pdf-scroll').scrollTop - 8, p = Math.max(0, Math.floor(top / R.h));
+        var f = Math.max(0, top / R.h - p); R.z = z; layout(p + 1, f);
+    }
+    function sheet(n) { return $('mob-pdf').querySelector('.mob-pdf-pages').children[n - 1]; }
+    function drop(n) {
+        var l = R.live[n]; if (!l) return;
+        if (l.task) l.task.cancel();
+        if (l.c) { l.c.width = l.c.height = 0; l.c.remove(); }     /* iPhones keep the memory of a canvas until it has no size */
+        delete R.live[n];
+    }
+    function paint() {
+        if (!R || !R.doc) return;
+        var sc = box().querySelector('.mob-pdf-scroll'), top = sc.scrollTop, n = R.doc.numPages;
+        var a = Math.max(1, Math.floor((top - 8) / R.h) + 1), z = Math.min(n, Math.floor((top + sc.clientHeight - 8) / R.h) + 1);
+        var cur = Math.min(n, Math.max(1, Math.floor((top - 8 + sc.clientHeight * 0.4) / R.h) + 1));
+        var i = $('mob-pdf').querySelector('input');
+        if (document.activeElement !== i) i.value = cur - R.off > 0 ? cur - R.off : 1;
+        if (cur !== R.page || !R.said) {
+            R.page = cur; R.said = true; pdfState.page = Math.max(1, cur - R.off);
+            var ch = (pdfState.chapters || []).filter(function (c) { return +c.p <= cur - R.off; }).pop();
+            $('mob-pdf').querySelector('select').value = ch ? String(+ch.p) : '';
+            if (ch) $('pdf-modal-title').textContent = String(pdfState.title).split(/ [\u2014-] /)[0] + ' \u2014 Ch ' + ch.n + ': ' + ch.t;
+        }
+        Object.keys(R.live).forEach(function (k) { if (+k < a - 2 || +k > z + 2) drop(k); });
+        clearTimeout(R.late);
+        var me = R;                                    /* flicking past pages must not draw (or download) them all */
+        R.late = setTimeout(function () { if (R !== me) return; for (var k = a; k <= z; k++) draw(k); if (z < n) draw(z + 1); }, 90);
+    }
+    function draw(n) {
+        if (R.live[n]) return;
+        var me = R, l = me.live[n] = {}, w = me.w;
+        me.doc.getPage(n).then(function (p) {
+            if (R !== me || me.live[n] !== l) return;
+            var v1 = p.getViewport({ scale: 1 }), k = Math.min(w * Math.min(window.devicePixelRatio || 1, 2.5), 2600) / v1.width;
+            var v = p.getViewport({ scale: k }), c = document.createElement('canvas');
+            c.width = Math.floor(v.width); c.height = Math.floor(v.height);
+            var own = v1.height / v1.width;                 /* a sideways page keeps its shape inside its sheet */
+            if (own < me.ratio * 0.97) c.style.height = (own / me.ratio * 100) + '%';
+            l.c = c; l.task = p.render({ canvasContext: c.getContext('2d', { alpha: false }), viewport: v });
+            return l.task.promise.then(function () { l.task = null; if (R === me && me.live[n] === l) sheet(n).appendChild(c); });
+        }).catch(function (e) { if (R === me && me.live[n] === l && !(e && e.name === 'RenderingCancelledException')) delete me.live[n]; });
+    }
+    function reader() {
+        if (!NEEDS_READER) return;
+        wrap('pdfLoadUrl', function (o, a) { if (location.protocol.indexOf('http') !== 0) return o.apply(this, a); pdfState.lastUrl = a[0]; open(a[0], a[1]); });
+        var w = 0;
+        window.addEventListener('resize', function () {          /* turned sideways */
+            if (!R || !R.doc) return;
+            var sc = $('mob-pdf').querySelector('.mob-pdf-scroll');
+            if (sc.clientWidth && sc.clientWidth !== w) { w = sc.clientWidth; layout(R.page); }
+        });
+    }
+
+    /* ---------------------------------------------------------- 4. small things */
+    function strips() {
+        document.querySelectorAll('.rd-prac-map, .ap-palette').forEach(function (m) {
+            var c = m.querySelector('.is-cur'); if (!c || m.scrollWidth <= m.clientWidth) return;
+            var x = c.offsetLeft - m.offsetLeft - m.clientWidth / 2 + c.offsetWidth / 2;
+            if (Math.abs(m.scrollLeft - x) > 4) m.scrollLeft = x;
+        });
+    }
+    /* After Next the page stayed where the button was, so the new question began
+       above the screen. */
+    var last = '';
+    function question() {
+        var v = document.querySelector('#view-practice.active, #view-mockexams.active'); if (!v) return;
+        var mock = $('mock-question-text'), art = null, k = '';
+        if (mock && v.contains(mock) && mock.offsetParent) { art = mock.closest('article, .rd-prac-card') || mock; k = 'mock|' + mock.textContent.slice(0, 200); }
+        else {
+            var cur = v.querySelector('.rd-prac-quiz .rd-prac-map .is-cur, .ap-player .ap-palette .is-cur, .cq-dots .is-cur');
+            if (cur) { art = cur.closest('.ap-player') ? v.querySelector('.ap-q') : v.querySelector('article.rd-prac-card'); k = (cur.closest('.rd-prac-quiz') ? 'chapter' : cur.closest('.ap-player') ? 'acca' : 'custom') + '|' + cur.textContent.trim(); }
+        }
+        var same = last && k && last.split('|')[0] === k.split('|')[0] && last !== k;
+        last = k;
+        if (!same || !art) return;
+        var top = art.getBoundingClientRect().top, head = document.querySelector('.top-header'), h = head ? head.getBoundingClientRect().bottom : 60;
+        if (top < h || top > window.innerHeight * 0.45) window.scrollTo(0, Math.max(0, window.scrollY + top - h - 10));
+    }
+    function follow() {
+        var t = 0, seen = new MutationObserver(function () { if (!narrow.matches || t) return; t = requestAnimationFrame(function () { t = 0; strips(); question(); }); });
+        ['view-practice', 'view-mockexams'].forEach(function (id) { if ($(id)) seen.observe($(id), { childList: true, subtree: true, characterData: true }); });
+        var tb = $('eval-tbody'), label = function () {          /* the table is a list of blocks on a phone */
+            var h = Array.prototype.map.call(document.querySelectorAll('#eval-thead th'), function (x) { return x.textContent.trim(); });
+            Array.prototype.forEach.call(tb.rows, function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { if (h[i] && !c.hasAttribute('colspan')) c.setAttribute('data-l', h[i]); }); });
+        };
+        if (tb) { new MutationObserver(label).observe(tb, { childList: true }); label(); }
+        document.addEventListener('click', function (e) {        /* a tapped book shows its chapters, which are below the shelf */
+            if (!window.matchMedia('(max-width: 760px)').matches || !e.target.closest('.rd-lib-shelf-list .rd-lib-card-main')) return;
+            setTimeout(function () { var d = document.querySelector('.rd-lib-detail'); if (d) window.scrollTo(0, window.scrollY + d.getBoundingClientRect().top - 72); }, 60);
+        });
+    }
+
+    function boot() { addSearch(); navigation(); reader(); follow(); markMenu(); }
+    if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+})();
 </script>
 <!-- ==== end REDESIGN MODULES ==== -->
