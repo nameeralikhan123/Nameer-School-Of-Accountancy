@@ -8262,6 +8262,18 @@ html[data-theme="light"] .pb-subj-code { color: var(--blue-700, #0f766e); }
 .pb-verify-field strong { font-size: 0.94rem; color: var(--text-main); }
 
 </style>
+<style data-redesign="rd-zachievements-cards.css">
+/* Achievement Centre: the certificate itself on each card */
+.pb-cert-pic { position: relative; aspect-ratio: 1123 / 794; background: #fff; border-bottom: 1px solid var(--ach-border); overflow: hidden; }
+.pb-cert-pic[data-ach-preview] { cursor: pointer; }
+.pb-cert-pic img { display: block; width: 100%; height: 100%; }
+.pb-cert-pic.is-locked img { filter: grayscale(1) opacity(.42); }
+.pb-cert-pic-lock { position: absolute; inset: 0; display: grid; place-items: center; }
+.pb-cert-pic-lock svg { width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: #081b33; color: #fbc967; }
+.pb-cert-body .pb-pill { white-space: nowrap; flex: none; }
+.pb-cert-stage { background: var(--bg-elevated); border-color: var(--border-color); padding: 12px; box-shadow: none; }
+@media (max-width: 420px) { .pb-cert-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
 <style data-redesign="rd-zcaf-practice.css">
 /* ==========================================================================
    rd-zcaf-practice.css — CAF Written Practice Centre in the portal's design.
@@ -34399,7 +34411,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 /* ==========================================================================
  * rd-zachievements-qr-pdf.js
  * Zero-dependency QR Code Encoder (ISO/IEC 18004), High-DPI Certificate Canvas
- * Renderer (matching Padhle Bhai certificate reference design), PNG & PDF 1.4 exporter.
+ * Renderer (the Padhle Bhai lion-shield certificate), PNG & PDF 1.4 exporter.
  * ========================================================================== */
 (function () {
     'use strict';
@@ -34736,221 +34748,40 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
     /* ----------------------------------------------------------------------
      * 2. CERTIFICATE GRAPHICS & HIGH-DPI CANVAS RENDERER
-     * Replicates uploaded certificate aesthetic cleanly at 2400 x 1654 px.
+     * A4 landscape, drawn on a 1123 x 794 grid and scaled up (2808 px wide for files).
      * ---------------------------------------------------------------------- */
     var PB_SHIELD_DATA_URI = "data:image/png;base64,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";
     window.PB_SHIELD = PB_SHIELD_DATA_URI; /* also heads the checked copy */
-    var _cachedLionImg = null;
-    function getPortalLionImage() {
-        if (_cachedLionImg && _cachedLionImg.complete && _cachedLionImg.naturalWidth > 0) {
-            return Promise.resolve(_cachedLionImg);
-        }
-        return new Promise(function (resolve) {
-            var img = new Image();
-            img.onload = function () { _cachedLionImg = img; resolve(img); };
-            img.onerror = function () {
-                var domImg = document.querySelector('.brand-logo img');
-                if (domImg && domImg.complete && domImg.naturalWidth > 0) { resolve(domImg); }
-                else { resolve(null); }
-            };
-            img.src = PB_SHIELD_DATA_URI;
-        });
-    }
 
-    function drawShieldEmblemFallback(ctx, cx, cy, r) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.beginPath();
-        ctx.moveTo(0, -r);
-        ctx.lineTo(r * 0.85, -r * 0.65);
-        ctx.quadraticCurveTo(r * 0.88, r * 0.4, 0, r);
-        ctx.quadraticCurveTo(-r * 0.88, r * 0.4, -r * 0.85, -r * 0.65);
-        ctx.closePath();
-        ctx.fillStyle = '#081B33';
-        ctx.fill();
-        ctx.lineWidth = Math.max(3, r * 0.09);
-        ctx.strokeStyle = '#D9AF4A';
-        ctx.stroke();
+    /* The lion shield of the logo as vector outlines: navy shield, gold lines. */
+    var HULL = 'M654 159L688 65L755 38L800 26L864 14L909 9L929 8L957 8L1069 14L1118 21L1183 38L1289 82L1290 200L1288 268L1277 383L1270 418L1240 516L1205 585L1166 642L1111 703L1061 746L956 791L922 772L815 685L750 605L719 550L688 472L664 358L656 286L655 265L654 188Z';
+    var LION = 'M643.6 70.1C693.1 48.7 740.7 24.1 794.2 12.7C968.6 -24.3 1141.3 -8.7 1301.1 71.1C1301.6 139.3 1303.5 207.8 1298.5 275.9C1262.7 244.1 1226.8 209.4 1186.8 183.3C1174.3 175.2 1160.9 164.9 1147.4 159C1136.9 154.5 1120.6 151.2 1112.6 143.4C1106.8 138 1107.1 128.9 1103.7 122.2C1099.1 113.1 1091.3 104.3 1085.3 96.5C1118.3 100.1 1148.3 106.8 1177.8 122.8C1195.4 132.4 1227.5 164.2 1241.9 179.1C1241.6 155.6 1241.3 131.7 1241.5 108C1187.2 86.4 1117.5 53.2 1057.9 68.2C1036 73.7 1015.3 81.3 996.2 93.4C987.8 98.9 980.2 110.6 970.9 114.2C963.4 116.9 951.7 111.7 944.6 111.5C960.5 88.9 976.2 64.8 999.1 48.2C1012.7 38.3 1028.6 31.2 1043.2 23.1C1011.9 23.5 982.7 21.3 952.1 31.5C934.2 37.5 918.4 51.5 900.3 55.7C877.5 61.2 853.2 61.7 830.1 66.7C785.8 76.1 743.8 90 702.2 108.3C702.8 255.6 701.7 403 767.2 538.5C791.7 589.2 831.6 637 872.5 675.4C888.7 690.6 911.4 701.4 925.7 718.2C935.1 729.3 937.9 747.6 944.9 760.4C954 777.3 965 792.8 975 808.9C968 807.2 958 807.4 951 804.4C935.6 797.7 921 786.1 907.3 776.6C878 756.5 851 735.6 825.5 710.8C741.8 628.6 686.4 527.7 661.1 412.7C638 306.7 642 178.7 643.6 70.1ZM888 127.6C895 107.5 900.5 88.2 916.8 73.4C931.7 59.8 949.4 54.5 967.7 46.8C954.9 60.8 941.4 74.8 931.6 91.1C927.3 98 925.7 107.1 919.9 112.8C912.4 120.4 897.1 123.4 888 127.6ZM891.2 379C891.6 363.1 895.1 342 890.6 326.6C887.2 314.9 877.6 303.8 871 294.1C873.2 315 881.2 348.2 862.4 364.8C839.7 384.8 762.4 356.6 768.3 321.8C770.6 307.8 783.6 304 793.3 296.6C800.2 291.3 805.5 284 812 278.3C783.2 281.5 755 284.1 726.1 287.1C734 279.2 739.8 270.8 747.7 263.1C764.7 246.7 784.9 233.3 801.8 217C811.6 207.5 805.3 193.5 814.4 185C824.4 175.7 838 168.9 850.1 162.8C857.9 158.9 863.6 151.9 871.8 148.6C883.1 144.2 895.8 142.3 907.2 138.2C919.4 133.8 931.6 125.6 945 128C955.1 130 962.5 138.7 970.4 144.8C984.9 133.2 999.8 119.4 1016.5 111.3C1048.4 95.8 1081.6 109.1 1085.4 146.7C1086.8 159.8 1066.7 213.4 1052.7 211.1C1035.7 198.7 1064.9 177 1066.3 151.2C1068 114.9 1032.8 123 1013.1 134.9C1002.5 141.2 994.1 152.4 985.1 160.4C999.8 157.6 1011.6 156.5 1026.4 156.8C1019.5 165.9 1013.1 174.8 1006.7 183.9C1013.1 191.7 1018.6 198.5 1026.1 205.3C1004.9 206.5 985.7 207.6 964.9 211.1C967.5 223.9 973.1 235.9 971.2 249.4C966.9 279.6 936.8 291.1 913.9 304.5C921.6 309 928 314 935.1 318.9C925.8 342.9 907.2 359.7 891.2 379ZM1270.7 457.9C1260 438.6 1249 420.7 1234.3 404.2C1220.4 388.5 1203.4 375.7 1190.4 359.2C1174.6 338.9 1168.5 312.9 1153.1 292.4C1133 265.7 1109.4 248.2 1083.7 227.2C1094.6 210.9 1102.8 196.1 1110.2 177.8C1125 186.5 1140.9 193 1153.5 205C1177.2 227.8 1190.5 256 1207.6 283.4C1216.1 297 1227.5 308.7 1237.2 321.4C1238.2 305.3 1239.4 289.3 1240.2 273.3C1251.7 284.2 1262.8 295.5 1274.5 306.3C1280.7 311.9 1289.8 318.2 1293 326.3C1297.6 338.5 1292.3 356 1290.2 368.3C1285.3 398.9 1278.1 427.9 1270.7 457.9ZM925 202.3C905 200.4 889.5 198.9 869.5 202C864.3 208.9 864.7 212.7 860.9 218.3C855.5 226 845.5 228.7 843.2 238.6C849.9 245 872.5 230.4 879.2 226.8C883.4 224.5 888.3 225.3 892.5 223.5C904.2 218.7 915 209.6 925 202.3ZM1004.3 798C962.3 731.5 933.8 675.9 948 594.3C958.8 532.5 999.7 483 1016 423.3C1030.8 369.7 1014.5 319.4 994.2 270.1C1049.4 313.3 1085.8 374.5 1071.6 447.1C1062.7 491.8 1037.9 527.8 1023.1 570.1C1006 619.5 1011.3 663.4 1026 712.2C1070.6 676 1100.1 645.6 1136.9 601.8C1113.5 565.3 1099.8 528.9 1099.1 485.2C1098.6 450.5 1108 416.2 1103.7 381.4C1096 321.2 1058.6 276.7 1020.1 232.6C1081.5 256.3 1139.4 302.9 1153.7 370.9C1161.2 407.1 1156.4 443.7 1160.9 480.1C1163.5 500.3 1170.4 517.7 1176.9 536.7C1192.3 505.1 1203 473.3 1215.4 440.4C1227.6 460.7 1251.3 485.9 1252.3 510.8C1253 527.5 1231.5 558.4 1223.9 574C1201.1 620.6 1167.6 661.2 1131.5 698.4C1110.9 719.3 1089 742.1 1064.6 758.8C1045 772.4 1024.2 784.4 1004.3 798ZM759 358.1C747.7 358.1 737.5 322 746.8 316.6C760.2 316.3 770.3 350.9 759 358.1ZM985.7 329.2C988 344.8 991.6 360.9 990.8 376.8C989 411.9 974.9 445.6 959 476.6C945 503.6 926 528.6 915.1 557.3C902.5 590.8 902 624.8 902.8 660.2C893.5 646.7 882.5 633.6 875.1 619.1C859.9 588.9 863.8 549 875.3 518.5C890.8 477.1 925.8 443.8 952 409.2C969.5 386 977.2 356.6 985.7 329.2ZM808.6 447.9C801.3 442.7 794.9 435.7 787.6 430.7C780.3 425.6 773.2 424.9 765.5 419.9C766.6 412.7 763.2 404.1 763.9 396C764.7 386.3 769.6 376.7 771.8 367.2C788.1 370.4 804.2 371.9 819.8 378.5C829.4 382.6 837.9 389.7 848 392.6C858.4 395.5 872 393 882.4 392.9C866.4 409 849.4 423 831.8 437.7C827 435.3 822.3 433.1 817.3 431C814.4 436.6 811.6 442.3 808.6 447.9ZM835.7 565.1C827.6 558.5 826.4 544.4 826.2 534.7C825.5 490.4 856.8 466.2 888.8 441.4C873.9 465.2 859.7 489.5 849.5 515.9C846.5 523.8 839.1 563.2 835.7 565.1Z';
+    var CERT_W = 1123, CERT_H = 794, FILE_WIDTH = 2808;
+    var NAVY = '#081B33', GOLD = '#FBC967', BRONZE = '#8A5A12', SOFT = '#4A5567';
 
-        // Stylized geometric crown/lion crest inside shield
-        ctx.fillStyle = '#E5BF59';
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.38, r * 0.22);
-        ctx.lineTo(-r * 0.42, -r * 0.22);
-        ctx.lineTo(-r * 0.16, -r * 0.04);
-        ctx.lineTo(0, -r * 0.36);
-        ctx.lineTo(r * 0.16, -r * 0.04);
-        ctx.lineTo(r * 0.42, -r * 0.22);
-        ctx.lineTo(r * 0.38, r * 0.22);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-    }
-
-    function roundRectPath(ctx, x, y, w, h, r) {
-        var rr = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rr, y);
-        ctx.arcTo(x + w, y, x + w, y + h, rr);
-        ctx.arcTo(x + w, y + h, x, y + h, rr);
-        ctx.arcTo(x, y + h, x, y, rr);
-        ctx.arcTo(x, y, x + w, y, rr);
-        ctx.closePath();
-    }
-
-    function drawWatermarkLaurel(ctx, x, y, h) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = 'rgba(10, 28, 56, 0.045)';
-        ctx.strokeStyle = 'rgba(10, 28, 56, 0.045)';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(0, h);
-        ctx.quadraticCurveTo(-h * 0.12, h * 0.48, h * 0.2, 0);
-        ctx.stroke();
-        for (var i = 1; i <= 11; i++) {
-            var t = i / 12;
-            var sy = h * (1 - t);
-            var sx = (-h * 0.12 * 2 * (1 - t) * t) + (h * 0.2 * t * t);
-            var lw = 34 + Math.sin(t * Math.PI) * 28;
-            ctx.save();
-            ctx.translate(sx, sy);
-            ctx.rotate(-0.65);
-            ctx.beginPath();
-            ctx.ellipse(-lw * 0.5, 0, lw * 0.55, 16, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-
-            ctx.save();
-            ctx.translate(sx, sy);
-            ctx.rotate(0.55);
-            ctx.beginPath();
-            ctx.ellipse(lw * 0.45, 0, lw * 0.52, 15, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-        }
-        ctx.restore();
-    }
-
-    function drawWatermarkGradCap(ctx, cx, cy, scale) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(-0.18);
-        ctx.fillStyle = 'rgba(10, 28, 56, 0.045)';
-        ctx.beginPath();
-        ctx.moveTo(0, -100 * scale);
-        ctx.lineTo(185 * scale, -18 * scale);
-        ctx.lineTo(0, 62 * scale);
-        ctx.lineTo(-185 * scale, -18 * scale);
-        ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-105 * scale, 28 * scale);
-        ctx.lineTo(-105 * scale, 108 * scale);
-        ctx.quadraticCurveTo(0, 155 * scale, 105 * scale, 108 * scale);
-        ctx.lineTo(105 * scale, 28 * scale);
-        ctx.lineTo(0, 74 * scale);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillRect(156 * scale, -10 * scale, 10 * scale, 118 * scale);
-        ctx.beginPath();
-        ctx.arc(161 * scale, 114 * scale, 14 * scale, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-    }
-
-    function drawGoldSeal(ctx, cx, cy, radius, lionImg) {
-        ctx.save();
-        // Two hanging navy & gold swallowtail ribbons
-        function drawRibbon(angle, side) {
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(angle);
-            ctx.beginPath();
-            ctx.moveTo(-28 * side, radius * 0.5);
-            ctx.lineTo(34 * side, radius * 0.5);
-            ctx.lineTo(34 * side, radius * 1.95);
-            ctx.lineTo(2 * side, radius * 1.65);
-            ctx.lineTo(-28 * side, radius * 1.95);
-            ctx.closePath();
-            ctx.fillStyle = '#071B34';
-            ctx.fill();
-            ctx.lineWidth = 5;
-            ctx.strokeStyle = '#DFBA58';
-            ctx.stroke();
-            ctx.restore();
-        }
-        drawRibbon(0.28, 1);
-        drawRibbon(-0.28, -1);
-
-        // Scalloped metallic gold rosette
-        var grad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
-        grad.addColorStop(0, '#F6DC88');
-        grad.addColorStop(0.45, '#D4A53B');
-        grad.addColorStop(1, '#9E6E16');
-
-        ctx.beginPath();
-        var teeth = 24;
-        for (var i = 0; i <= teeth * 2; i++) {
-            var a = (i / (teeth * 2)) * Math.PI * 2;
-            var r = i % 2 === 0 ? radius : radius * 0.905;
-            var px = cx + Math.cos(a) * r;
-            var py = cy + Math.sin(a) * r;
-            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.shadowColor = 'rgba(8, 27, 51, 0.25)';
-        ctx.shadowBlur = 18;
-        ctx.shadowOffsetY = 6;
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        // Outer gold ring + navy inner circle
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius * 0.80, 0, Math.PI * 2);
-        ctx.strokeStyle = '#FCE69B';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius * 0.72, 0, Math.PI * 2);
-        ctx.fillStyle = '#071931';
-        ctx.fill();
-        ctx.strokeStyle = '#E5BE5C';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        // Lion shield inside upper-center of seal preserving exact portrait proportions
-        if (lionImg) {
-            var sRatio = (lionImg.naturalWidth && lionImg.naturalHeight) ? (lionImg.naturalWidth / lionImg.naturalHeight) : (213 / 260);
-            var sh = radius * 0.56;
-            var sw = sh * sRatio;
-            ctx.drawImage(lionImg, cx - sw / 2, cy - radius * 0.49, sw, sh);
-        } else {
-            drawShieldEmblemFallback(ctx, cx, cy - radius * 0.20, radius * 0.22);
-        }
-
-        // Curved side laurels inside seal
-        ctx.strokeStyle = '#DFBA58';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy - radius * 0.08, radius * 0.57, Math.PI * 0.88, Math.PI * 1.38);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(cx, cy - radius * 0.08, radius * 0.57, -Math.PI * 0.38, Math.PI * 0.12);
-        ctx.stroke();
-
-        // Seal typography
-        ctx.fillStyle = '#F7DA82';
-        ctx.textAlign = 'center';
-        ctx.font = '700 ' + Math.round(radius * 0.145) + 'px Inter, system-ui, sans-serif';
-        ctx.fillText('Padhle Bhai', cx, cy + radius * 0.25);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '600 ' + Math.round(radius * 0.115) + 'px Inter, system-ui, sans-serif';
-        ctx.fillText('Achievement', cx, cy + radius * 0.40);
-        ctx.fillText('Certificate', cx, cy + radius * 0.53);
-        ctx.restore();
+    /* Libre Caslon (SIL Open Font License): the title letters and the italic for the name. */
+    var FACES = [
+        ['PB Cert Title', 'normal', 'd09GMgABAAAAABM0ABEAAAAAKiwAABLXAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbgn4cgQYGYAB0CIEOCZptEQgKpnijAAE2AiQDWAsuAAQgBYU0ByAMgTEb2SazI1bSyD4o/g8JnIzBrYFmBpbG9laUkBiWeKsYOkLxVLVWGCg5+nQ9YorjONj2zH3mFPGrncPiYX1bpozXWOV9IySZtedtavPgw4J2ZZlWku2T7RAoDpECJOsIAoocVIgOKMTlQUdQXlEilED9Vcjz/23r7yWHGQOsWNiVUMmx0BGVMsEm5SlGH4yoLTa6cDt0K1z3RcbXQ2XbhsVGUGzdjT1rqBAAFk71zs5ayhz6l5UxFg8gAYSVtYC3/wHCi0KUtpKC0GYlI4/5SmughzXp6BEko/YoiD+IlUWtfTYz1pITRKRISE+y80c8iEl7Mn94/xgSwADQ/2+tT/tudc+f2eB0AFGYBbKR0RFqXU/V9GxXVQ/QmfnASzT7QzQYYlBLBCqgiByrnLgYG+HiVR6Dm2o198fyfdjr8s9RqjFGiJAI3XTHeSoQgBiwGFpoQPDw2goRBXNIBHhZQgxABLh6rd4APBQAFpDz7d/V3gw8oIlMet41xD4wJiCsaZDpCCv/BfdPHqvmSFCU7cZu0JxS4NQeARzCAQsMQih8I+MxL/VP4T0FO/gn/1QXeRJtkYP/v2Lwnf//peXGvzpu+Ucy0f4y/vJP9SUZBEG3IKoQT2S5TcMJrAPD3V7YFNHrCK/V8Fqb5m2SObjwgb11FVqt4z0I62fmkEcQOIiEBHEgME1mpDuq/T0KxyZIwbJTWQ5dlkd3uAiWxELpO1oDA/BVtgAYrS5BWzGC/4OO1P0TFmPDjQUq8FoVdMr/f/8EeROlqbv1Ck9bFZAbGbCO7wIZtB8FY4L38ioq0GAbdmA39uIIjuHE/2rDLvPAXyN30z577bHLDttti1DLuqSQ850oP0tHgP8D+I3/f0PGTP//jxB0FN42EaLRQVPXcxS/wUFHyl1cbgqRfXzR8R5AwGPoR5HNGwz8m9j7X4E5s0x6TTPJd77A2tx6OrHHOjLWglfg2mvBcPIOApU0czBkIrz2ofFXO4l73R/3sYfBIhoPfger1uR7FrnlJlhqr0ZYYI9a8BqlYNqbCZMWjsu+YlVVhdNr48hM8tU8oVAmXFUAKrTZPJqXSLHM3sBK6GNwF8A5ITThhrGB8QfOm5s8jWETvDG0Ypw0EbJwCgU3YbrJHQLpC6rNRDC+FzDiseKNtRFKDoVatTIppuGlnUfqGea8mUeTbUfq9iTvkmGVX2Ur1bKicT+kPdMcxKDRRqF2HyAzKXFYTMlhgPNOi4LAZF1H21SAHtbAjZmUTXslTN3hIAFfKfbxjdISmg5qKXZMp141PY/W9cF9/9rOGQXFc+iFVHMnU+CoJunn4SwTmVOYnYuxVGapSZVH9M7rjXRrokGSjPsFym4p5tPaRG3UcyRYoza+to4cChfCztxzJICSCDnf2IT6vPi44y7cIenqSCHkEzNDuVHaeTiTepI8tjisoXh15LF5FIq2evEpubaeOTqwuR82D18ljbVG5ykLKBjqHrv59kpQ9qQWpzWC1ZfcGcnloAkVRIMqKUygi4Z8dXH09qRu9Tni8AyIONSI67iRnA9JaGhXQrFKdJxtAV3agxxst8S87OhOzBUUchTIi5c+sXgiQZOXBOXLwsg8dcjnsb9Ch3HFZp9ERxcKRjuO7oER9TCmXiaUMaUiM1RilsrMUR/z1M+ClslQ8SeJTZtHQaWCPt+TBzumdPH3mD/dT/VPMH/f1wOYI2dR4gYEVBAwiIAhBAwjYBwCxiNgAgImImASQuc0SJ2tNL0wUUjS1anuKtpBiWkF+4uZAaYb0+uOmRAZylx2aLOkC2nlMGUkoGr42FHinpTb5JhZL4ZHP7yNsepZSaoC2DkC+cS/eTbmzC0cen5EyBiJ1g5MXKC+0vymS2WExyN+V+ZAahlGkQeuf0aOuage1I55PRLQPvS0W+ejMD3PpJIhEA/rer56LENtJIyMjZD4dh7zuPvasQBggg7xqKLaecYlJBF4Z5pniEidF5CeLMxIRToEFY9pEMYWlMWv3YZzXlxcNOccF2ei9yp4lzyMy+sg6YdzOAa+0IXXoYmwp4ki3kycy500iEqLXEnkQjUqgkYdNEtG8T6AlQtf95hkq9RI3aukycsbbTDUDWiMTWso3TSJZfR6HodExyJBziQimJjXeunAvziNB7kDysfmcxlbAhBTCstt4+d4CJXUas3AU6tgFKnHKnaT9e8WwlqWLXlnzpRkfmzpQ8yBc7XDw1bSbBdROr8Mes2lXJABHR72zEEMUseqzOCxzk2Pyy94YPZuuUZQMe5VrwALbNxxV4KFliueF9q9zAt6FKBeMeOPVqUxUaRelH9UQyg+ATxPL6lSS6VLXtpWo/gP7XvWOLP/E8NS5pHxxezFtS4ZWzRZG9nSmhasdqSRazHbZ63u7kaXEoF13vjbn2rxZe7e2Qbm1Htn/bANKOBZkrmivQ7mdzQ6LUz0VSoZ5OEsWaqBvE4yOim4ES1oKtzEmG7egwi3MFa3AhF2Gzd0+x5EuINx4Z04B+GVuMtguntPItxjsNoIZmSbGNlmRraFUTU9w2wrzFowG4PVNiCKbUexHSi2E6V3sYOM3ZDRhow9kLEXMvZBxn7IOACNPYiCdR31IVeSZcY8jOXqSOpFhdrgoygEpGM+Mo77iE7ksEGNe80N3Gdu6PuNuOMB504P+oge8pF8OPk38Yi5iUfNTZw0N3HKMXTaR3TGR/Is9W/hnLmF8+YWLphbuOgYuuQjuuyjS13Bf1BqP9ZOw3fwbWRl72ylnoTDQAABud0d1DqgCdFwNkDOUfSHqE5NAWC8BB4MARtNlp9j0v5J4cswbiiD74Fh8gimR4hXeAjOkDMEDEY6IzoYSfzyDbr8LRybx5xzuMsYaEJFj96iy9+8Ac/NYc75NBUGA94UzL06bDPDsVN+2DVQ/Ig7xTE4djf56na4HLxxJ8DoVswZ6r/lErr8SkjAkSfo86uh8N7sCXD6OvYh4cViAwP8jsyO6r6W9UeDt/7mj8Mx2lHl73eGDd/xXYHRz2MLOP05m8fCD94YzJvh2A30x6fAez5k26Z2TWVb9gBgfijJCFCYSUYDMTi2P/T0PPbpccx5FIQ5SSNqANkkLcBghv2JQVEtuO8Mx3YF7EKXK3YCpDvTItJ+suQcaMbAZ5gT3+jftI/3QVVi2xXZM4V+mIo3+XZuDvwmGvVu6vbIk6rAkTv4rlWEwqAuZ4L3n0Hy9sdHnKDpBfrtFNo2BWza1D7lWhDJ6G21bP4YaXQn7yjmfB4acOQAujxkGyRjgSgMsJGGzJAxi7/iaXHP3nduDd56VGr32VPjm8hTCndC/czKP/xRALxnlI3IHgpMh+8kEfxvZtr06mR4e3NUlPzzQZDequr+FU2w8mC8+f0jorAuaNGx5PRu1hZuiYmJbU3DEiT/B39TA0/c0Hbu0OG2842EPe7FS0/9a8ZnniO7ysLEptX2ooNV1UUH1tjNeD3vVoDnN7eDHLQKG40SHVOS7PC3ETs47IIwNFjE8o5gBn2nnpWF1UzoeQk3uR/4hN7BL/UHhiwI5jjOsP/2ZaViWUdoRFD4z+dc1qSYOlWapLIoIV5ekBRH4M7Vp3jabLuZ4NjWcxfYm0u+82PFsXh6PDGuvw0n4vKS5AnFckmVSoXX2OTJGTlFIM/gFextyy5TL/pl+IoyJRdR36YJwxKcfCL8o3VB3gZvZkSc5VeWWNNpkreV5lsWmxjIHDKzVJOfSmRnV2LFibhDaTrm7//JbI2rkQ4+/WDZDHIVmUlb/cJlDC0pd5iOXENm3IJ4/ZdiGcaSuef9dWT+kJf+d3S6cleQi2UH6a18REOolUSrXKjQphGtjtQEt/k6/YYTdH2vVR0U219Eq619FigtTZPBjj7oUCS6swUuqxyvVqkae7gzQTjcAZpvIQiera42nyfBJUZUcmlybINWIbBnxosEWl4BJRNp5dMPZs0g7+hW9LPM7HDWVTZbrmqwKNj2KW4q03XFl2lkorP1dYcRJrUez6cjz5AZ5v8KFrkZnwzc6SdVsuewMQ676pcY1qfMhRf3RMQ47O12mdiweekMchtRMxafXCpAHiMmxmJLfmmb3NSpkTB/G/Z8vZkG76B1Ar42oumbRHlRkqhSoUrNn/DOayIKidBn4S+3DoQZ6BsrqeMp+Vv2I5vQ0kZrUk1MUM52J8cn3ZeXjsdJdILJW6ohB+RIKZKHnY28fdr5fNj0UgHiCvW93Iz/HnOmT018yftiutGmqEqsjBzqiA2mLcualpxcxuuel5xIw2sxyhTGE0E2503M7t/xyTz3mrXTcX2HBEOCpDKtNDVfk4g9sUE9eimKZ2RJ50BCMYoLIGLoSNF+3cC9xiFH/H+S8twqCQdQCyzbFNQw1UfPSAu+SjYgSQsi/Tow9+pgTKYDoC2oDlAa5doQJDLE5iQExELtQ3+ZBhdko5JR4UtdRwlXEr4zu5iZipSQH6AkykNgT3USALe6VnSpBIsYL3O0mZbj5yGD1EYZHr2IuhH2D6G129tXOlYV156V3Y3ly6P0q64Bqtf1BVJIdBy5cdoVhe9NRCRUhzCx0Ekwa8tQtaIDEVoABqEHMIxF6nyUcJnwfcqTlcHCXIeCRXmXpTHUAlG0kf5umS2DdGxNK5EmXVH4G+IfqOi3ihEAxAQ+6elAcNQ2FOGmJXNJFzvXsDqoKj/WiQmA8eCaijU11bQrC9+ZOqtUiA2TVzBTOEf5sc6BOSM1yi+ovBgbz0dxR6HrFf6hVGUYrCcInAcdGfRli8prtvEsH7pu4bs2bzlWsb1utRhrDKL6BDK4Kyn9hIhMS5xRFV0s4GHKvBSkk1CiGiXe+WGS/9xNL0mGgmvVSiGnHsTTiLHKfXBFF3BTokXc3QuqYTyM6SV120kt5dzswzxJoNioGHgjmUCdzGLd+lvlUs6oZL4Bg+sJaT1eYctLIlxxorY+UqNUuvp2NJlGw82a1XpI0g1BJb9iogypZyTrR89wC77KIA31kVBTyp2jQDiuWLDGZbpVAhBaLYJV6QGgD6GqGne9wve0hIMRkQjho8AsTYiUcrmzo8t5ab5D3kMbJYElTfA/CAct0sjqSTgY70wbUeRb8L5fl8+IEGkzyQWiWlLg5lfId+oRWR+192Kuxw2btQGYdYFDjnvIzrlaiqozFTvJousXvosL6OJenwAPspBzEKDHJnbmFB428DYYx0EgCP7oQpaJwmaa5zAs6SBimjCmlHU3fx7i3Q8QuyBu70XIwQXzT4n5LzjkfkXCRA779VJFdlaiUaLeAVEPq46uLAQ1odCaMJFku1nLUpZrpndxjuWNJph3bhE5G7X3IqzLL6yuvQeonmFmh51f+eVsCj74VXGeHzJ9wkV7yv6LGaYToAuL0JDejUbrX59LdOnOVtI3s9E6cEIBukouDd1JRAjiKGgjTeMW4rhfZxIrytvK57yTJ3w1iqwyjv9bnUV0F5HtY4C1pHeslNnd166DvPMYaRin7X33ZfFNZRU4AI3RrAywGqtXqVOXXE67zXJeMVXnNFHlPLl2ZsKVYSduzTIcFIPUSoz1eFKOxqAJoPR5QhpQ5avk85bRGmUUlSe9UekhvtZUVWSdZhFNv+s++jPCQYZVsW0fZyJtBkl+rysGiTwcN6DYAigO4ZB+F0HXqKqt2Iwrlt7cvPvQ+A4oZIkhUnQDX9Zp6e6RQjuHFIgzzptFCOB84NpxVoXINMMEv6EaSgZFeAjzICm7boHofRPe3mtVmttdOn7VuO7LIm8oYCqYD/nxsFmJ5IvMqzUCBEDFreLqnyh78f63d/ItAHy6hyXWEr9c99/fWL+RuwAcGABAwP8UJE10Q8fFraje2D3YA+AH8AuYw0uYyicwiS9jEh0K+LoiPq0QXEeJn6DIr7f0eYCLCxgj468X8uMG79hI8uZHkp9TcmlAHyMdcGixmvwC5OAagCdzTVDI3Bw2QUAaAHgnOE4kTMKDExkJvjtRUMc/JyoWcO2JBq/Q8MpazAkmXNS0tPa1N9TVd3JiZHhbzzHgqJF63ljZ7ijUVHQ4vmUzZmkbZKu2KvqGq7o6f2XLDzp0JLGtZStWT0ihsa4BZl8Pr5RUadm0kw3tiNYKB53gdGOp7x7FPRPfPlEsZdGdrIthT/W4pJEy9V2Ss3MLVMmERftS+5sRmxqJVArdaKoRy2vAFPPSHPEaaytklS36+IbmTt0Nn3xCFEfs4CTaaG+Mlx1QORMx4YPu9aHjKmg5C5vpZidqdTMPXWPQozNtWOQiqLkwaTKoL9J9HoyYsu4SeK/I4oJwlfUM/AvTpFtdwKnPg5qMQwFTHFNVoumkeISH+CMU5Pn5MkFKYlo4bWaR+jpr1HOUMUodBQoCSWkW1D6EmTAZrHZx4dJCyxnlUgtG1Yw/zhVkFBDFN1QZLB2ltSygEs0E8gS0QBrFI/oSdE+doax0kS7GP0utpoHVWgA=', ''],
+        ['PB Cert Name', 'italic', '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', ''],
+        ['PB Cert Name', 'italic', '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', 'U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF']
+    ];
+    var facesReady = null;
+    function loadFaces() {
+        if (facesReady) return facesReady;
+        var jobs = [];
+        try {
+            FACES.forEach(function (f) {
+                var opt = { style: f[1], weight: '400' };
+                if (f[3]) opt.unicodeRange = f[3];
+                var face = new FontFace(f[0], 'url(data:font/woff2;base64,' + f[2] + ')', opt);
+                document.fonts.add(face);
+                jobs.push(face.load());
+            });
+            ['400', '600', '700'].forEach(function (w) { jobs.push(document.fonts.load(w + ' 20px Inter')); });
+        } catch (e) { /* an old browser draws the certificate in Georgia */ }
+        var all = Promise.all(jobs.map(function (p) { return Promise.resolve(p).catch(function () {}); }));
+        facesReady = Promise.race([all, new Promise(function (res) { setTimeout(res, 2500); })]);
+        return facesReady;
     }
 
     function fitFontSize(ctx, text, fontTemplate, startPx, minPx, maxWidth) {
@@ -34958,7 +34789,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         while (px > minPx) {
             ctx.font = fontTemplate.replace('{px}', px);
             if (ctx.measureText(text).width <= maxWidth) break;
-            px -= 2;
+            px -= 1;
         }
         ctx.font = fontTemplate.replace('{px}', px);
         return px;
@@ -34984,359 +34815,104 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         return 'https://nameer-school--of-accountancy.web.app/?verify=' + encodeURIComponent(certId);
     }
 
+    function longDate(isoOrMs) {
+        var d = new Date(isoOrMs || Date.now());
+        if (isNaN(d.getTime())) d = new Date();
+        try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' }); }
+        catch (e) { return formatDisplayDate(d); }
+    }
+    function percentText(v) {
+        var n = typeof v === 'number' ? v : parseFloat(v);
+        return isNaN(n) ? '' : (n % 1 === 0 ? n.toFixed(0) : n.toFixed(1)) + '%';
+    }
+    function subjectLine(cert) {
+        var code = String(cert.subjectCode || '').replace(/\s*\u2022\s*VOL\s*/i, ' Vol ').trim();
+        return (code + ' ' + String(cert.subjectTitle || '').replace(/\s+-\s+Vol\s+I+$/i, '')).trim();
+    }
+
     /**
-     * Renders the landscape Padhle Bhai Certificate onto an HTMLCanvasElement (2400 x 1654).
-     * Closely matches the reference cert.png aesthetic while embedding dynamic data & QR code.
+     * Draws the certificate. cert.kind 'mock' is the mock-exam version, anything else
+     * the chapter-wise one. Only a certificate that is in the public register
+     * (status VALID) carries a QR code, so a scan never ends on "not found".
      */
-    async function renderCertificateCanvas(cert) {
-        var W = 2400, H = 1654;
+    async function renderCertificateCanvas(cert, width) {
+        await loadFaces();
+        var W = Math.round(width || FILE_WIDTH), k = W / CERT_W;
         var canvas = document.createElement('canvas');
         canvas.width = W;
-        canvas.height = H;
+        canvas.height = Math.round(CERT_H * k);
         var ctx = canvas.getContext('2d');
+        ctx.scale(k, k);
+        var mock = cert.kind === 'mock', INTER = 'px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, CERT_W, CERT_H);
+        ctx.fillStyle = NAVY;
+        ctx.fill(new Path2D(HULL));
+        ctx.fillStyle = GOLD;
+        ctx.fill(new Path2D(LION), 'evenodd');
 
-        try {
-            if (document.fonts && document.fonts.ready) {
-                await Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]);
-            }
-        } catch (e) { /* ignore */ }
-
-        var lionImg = await getPortalLionImage();
-
-        // 1. Warm ivory parchment + geometric subtle light facets
-        ctx.fillStyle = '#FCFBF7';
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(15, 34, 62, 0.022)';
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1320, 0); ctx.lineTo(740, 820); ctx.lineTo(0, 620); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(200, 155, 60, 0.025)';
-        ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(980, H); ctx.lineTo(1560, 740); ctx.lineTo(W, 920); ctx.closePath(); ctx.fill();
-
-        // 2. Crisp thin metallic gold rectangular frame
-        var pad = 54;
-        var goldLine = ctx.createLinearGradient(0, 0, W, H);
-        goldLine.addColorStop(0, '#B98A28');
-        goldLine.addColorStop(0.5, '#E4BE5E');
-        goldLine.addColorStop(1, '#A9781A');
-        ctx.strokeStyle = goldLine;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
-
-        // Watermarks behind text
-        drawWatermarkLaurel(ctx, 270, 560, 690);
-        drawWatermarkGradCap(ctx, 2060, 1140, 1.35);
-
-        // 3. Top-Right Diagonal Navy + Gold Wedge
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(1610, 0);
-        ctx.lineTo(W, 0);
-        ctx.lineTo(W, 650);
-        ctx.closePath();
-        ctx.fillStyle = '#D5A73D';
-        ctx.fill();
-
-        var ribbonGradTR = ctx.createLinearGradient(1610, 0, W, 650);
-        ribbonGradTR.addColorStop(0, '#BA8821');
-        ribbonGradTR.addColorStop(0.5, '#F0CE6D');
-        ribbonGradTR.addColorStop(1, '#A97718');
-        ctx.fillStyle = ribbonGradTR;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(1690, 0);
-        ctx.lineTo(W, 0);
-        ctx.lineTo(W, 585);
-        ctx.closePath();
-        ctx.fillStyle = '#071B34';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(1920, 0);
-        ctx.lineTo(W, 395);
-        ctx.strokeStyle = 'rgba(232, 198, 102, 0.55)';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.restore();
-
-        // 4. Bottom-Left Diagonal Navy + Gold Wedge
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(0, H - 560);
-        ctx.lineTo(630, H);
-        ctx.lineTo(0, H);
-        ctx.closePath();
-        var ribbonGradBL = ctx.createLinearGradient(0, H - 560, 630, H);
-        ribbonGradBL.addColorStop(0, '#BA8821');
-        ribbonGradBL.addColorStop(0.5, '#F0CE6D');
-        ribbonGradBL.addColorStop(1, '#A97718');
-        ctx.fillStyle = ribbonGradBL;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(0, H - 495);
-        ctx.lineTo(560, H);
-        ctx.lineTo(0, H);
-        ctx.closePath();
-        ctx.fillStyle = '#071B34';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(0, H - 305);
-        ctx.lineTo(340, H);
-        ctx.strokeStyle = 'rgba(232, 198, 102, 0.55)';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.restore();
-
-        // 5. Top-Left Brand Header (exact shield aspect ratio, crisp navy interior on paper)
-        var bx = 124, by = 100;
-        var logoH = 154;
-        var logoRatio = (lionImg && lionImg.naturalWidth && lionImg.naturalHeight) ? (lionImg.naturalWidth / lionImg.naturalHeight) : (213 / 260);
-        var logoW = Math.round(logoH * logoRatio);
-        if (lionImg) {
-            ctx.drawImage(lionImg, bx, by, logoW, logoH);
-        } else {
-            drawShieldEmblemFallback(ctx, bx + logoW / 2, by + logoH / 2, 72);
+        function text(str, x, y, size, weight, color) {
+            ctx.font = weight + ' ' + size + INTER;
+            ctx.fillStyle = color;
+            ctx.fillText(str, x, y);
         }
-        var divX = bx + logoW + 26;
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(divX, by + 18);
-        ctx.lineTo(divX, by + logoH - 18);
-        ctx.stroke();
-
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#081B33';
-        ctx.font = '800 68px Inter, system-ui, sans-serif';
-        ctx.fillText('Padhle Bhai', divX + 26, by + 78);
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '500 28px Inter, system-ui, sans-serif';
-        ctx.fillText('Padho. Practice Karo. Pass Ho Jao.', divX + 28, by + 124);
+        ctx.textBaseline = 'alphabetic';
+        text('Padhle Bhai', 64, 76, 25, 700, NAVY);
+        text('Padho. Practice Karo. Pass Ho Jao.', 64, 99, 14, 400, SOFT);
 
-        // 6. Top-Right Gold Achievement Seal
-        drawGoldSeal(ctx, 2068, 294, 178, lionImg);
+        ctx.fillStyle = NAVY;
+        ctx.font = '400 70px "PB Cert Title", "Libre Caslon Display", Georgia, serif';
+        ctx.fillText('Certificate', 62, 195);
+        ctx.fillText('of Completion', 62, 267);
 
-        // 7. Center Headings
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#081B33';
-        ctx.font = '700 116px "Playfair Display", Georgia, serif';
-        ctx.fillText('CERTIFICATE', W / 2, 412);
+        text('This certificate is awarded to', 64, 318, 17, 400, SOFT);
+        var name = String(cert.studentName || '').replace(/\s+/g, ' ').trim() || 'Student';
+        ctx.fillStyle = BRONZE;
+        fitFontSize(ctx, name, 'italic 400 {px}px "PB Cert Name", "Libre Caslon Text", Georgia, serif', 45, 20, 536);
+        ctx.fillText(name, 64, 375, 536);
+        ctx.fillStyle = GOLD;
+        ctx.fillRect(64, 398, 540, 2);
 
-        // Gold side lines + spaced "O F  C O M P L E T I O N"
-        ctx.fillStyle = '#081B33';
-        ctx.font = '600 40px Inter, system-ui, sans-serif';
-        var subTitle = 'O F   C O M P L E T I O N';
-        ctx.fillText(subTitle, W / 2, 480);
+        text(mock ? 'for passing the mock examination in' : 'for completing every chapter-wise test of', 64, 434, 17, 400, SOFT);
+        var subj = subjectLine(cert) || 'Subject';
+        ctx.fillStyle = NAVY;
+        var px = fitFontSize(ctx, subj, '700 {px}' + INTER, 28, 22, 562);
+        if (ctx.measureText(subj).width <= 562) ctx.fillText(subj, 64, 472);
+        else {                                               /* a long title goes on two lines */
+            var words = subj.split(' '), a = words.shift();
+            while (words.length && ctx.measureText(a + ' ' + words[0]).width <= 562) a += ' ' + words.shift();
+            ctx.fillText(a, 64, 465);
+            ctx.fillText(words.join(' '), 64, 465 + px + 5, 562);
+        }
 
-        var lineGradL = ctx.createLinearGradient(520, 0, 880, 0);
-        lineGradL.addColorStop(0, 'rgba(200, 155, 60, 0.25)');
-        lineGradL.addColorStop(1, '#C89B3C');
-        ctx.strokeStyle = lineGradL;
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(540, 468); ctx.lineTo(870, 468); ctx.stroke();
-
-        var lineGradR = ctx.createLinearGradient(1530, 0, 1880, 0);
-        lineGradR.addColorStop(0, '#C89B3C');
-        lineGradR.addColorStop(1, 'rgba(200, 155, 60, 0.25)');
-        ctx.strokeStyle = lineGradR;
-        ctx.beginPath(); ctx.moveTo(1530, 468); ctx.lineTo(1860, 468); ctx.stroke();
-
-        // Lead-in text
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '500 44px "Playfair Display", Georgia, serif';
-        ctx.fillText('This is to certify that', W / 2, 578);
-
-        // Calligraphic Student Name
-        var studentName = String(cert.studentName || 'Student Name').trim() || 'Student Name';
-        ctx.fillStyle = '#081B33';
-        fitFontSize(ctx, studentName, '400 {px}px "Great Vibes", "Brush Script MT", "Segoe Script", Georgia, cursive', 152, 74, 1560);
-        ctx.fillText(studentName, W / 2, 748);
-
-        // Gold rule under name
-        var nameRule = ctx.createLinearGradient(440, 0, W - 440, 0);
-        nameRule.addColorStop(0, 'rgba(200, 155, 60, 0.2)');
-        nameRule.addColorStop(0.5, '#C89B3C');
-        nameRule.addColorStop(1, 'rgba(200, 155, 60, 0.2)');
-        ctx.strokeStyle = nameRule;
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(460, 788); ctx.lineTo(W - 460, 788); ctx.stroke();
-
-        // Body statement + Dynamic Subject & Score Pill
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '400 40px "Playfair Display", Georgia, serif';
-        ctx.fillText('has successfully completed the Chapter-wise Practice for', W / 2, 868);
-
-        var subjectDisplay = String((cert.subjectCode || '') + (cert.subjectTitle ? ' — ' + cert.subjectTitle : '')).trim() || 'Subject Completion';
-        ctx.fillStyle = '#081B33';
-        fitFontSize(ctx, subjectDisplay, '700 {px}px Inter, system-ui, sans-serif', 50, 32, 1680);
-        ctx.fillText(subjectDisplay, W / 2, 938);
-
-        ctx.fillStyle = '#475569';
-        ctx.font = '600 28px Inter, system-ui, sans-serif';
-        var qualSub = (cert.qualificationName || cert.qualificationCode || '') +
-            (cert.totalQuestions ? '  \u2022  ' + cert.totalQuestions + ' Required Questions Completed' : '');
-        ctx.fillText(qualSub, W / 2, 984);
-
-        // Score highlight line ("on Padhle Bhai with a score of [ XX.X% (50%+ Qualified) ]")
-        var preScore = 'on Padhle Bhai with a score of ';
-        var scoreNum = typeof cert.scorePercent === 'number' ? cert.scorePercent : parseFloat(cert.scorePercent || '50');
-        var scoreText = (isNaN(scoreNum) ? '50%' : (scoreNum % 1 === 0 ? scoreNum.toFixed(0) : scoreNum.toFixed(1)) + '%') + ' (50% or above)';
-        ctx.font = '400 40px "Playfair Display", Georgia, serif';
-        var wPre = ctx.measureText(preScore).width;
-        ctx.font = '700 40px Inter, system-ui, sans-serif';
-        var wBadgeText = ctx.measureText(scoreText).width;
-        var padX = 24, totalLineW = wPre + wBadgeText + padX * 2;
-        var startX = W / 2 - totalLineW / 2;
-
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '400 40px "Playfair Display", Georgia, serif';
-        ctx.fillText(preScore, startX, 1054);
-
-        roundRectPath(ctx, startX + wPre + 4, 1012, wBadgeText + padX * 2 - 4, 56, 16);
-        ctx.fillStyle = '#FDE69C';
-        ctx.fill();
-        ctx.fillStyle = '#081B33';
-        ctx.font = '700 38px Inter, system-ui, sans-serif';
-        ctx.fillText(scoreText, startX + wPre + padX, 1053);
-
-        var awardPre = 'and is hereby awarded this ';
-        var awardBold = 'Certificate of Completion.';
-        ctx.font = '400 40px "Playfair Display", Georgia, serif';
-        var wAwardPre = ctx.measureText(awardPre).width;
-        ctx.font = '700 40px "Playfair Display", Georgia, serif';
-        var wAwardBold = ctx.measureText(awardBold).width;
-        var awardStartX = W / 2 - (wAwardPre + wAwardBold) / 2;
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '400 40px "Playfair Display", Georgia, serif';
-        ctx.fillText(awardPre, awardStartX, 1122);
-        ctx.font = '700 40px "Playfair Display", Georgia, serif';
-        ctx.fillText(awardBold, awardStartX + wAwardPre, 1122);
-
-        // 8. Three Verification Milestone Mini-Icons
-        var feats = [
-            { l1: 'Chapter-wise', l2: 'Practice', x: 750, icon: 'book' },
-            { l1: 'Performance', l2: 'Evaluated', x: 1185, icon: 'check' },
-            { l1: 'Academic', l2: 'Excellence', x: 1620, icon: 'star' }
-        ];
-        feats.forEach(function (ft) {
-            ctx.save();
-            ctx.fillStyle = '#081B33';
-            ctx.strokeStyle = '#081B33';
-            ctx.lineWidth = 4;
-            var ix = ft.x - 54, iy = 1218;
-            if (ft.icon === 'book') {
-                roundRectPath(ctx, ix - 22, iy - 16, 44, 34, 4);
-                ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(ix, iy - 16); ctx.lineTo(ix, iy + 18); ctx.stroke();
-            } else if (ft.icon === 'check') {
-                roundRectPath(ctx, ix - 20, iy - 18, 40, 38, 8);
-                ctx.fill();
-                ctx.strokeStyle = '#FCFBF7';
-                ctx.lineWidth = 5;
-                ctx.beginPath(); ctx.moveTo(ix - 9, iy); ctx.lineTo(ix - 2, iy + 8); ctx.lineTo(ix + 11, iy - 8); ctx.stroke();
-            } else {
-                ctx.beginPath();
-                for (var s = 0; s < 10; s++) {
-                    var sr = s % 2 === 0 ? 22 : 9.5;
-                    var sa = -Math.PI / 2 + (s * Math.PI) / 5;
-                    var sx = ix + Math.cos(sa) * sr, sy = iy + Math.sin(sa) * sr;
-                    if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-                }
-                ctx.closePath();
-                ctx.fill();
-            }
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#081B33';
-            ctx.font = '600 24px Inter, system-ui, sans-serif';
-            ctx.fillText(ft.l1, ix + 34, iy - 3);
-            ctx.fillText(ft.l2, ix + 34, iy + 25);
-            ctx.restore();
+        var facts = mock
+            ? [['Score', percentText(cert.scorePercent)], ['Pass mark', '50%'], ['Date of issue', cert.issuedAt ? longDate(cert.issuedAt) : '']]
+            : [['Score', percentText(cert.scorePercent)], ['Chapters completed', cert.totalChapters ? cert.chaptersCompleted + ' of ' + cert.totalChapters : ''], ['Date of issue', cert.issuedAt ? longDate(cert.issuedAt) : '']];
+        [64, 232, 424].forEach(function (x, i) {
+            text(facts[i][0], x, 526, 13, 400, SOFT);
+            text(facts[i][1] || '\u2013', x, 550, 19, 600, NAVY);
         });
 
-        // 9. Footer: Date of Issue (left), Motivational Quote + Verify URL Pill (center), QR + Signature (right)
-        // Left: Date of Issue + Certificate ID (shifted right cleanly away from diagonal corner wedge)
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#081B33';
-        ctx.font = '600 34px Inter, system-ui, sans-serif';
-        ctx.fillText(formatDisplayDate(cert.issuedAt), 635, 1384);
-        ctx.strokeStyle = '#C89B3C';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(475, 1404); ctx.lineTo(795, 1404); ctx.stroke();
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '600 24px Inter, system-ui, sans-serif';
-        ctx.fillText('Date of Issue', 635, 1442);
-        ctx.fillStyle = '#64748B';
-        ctx.font = '600 20px Inter, monospace';
-        ctx.fillText('ID: ' + (cert.certificateId || 'PREVIEW'), 635, 1478);
+        ctx.fillStyle = NAVY;
+        ctx.fillRect(64, 664, 220, 1);
+        text('Mr. Nameer Ali Khan', 64, 689, 16, 600, NAVY);
+        text('Chief Executive Officer, Padhle Bhai', 64, 708, 13, 400, SOFT);
 
-        // Center: Tagline + Gold Swoosh
-        ctx.fillStyle = '#081B33';
-        ctx.font = 'italic 600 32px "Playfair Display", Georgia, serif';
-        ctx.fillText('Keep Learning. Keep Practicing. Keep Growing.', W / 2, 1442);
-        var swGrad = ctx.createLinearGradient(890, 0, 1510, 0);
-        swGrad.addColorStop(0, 'rgba(200,155,60,0.05)');
-        swGrad.addColorStop(0.5, '#D4A53B');
-        swGrad.addColorStop(1, 'rgba(200,155,60,0.05)');
-        ctx.strokeStyle = swGrad;
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(910, 1474);
-        ctx.quadraticCurveTo(1200, 1456, 1490, 1470);
-        ctx.stroke();
-
-        // Bottom Center URL Pill
-        roundRectPath(ctx, W / 2 - 265, H - 86, 530, 62, 31);
-        ctx.fillStyle = '#081B33';
-        ctx.fill();
-        ctx.strokeStyle = '#C89B3C';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '600 25px Inter, system-ui, sans-serif';
-        ctx.fillText('www.padhlebhai.pk  \u2022  Verified Online', W / 2, H - 46);
-
-        // QR Code card cleanly integrated left of Signature
-        var qrBoxSize = 148;
-        var qrx = 1665, qry = 1326;
-        ctx.save();
-        roundRectPath(ctx, qrx - 10, qry - 10, qrBoxSize + 20, qrBoxSize + 44, 14);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.strokeStyle = '#D4A53B';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        var verifyUrl = canonicalVerifyUrl(cert.certificateId || 'PREVIEW');
-        drawQRToCanvas(ctx, verifyUrl, qrx, qry, qrBoxSize, '#081B33', '#FFFFFF');
-        ctx.fillStyle = '#475569';
-        ctx.textAlign = 'center';
-        ctx.font = '700 17px Inter, system-ui, sans-serif';
-        ctx.fillText('SCAN TO VERIFY', qrx + qrBoxSize / 2, qry + qrBoxSize + 22);
-        ctx.restore();
-
-        // Right: Signature + Management Team
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#081B33';
-        ctx.font = '400 72px "Great Vibes", "Brush Script MT", "Segoe Script", cursive';
-        ctx.fillText('Padhle Bhai', 2028, 1384);
-        ctx.strokeStyle = '#C89B3C';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(1880, 1404); ctx.lineTo(2176, 1404); ctx.stroke();
-        ctx.fillStyle = '#081B33';
-        ctx.font = '700 26px Inter, system-ui, sans-serif';
-        ctx.fillText('Management Team', 2028, 1442);
-        ctx.fillStyle = '#1E293B';
-        ctx.font = '500 23px Inter, system-ui, sans-serif';
-        ctx.fillText('Padhle Bhai', 2028, 1474);
-
+        var online = cert.status === 'VALID', ix = online ? 536 : 424;
+        if (online) drawQRToCanvas(ctx, canonicalVerifyUrl(cert.certificateId), 420, 600, 104, NAVY, '#FFFFFF');
+        if (cert.certificateId) {
+            text('Certificate ID', ix, 654, 13, 400, SOFT);
+            text(cert.certificateId, ix, 673, cert.certificateId.length > 20 ? 12 : 14, 600, NAVY);
+            text(online ? 'Scan to verify' : 'Online verification pending', ix, 694, 13, 400, SOFT);
+        }
+        text('Issued by Padhle Bhai for work done on its own portal. This is not an ICAP or ACCA qualification.', 64, 752, 12, 400, SOFT);
         return canvas;
     }
 
     /* ----------------------------------------------------------------------
      * 3. REAL BINARY PDF 1.4 GENERATOR (No external library dependency)
-     * Wraps the 2400x1654 JPEG stream inside a strict A4-Landscape PDF 1.4.
+     * Wraps the JPEG of the certificate inside a strict A4-Landscape PDF 1.4.
      * ---------------------------------------------------------------------- */
     function canvasToPdfBlob(canvas) {
         var dataUrl = canvas.toDataURL('image/jpeg', 0.94);
@@ -35352,7 +34928,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var dh = (ih * scale).toFixed(2);
         var ox = ((pw - iw * scale) / 2).toFixed(2);
         var oy = ((ph - ih * scale) / 2).toFixed(2);
-        var contentStr = '0.988 0.984 0.969 rg 0 0 ' + pw + ' ' + ph + ' re f\nq ' + dw + ' 0 0 ' + dh + ' ' + ox + ' ' + oy + ' cm /Im0 Do Q\n';
+        var contentStr = '1 1 1 rg 0 0 ' + pw + ' ' + ph + ' re f\nq ' + dw + ' 0 0 ' + dh + ' ' + ox + ' ' + oy + ' cm /Im0 Do Q\n';
 
         var enc = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
         function ascii(s) {
@@ -35409,9 +34985,13 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         }, 1200);
     }
 
+    function fileName(cert) {
+        return String((cert.subjectCode || 'cert') + (cert.kind === 'mock' ? '_Mock' : '') + '_' + (cert.studentName || 'student')).replace(/[^a-zA-Z0-9_-]+/g, '_');
+    }
+
     async function downloadCertificatePng(cert) {
         var canvas = await renderCertificateCanvas(cert);
-        var clean = String((cert.subjectCode || 'cert') + '_' + (cert.studentName || 'student')).replace(/[^a-zA-Z0-9_-]+/g, '_');
+        var clean = fileName(cert);
         if (canvas.toBlob) {
             canvas.toBlob(function (blob) {
                 if (blob) downloadBlob(blob, 'PadhleBhai_' + clean + '.png');
@@ -35427,7 +35007,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     async function downloadCertificatePdf(cert) {
         var canvas = await renderCertificateCanvas(cert);
         var blob = canvasToPdfBlob(canvas);
-        var clean = String((cert.subjectCode || 'cert') + '_' + (cert.studentName || 'student')).replace(/[^a-zA-Z0-9_-]+/g, '_');
+        var clean = fileName(cert);
         downloadBlob(blob, 'PadhleBhai_' + clean + '.pdf');
     }
 
@@ -35471,7 +35051,6 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         formatDisplayDate: formatDisplayDate
     };
 })();
-
 </script>
 <script data-redesign="rd-zachievements.js">
 /* ==========================================================================
@@ -35513,7 +35092,6 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         track: null,
         expandedSubject: {},
         issuingSid: null,
-        certApiError: '',
         notifOpen: false
     };
 
@@ -35584,6 +35162,47 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     function activePortalTrack() {
         try { if (typeof activeTrack === 'function') return activeTrack(); } catch (e) {}
         return 'prc';
+    }
+
+    /* A subject has up to two certificates. The chapter-wise one is kept under the
+       subject id, as before; the mock exam one under "<subject id>:mock". */
+    function certKey(c) { return c.subjectId + (c.kind === 'mock' ? ':mock' : ''); }
+    function keyKind(key) { return /:mock$/.test(key) ? 'mock' : 'chapters'; }
+    function keySid(key) { return String(key).replace(/:mock$/, ''); }
+    function realName() {
+        var n = String(studentProfile().name || '').replace(/\s+/g, ' ').trim();
+        return /^student$/i.test(n) ? '' : n;
+    }
+    /* A certificate that is not in the online register yet follows the name in the profile. */
+    function current(cert) {
+        if (!cert || cert.status !== 'LOCAL_PREVIEW' || !realName()) return cert;
+        return Object.assign({}, cert, { studentName: realName() });
+    }
+    /* Question id -> [subject, chapter] for the PRC and CAF chapter questions. */
+    var chapterOf = null, chapterOfN = -1;
+    function findChapterQuestion(qid) {
+        try {
+            var n = 0;
+            Object.keys(practiceDataStore).forEach(function (sid) { n += Object.keys(practiceDataStore[sid] || {}).length; });
+            if (!chapterOf || n !== chapterOfN) {
+                chapterOf = {}; chapterOfN = n;
+                Object.keys(mmDataStore).forEach(function (sid) {
+                    var box = practiceDataStore[sid] || {};
+                    (mmDataStore[sid] || []).forEach(function (c) {
+                        (box[c.id] || []).forEach(function (q) { if (q && q.id) chapterOf[q.id] = [sid, c.id]; });
+                    });
+                });
+            }
+            return chapterOf[qid] || null;
+        } catch (e) { return null; }
+    }
+    /* One saved result row of a practice session, as the ledger wants it. */
+    function rowOfResult(res, session) {
+        var qid = res && (res.questionId || res.id), at = qid ? findChapterQuestion(qid) : null;
+        if (!at || (session.subjectId && at[0] !== session.subjectId)) return null;
+        var answered = res.answered != null ? Boolean(res.answered) : !(res.skipped || res.userAnswer == null);
+        var mx = Number(res.maxMarks || res.marks) || 1;
+        return { qid: qid, cid: at[1], m: Number(res.awarded != null ? res.awarded : (res.correct ? mx : 0)) || 0, mx: mx, skipped: !answered };
     }
 
     /* ----------------------------------------------------------------------
@@ -35727,19 +35346,11 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 sesList.forEach(function (ses) {
                     if (!ses || !ses.subjectId) return;
                     if (ses.uid && ses.uid !== currentUid()) return;
-                    var ts = Number(ses.finishedAt || ses.timestamp) || (Date.parse(ses.at || '') || 0);
+                    var ts = Number(ses.finishedAt || ses.timestamp) || Date.parse(ses.finishedAt || ses.at || '') || 0;
                     if (Array.isArray(ses.results) && ses.results.length) {
-                        var items = ses.results.map(function (r) {
-                            return {
-                                qid: r.questionId || r.id,
-                                cid: ses.chapterId || '',
-                                m: Number(r.awarded != null ? r.awarded : (r.correct ? (r.marks || 1) : 0)),
-                                mx: Number(r.marks || 1),
-                                skipped: Boolean(r.skipped || r.userAnswer == null)
-                            };
-                        });
-                        items.forEach(function (it) {
-                            if (!it.qid || it.skipped) return;
+                        ses.results.forEach(function (res) {
+                            var it = rowOfResult(res, ses);
+                            if (!it || it.skipped) return;
                             var prev = ledger.q[it.qid];
                             if (!prev || ts > (Number(prev.at) || 0)) {
                                 ledger.q[it.qid] = {
@@ -35918,7 +35529,9 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     }
 
     /* ----------------------------------------------------------------------
-     * Eligibility Engine (100% Completion + >= 50% Score Across Subject)
+     * Eligibility Engine
+     * Chapter-wise certificate: every chapter finished, each with 50% or more.
+     * Mock certificate: one mock exam of the subject with 50% or more.
      * ---------------------------------------------------------------------- */
     function getSubjectBankStructure(sid) {
         var isAccaSubj = /^acf/i.test(sid);
@@ -35984,7 +35597,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         }
 
         var chapters = [];
-        var totalQ = 0, answeredQ = 0, earnedMarks = 0, maxMarks = 0, chaptersDone = 0;
+        var totalQ = 0, answeredQ = 0, earnedMarks = 0, maxMarks = 0, chaptersDone = 0, chaptersPassed = 0;
 
         bank.chapters.forEach(function (ch) {
             var chTotal = ch.totalQ;
@@ -36019,10 +35632,12 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             var chCompPct = chTotal > 0 ? (chAns >= chTotal ? 100 : Math.min(99.9, Math.floor((chAns / chTotal) * 1000) / 10)) : 0;
             var chScorePct = chMax > 0 ? Math.floor((chEarn / chMax) * 1000) / 10 : null;
             var chCompleted = chTotal > 0 && chAns >= chTotal;
+            var chPassed = chCompleted && chMax > 0 && chEarn * 2 >= chMax;
             if (chCompleted) chaptersDone += 1;
+            if (chPassed) chaptersPassed += 1;
 
             var chStatus = 'NOT_STARTED';
-            if (chCompleted) chStatus = (chScorePct >= 50 ? 'COMPLETE_PASS' : 'COMPLETE_LOW');
+            if (chCompleted) chStatus = (chPassed ? 'COMPLETE_PASS' : 'COMPLETE_LOW');
             else if (chAns > 0) chStatus = 'IN_PROGRESS';
 
             chapters.push({
@@ -36036,6 +35651,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 completionPct: chCompPct,
                 scorePct: chScorePct,
                 completed: chCompleted,
+                passed: chPassed,
                 status: chStatus
             });
         });
@@ -36045,7 +35661,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             : 0;
         var scorePct = maxMarks > 0 ? Math.floor((earnedMarks / maxMarks) * 1000) / 10 : null;
         var condAComplete = Boolean(bank.ready && totalQ > 0 && answeredQ === totalQ && chaptersDone === chapters.length);
-        var condBScore = Boolean(maxMarks > 0 && (earnedMarks * 2 >= maxMarks));
+        var condBScore = Boolean(chapters.length && chaptersPassed === chapters.length);
         var eligible = condAComplete && condBScore;
         var cert = vault[sid] || null;
 
@@ -36062,6 +35678,9 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             null;
 
         return {
+            key: sid,
+            kind: 'chapters',
+            chaptersPassed: chaptersPassed,
             subjectId: sid,
             code: meta.code,
             shortName: meta.shortName,
@@ -36089,6 +35708,41 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         };
     }
 
+    /* The student's own mock exam attempts in one subject. Attempts on a shared
+       computer carry the account that sat them. */
+    function mockAttempts(sid) {
+        var uid = currentUid(), list = readJSON('prc_mock_exam_history', []);
+        return (Array.isArray(list) ? list : []).filter(function (m) {
+            return m && m.subjectId === sid && Number(m.totalMarks) > 0 && (!m.uid || m.uid === uid);
+        });
+    }
+    function evaluateMock(sid) {
+        try { if (typeof mockExamDataStore === 'undefined' || !mockExamDataStore[sid]) return null; } catch (e) { return null; }
+        var ev = evaluateSubject(sid), list = mockAttempts(sid), best = null;
+        list.forEach(function (m) { if (!best || m.score * best.totalMarks > best.score * m.totalMarks) best = m; });
+        var passed = Boolean(best && best.score * 2 >= best.totalMarks);
+        var key = sid + ':mock', cert = loadVault()[key] || null;
+        return {
+            key: key, kind: 'mock', subjectId: sid, code: ev.code, title: ev.title, track: ev.track, trackName: ev.trackName,
+            attempts: list.length, best: best,
+            scorePct: best ? Math.floor(best.score / best.totalMarks * 1000) / 10 : null,
+            eligible: passed, certificate: cert,
+            status: cert ? (cert.status === 'REVOKED' ? 'REVOKED' : 'CERTIFIED') : passed ? 'ELIGIBLE' : list.length ? 'SCORE_BELOW_THRESHOLD' : 'NOT_STARTED'
+        };
+    }
+    function evaluateKey(key) { return keyKind(key) === 'mock' ? evaluateMock(keySid(key)) : evaluateSubject(key); }
+    /* Every certificate the student can earn: chapter-wise and mock, subject by subject. */
+    function allCertificates(subjects) {
+        var out = [];
+        subjects.forEach(function (ev) {
+            out.push(ev);
+            var m = evaluateMock(ev.subjectId);
+            if (m) out.push(m);
+        });
+        return out;
+    }
+    function isEarned(c) { return c.eligible || c.certificate; }
+
     function evaluateAllSubjects(filterTrack) {
         var list = (typeof mmSubjectsList !== 'undefined' ? mmSubjectsList : []).filter(function (s) {
             if (!isAllowedSubject(s.id)) return false;
@@ -36103,7 +35757,6 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
      * ---------------------------------------------------------------------- */
     function computeBadges(allSubjects) {
         var ledger = loadLedger();
-        var vault = loadVault();
         var mockHist = readJSON('prc_mock_exam_history', []);
         var apState = (window.accaPractice && typeof window.accaPractice.state === 'function') ? window.accaPractice.state() : null;
         var accaExams = (apState && Array.isArray(apState.ses)) ? apState.ses.filter(function (s) { return s.mode === 'exam'; }).length : 0;
@@ -36114,7 +35767,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var highestSubjComp = 0;
         var hasSubjectComplete = false;
         var hasHonors80 = false;
-        var certCount = 0;
+        var certSubjects = {};
 
         allSubjects.forEach(function (ev) {
             totalChaptersDone += ev.chaptersCompleted;
@@ -36123,9 +35776,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             if (ev.condAComplete) hasSubjectComplete = true;
             if (ev.eligible && ev.scorePct >= 80) hasHonors80 = true;
         });
-        Object.keys(vault).forEach(function (sid) {
-            if (vault[sid] && vault[sid].status !== 'REVOKED') certCount += 1;
-        });
+        allCertificates(allSubjects).forEach(function (c) { if (isEarned(c)) certSubjects[c.subjectId] = 1; });
+        var certCount = Object.keys(certSubjects).length;
 
         // Distinct PK active days from ledger timestamps + mock history + pc_sessions
         var daySet = {};
@@ -36179,20 +35831,20 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 id: 'cert-first',
                 name: 'Certified Achiever',
                 tier: 'Gold',
-                desc: 'Unlock and earn your first Subject Completion Certificate (100% complete + 50%+ score).',
-                criterion: (certCount || allSubjects.filter(function (s) { return s.eligible; }).length) + ' / 1 eligible or certified',
-                unlocked: certCount >= 1 || allSubjects.some(function (s) { return s.eligible; }),
-                progress: (certCount >= 1 || allSubjects.some(function (s) { return s.eligible; })) ? 100 : Math.min(95, Math.round(highestSubjComp)),
+                desc: 'Earn your first certificate: all chapters of a subject at 50% or more, or a mock exam at 50% or more.',
+                criterion: Math.min(1, certCount) + ' / 1 certificate',
+                unlocked: certCount >= 1,
+                progress: certCount >= 1 ? 100 : Math.min(95, Math.round(highestSubjComp)),
                 icon: ICON.trophy
             },
             {
                 id: 'cert-triple',
                 name: 'Multi-Subject Master',
                 tier: 'Platinum',
-                desc: 'Achieve verified completion & 50%+ eligibility across 3 different subjects.',
-                criterion: Math.max(certCount, allSubjects.filter(function (s) { return s.eligible || s.certificate; }).length) + ' / 3 subjects certified',
-                unlocked: Math.max(certCount, allSubjects.filter(function (s) { return s.eligible || s.certificate; }).length) >= 3,
-                progress: Math.min(100, Math.round((Math.max(certCount, allSubjects.filter(function (s) { return s.eligible || s.certificate; }).length) / 3) * 100)),
+                desc: 'Earn certificates in 3 different subjects.',
+                criterion: Math.min(3, certCount) + ' / 3 subjects certified',
+                unlocked: certCount >= 3,
+                progress: Math.min(100, Math.round((certCount / 3) * 100)),
                 icon: ICON.star
             },
             {
@@ -36287,7 +35939,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
      * ---------------------------------------------------------------------- */
     function saveVaultCertAndSyncLocal(cert) {
         var v = loadVault();
-        v[cert.subjectId] = cert;
+        v[certKey(cert)] = cert;
         saveVault(v);
     }
 
@@ -36299,7 +35951,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 var v = loadVault();
                 snap.forEach(function (doc) {
                     var d = doc.data();
-                    if (d && d.subjectId) v[d.subjectId] = d;
+                    if (d && d.subjectId) v[certKey(d)] = d;
                 });
                 saveVault(v);
             }
@@ -36311,143 +35963,135 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         } catch (e) { /* offline */ }
     }
 
-    async function issueCertificate(sid, opts) {
+    function afterIssue(key, cert, opts) {
+        saveVaultCertAndSyncLocal(cert);
+        if (!opts.retry) {
+            pushNotification(
+                'cert-' + key,
+                'Certificate unlocked: ' + cert.subjectCode + (cert.kind === 'mock' ? ' mock exam' : ''),
+                cert.kind === 'mock'
+                    ? 'You passed the ' + cert.subjectCode + ' mock exam with ' + cert.scorePercent + '%.'
+                    : 'You finished every chapter of ' + cert.subjectTitle + ' with 50% or more.',
+                'Open certificate',
+                'cert:' + key,
+                { silentToast: !opts.auto }
+            );
+        }
+        renderAllNavBadges();
+        if (isViewOpen()) renderMain();
+        if (!opts.silent) openCertificateModal(cert);
+        return cert;
+    }
+
+    async function issueCertificate(key, opts) {
         opts = opts || {};
-        var ev = evaluateSubject(sid);
-        if (!ev.eligible) {
+        var sid = keySid(key), mock = keyKind(key) === 'mock';
+        var ev = evaluateKey(key), held = loadVault()[key] || null;
+        if (held && held.status === 'VALID') {
+            if (!opts.silent) openCertificateModal(held);
+            return held;
+        }
+        if (!held && (!ev || !ev.eligible)) {
             showAchToast(
-                'Not Eligible Yet',
-                ev.code + ' requires 100% chapter completion and at least 50% overall score.',
+                'Not unlocked yet',
+                mock ? 'This needs 50% or more in the mock exam.' : ev.code + ' needs every chapter finished with 50% or more.',
                 'View Progress',
                 'ach:progress'
             );
             return null;
         }
-        if (ev.certificate && ev.certificate.status === 'VALID') {
-            if (!opts.silent) openCertificateModal(ev.certificate);
-            return ev.certificate;
+        if (!held && !realName()) {
+            pushNotification('cert-name-' + key, 'Certificate unlocked: add your name',
+                'Write your full name in your profile, then open your certificate.', 'Open profile', 'go:profile');
+            if (!opts.silent) showAchToast('Add your name first', 'Your certificate carries the name in your profile.', 'Open profile', 'go:profile');
+            return null;
         }
 
-        ui.issuingSid = sid;
-        ui.certApiError = '';
-        if (isViewOpen()) renderMain();
+        ui.issuingSid = key;
+        if (isViewOpen() && !opts.silent) renderMain();
 
-        var profile = studentProfile();
-        var uid = currentUid();
-        var ledger = loadLedger();
-
-        // Attempt server verification & issuance via Cloud Function first
-        var serverCert = null;
-        var token = null;
+        // Ask the server first: it checks the saved results again and gives a public ID
+        var serverCert = null, ledger = loadLedger();
         try {
             if (typeof currentUser !== 'undefined' && currentUser && typeof currentUser.getIdToken === 'function') {
-                // Ensure latest ledger is committed before server transaction checks it
-                await db.collection('users').doc(currentUser.uid).collection('data').doc('practiceLedger')
-                    .set({ uid: currentUser.uid, v: 1, updatedAt: Date.now(), q: ledger.q, chRuns: ledger.chRuns, completedSessions: ledger.completedSessions }, { merge: true });
-                token = await currentUser.getIdToken();
-            }
-        } catch (e) {}
-
-        if (token) {
-            try {
+                var data = db.collection('users').doc(currentUser.uid).collection('data');
+                if (mock) {
+                    await data.doc('mockHistory').set({ uid: currentUser.uid, items: readJSON('prc_mock_exam_history', []) });
+                } else {
+                    await data.doc('practiceLedger')
+                        .set({ uid: currentUser.uid, v: 1, updatedAt: Date.now(), q: ledger.q, chRuns: ledger.chRuns, completedSessions: ledger.completedSessions }, { merge: true });
+                }
+                var token = await currentUser.getIdToken();
                 var resp = await fetch(apiBase() + '/issueSubjectCertificate', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer ' + token
-                    },
-                    body: JSON.stringify({ subjectId: sid })
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ subjectId: sid, kind: mock ? 'mock' : 'chapters' })
                 });
                 var body = await resp.json().catch(function () { return null; });
-                if (resp.ok && body && body.ok && body.certificate) {
-                    serverCert = body.certificate;
-                } else if (body && body.error) {
-                    ui.certApiError = body.error;
-                }
-            } catch (err) {
-                ui.certApiError = 'Cloud verification service is not deployed or unreachable right now.';
+                if (resp.ok && body && body.ok && body.certificate && (body.certificate.kind === 'mock') === mock) serverCert = body.certificate;
             }
-        } else {
-            ui.certApiError = 'Sign in online with Firebase Auth to mint an online-verifiable Certificate ID.';
-        }
-
+        } catch (e) { /* offline, or the certificate service is not running */ }
         ui.issuingSid = null;
 
-        if (serverCert) {
-            saveVaultCertAndSyncLocal(serverCert);
-            pushNotification(
-                'cert-' + sid,
-                'Certificate Issued: ' + serverCert.subjectCode,
-                'Your verified Certificate ID ' + serverCert.certificateId + ' is now ready in your Vault.',
-                'Open Certificate',
-                'cert:' + sid
-            );
-            renderAllNavBadges();
+        if (serverCert) return afterIssue(key, serverCert, opts);
+        if (held) {                                          /* still only on this device */
             if (isViewOpen()) renderMain();
-            if (!opts.silent) openCertificateModal(serverCert);
-            return serverCert;
+            if (!opts.silent) openCertificateModal(held);
+            return held;
         }
 
-        // Honest Local Preview fallback (strictly marked LOCAL_PREVIEW — never mimics online VALID verification)
-        var existing = loadVault()[sid];
-        if (existing && existing.status === 'VALID') {
-            if (isViewOpen()) renderMain();
-            if (!opts.silent) openCertificateModal(existing);
-            return existing;
-        }
-        var yr = new Date().getFullYear();
-        var cleanCode = String(ev.code || sid).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-        var uidShort = String(uid || 'LOCAL').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'LOCAL';
-        var previewCert = {
-            certificateId: 'PB-LOCAL-' + yr + '-' + cleanCode + '-' + uidShort,
-            uid: uid,
-            studentName: profile.name || 'Student',
+        // Not in the online register (yet): kept on this device and marked so, without a QR code
+        var now = new Date().toISOString();
+        var cleanCode = String(ev.code || sid).toUpperCase().replace(/VOL/, 'V').replace(/[^A-Z0-9]/g, '').slice(0, 6) + (mock ? 'M' : '');
+        var uidShort = String(currentUid() || 'LOCAL').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'LOCAL';
+        var cert = {
+            certificateId: 'PB-LOCAL-' + now.slice(0, 4) + '-' + cleanCode + '-' + uidShort,
+            kind: mock ? 'mock' : 'chapters',
+            uid: currentUid(),
+            studentName: realName(),
             qualificationCode: ev.track.toUpperCase(),
             qualificationName: ev.trackName,
             subjectId: sid,
             subjectCode: ev.code,
             subjectTitle: ev.title,
-            chaptersCompleted: ev.chaptersTotal,
-            totalChapters: ev.chaptersTotal,
-            totalQuestions: ev.totalQuestions,
             scorePercent: ev.scorePct,
-            completedAt: new Date().toISOString(),
-            issuedAt: new Date().toISOString(),
+            completedAt: now,
+            issuedAt: now,
             status: 'LOCAL_PREVIEW',
-            issuer: 'Padhle Bhai Management Team',
-            signatureHash: 'LOCAL-PREVIEW-UNPUBLISHED'
+            issuer: 'Padhle Bhai Management Team'
         };
-        saveVaultCertAndSyncLocal(previewCert);
-        renderAllNavBadges();
-        if (isViewOpen()) renderMain();
-        if (!opts.silent) openCertificateModal(previewCert);
-        return previewCert;
+        if (mock) { cert.marks = ev.best.score; cert.totalMarks = ev.best.totalMarks; }
+        else { cert.chaptersCompleted = ev.chaptersTotal; cert.totalChapters = ev.chaptersTotal; cert.totalQuestions = ev.totalQuestions; }
+        return afterIssue(key, cert, opts);
     }
 
-    function checkAutomaticUnlocks(prevEligibleSet) {
+    /* Issues whatever has just been earned, one after another. */
+    var unlocking = null;
+    function checkAutomaticUnlocks() {
         var all = evaluateAllSubjects();
-        var nextEligible = {};
-        all.forEach(function (ev) {
-            if (ev.eligible) {
-                nextEligible[ev.subjectId] = true;
-                if (!prevEligibleSet || !prevEligibleSet[ev.subjectId]) {
-                    var vault = loadVault();
-                    if (!vault[ev.subjectId]) {
-                        pushNotification(
-                            'eligible-' + ev.subjectId,
-                            'Certificate Unlocked: ' + ev.code + '!',
-                            'You completed 100% of ' + ev.title + ' with ' + ev.scorePct + '% overall score.',
-                            'Claim Certificate',
-                            'claim:' + ev.subjectId
-                        );
-                    }
-                }
-            }
-        });
         computeBadges(all);
         renderAllNavBadges();
         if (isViewOpen()) renderMain();
-        return nextEligible;
+        if (unlocking) { unlocking.again = true; return; }
+        var uid = currentUid();
+        var due = allCertificates(all).filter(function (c) { return c.eligible && !c.certificate; }).map(function (c) { return c.key; });
+        if (!due.length) return;
+        unlocking = { again: false };
+        due.reduce(function (p, key) {
+            return p.then(function () { return currentUid() === uid ? issueCertificate(key, { silent: true, auto: true }) : null; }).catch(function () {});
+        }, Promise.resolve()).then(function () {
+            var again = unlocking.again; unlocking = null;
+            if (again) checkAutomaticUnlocks();
+        });
+    }
+
+    /* Once a day, certificates that are only on this device ask for their public ID again. */
+    function retryPending() {
+        var vault = loadVault(), k = 'pb_cert_try_' + currentUid(), day = new Date().toISOString().slice(0, 10);
+        var keys = Object.keys(vault).filter(function (x) { return vault[x] && vault[x].status === 'LOCAL_PREVIEW'; });
+        if (!keys.length || readJSON(k, '') === day) return;
+        writeJSON(k, day);
+        keys.reduce(function (p, key) { return p.then(function () { return issueCertificate(key, { silent: true, retry: true }); }).catch(function () {}); }, Promise.resolve());
     }
 
     /* ----------------------------------------------------------------------
@@ -36484,8 +36128,17 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         }
     }
 
+    function jumpToMock(sid) {
+        try {
+            if (typeof applyTrackSwitch === 'function') applyTrackSwitch(trackOfSubject(sid));
+            if (typeof switchView === 'function') switchView('mockexams');
+            if (typeof switchMockLevel === 'function') switchMockLevel(trackOfSubject(sid));
+        } catch (e) { console.warn('[pbAchievements] mock jump failed:', e); }
+    }
+
     function handleActionToken(tok) {
         if (!tok) return;
+        if (tok === 'go:profile') { closeActiveModals(); if (typeof switchView === 'function') switchView('profile'); return; }
         if (tok === 'ach:badges' || tok === 'ach:progress' || tok === 'ach:certificates' || tok === 'ach:locked' || tok === 'ach:vault') {
             ui.tab = tok.split(':')[1];
             if (typeof switchView === 'function') switchView('achievements');
@@ -36509,7 +36162,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var pill = document.getElementById('nav-ach-count');
         if (pill) {
             var all = evaluateAllSubjects();
-            var count = all.filter(function (s) { return s.eligible || s.certificate; }).length;
+            var count = allCertificates(all).filter(isEarned).length;
             if (count > 0) {
                 pill.hidden = false;
                 pill.textContent = String(count);
@@ -36529,6 +36182,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
     async function openCertificateModal(cert) {
         closeActiveModals();
+        cert = current(cert);
         var isPreviewOnly = cert.status === 'LOCAL_PREVIEW';
         var isRevoked = cert.status === 'REVOKED';
         var verifyUrl = window.PBCertRenderer ? window.PBCertRenderer.canonicalVerifyUrl(cert.certificateId) : '';
@@ -36540,13 +36194,13 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<div class="pb-modal-head">' +
             '<div><h3>' + esc(cert.subjectCode + ' — ' + cert.subjectTitle) + '</h3>' +
             '<div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">Certificate ID: <code class="pb-id-code">' + esc(cert.certificateId) + '</code>' +
-            (isPreviewOnly ? ' <span class="pb-pill pb-pill-eligible">Local Preview (Sync pending)</span>' : isRevoked ? ' <span class="pb-pill pb-pill-warn">Revoked</span>' : ' <span class="pb-pill pb-pill-valid">Server Verified</span>') +
+            (isPreviewOnly ? ' <span class="pb-pill pb-pill-eligible">Online verification pending</span>' : isRevoked ? ' <span class="pb-pill pb-pill-warn">Revoked</span>' : ' <span class="pb-pill pb-pill-valid">Verified</span>') +
             '</div></div>' +
             '<button type="button" class="pb-modal-close" aria-label="Close">&times;</button>' +
             '</div>' +
             '<div class="pb-modal-body">' +
-            (isPreviewOnly ? '<div class="pb-rule-callout"><span><strong>Local Preview Mode:</strong> This preview verifies your local practice progress. Deploy Firebase Cloud Functions to publish your permanent verifiable ID on the web.</span>' +
-                '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-modal-act="retry-server">Sync &amp; Issue Online</button></div>' : '') +
+            (isPreviewOnly ? '<div class="pb-rule-callout"><span><strong>Your certificate is ready.</strong> Its ID is not in the online register yet, so it has no QR code for now.</span>' +
+                '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-modal-act="retry-server">Check again</button></div>' : '') +
             '<div class="pb-cert-stage" id="pb-modal-cert-stage"><div class="pb-skel" style="height:420px;"></div></div>' +
             '</div>' +
             '<div class="pb-modal-foot">' +
@@ -36557,7 +36211,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '</div>' +
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
             '<button type="button" class="pb-btn pb-btn-gold" data-modal-act="linkedin">' + ICON.share + '<span>Share on LinkedIn</span></button>' +
-            '<button type="button" class="pb-btn pb-btn-outline" data-modal-act="verify-open">' + ICON.shield + '<span>Public Verify Page</span></button>' +
+            (isPreviewOnly ? '' : '<button type="button" class="pb-btn pb-btn-outline" data-modal-act="verify-open">' + ICON.shield + '<span>Public Verify Page</span></button>') +
             '</div>' +
             '</div></div>';
 
@@ -36576,7 +36230,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             else if (act === 'print' && window.PBCertRenderer) window.PBCertRenderer.printCertificate(cert);
             else if (act === 'linkedin') { wrap.remove(); openLinkedInShareModal(cert); }
             else if (act === 'verify-open') window.open(verifyUrl, '_blank', 'noopener');
-            else if (act === 'retry-server') { wrap.remove(); issueCertificate(cert.subjectId); }
+            else if (act === 'retry-server') { wrap.remove(); issueCertificate(certKey(cert)); }
         });
 
         try {
@@ -36596,25 +36250,27 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
     function openLinkedInShareModal(cert) {
         closeActiveModals();
+        cert = current(cert);
+        var online = cert.status === 'VALID', mock = cert.kind === 'mock';
         var verifyUrl = window.PBCertRenderer ? window.PBCertRenderer.canonicalVerifyUrl(cert.certificateId) : '';
         var issueD = new Date(cert.issuedAt || Date.now());
         var yr = issueD.getFullYear(), mo = issueD.getMonth() + 1;
 
         var defaultCaption =
-            'Excited to share that I have completed 100% of chapter-wise practice for ' +
-            cert.subjectCode + ' (' + cert.subjectTitle + ') under ' + (cert.qualificationName || cert.qualificationCode) +
-            ' on Padhle Bhai with a verified score of ' + cert.scorePercent + '%!\n\n' +
+            (mock ? 'I passed the ' : 'I have completed every chapter-wise test of ') +
+            cert.subjectCode + ' (' + cert.subjectTitle + ')' + (mock ? ' mock exam' : '') +
+            ' on Padhle Bhai with a score of ' + cert.scorePercent + '%.\n\n' +
             'Certificate ID: ' + cert.certificateId + '\n' +
-            'Verify authenticity: ' + verifyUrl + '\n\n' +
+            (online ? 'Verify: ' + verifyUrl + '\n' : '') + '\n' +
             '#CA #ACCA #PadhleBhai #Accounting #ExamPrep';
 
         var postUrl = 'https://www.linkedin.com/feed/?shareActive=true&mini=true&text=' + encodeURIComponent(defaultCaption);
         var profileAddUrl = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME' +
-            '&name=' + encodeURIComponent(cert.subjectCode + ' — ' + cert.subjectTitle + ' Completion') +
+            '&name=' + encodeURIComponent(cert.subjectCode + ' — ' + cert.subjectTitle + (mock ? ' Mock Exam' : ' Completion')) +
             '&organizationName=' + encodeURIComponent('Padhle Bhai') +
             '&issueYear=' + yr + '&issueMonth=' + mo +
             '&certId=' + encodeURIComponent(cert.certificateId) +
-            '&certUrl=' + encodeURIComponent(verifyUrl);
+            (online ? '&certUrl=' + encodeURIComponent(verifyUrl) : '');
 
         var wrap = document.createElement('div');
         wrap.className = 'pb-modal-backdrop';
@@ -36629,7 +36285,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
             '<button type="button" class="pb-btn pb-btn-primary" data-li-act="dl-pdf">' + ICON.download + '<span>1. Download PDF</span></button>' +
             '<button type="button" class="pb-btn pb-btn-outline" data-li-act="dl-png">' + ICON.download + '<span>Download PNG</span></button>' +
-            '<button type="button" class="pb-btn pb-btn-outline" data-li-act="copy-link">' + ICON.share + '<span>Copy Verify Link</span></button>' +
+            (online ? '<button type="button" class="pb-btn pb-btn-outline" data-li-act="copy-link">' + ICON.share + '<span>Copy Verify Link</span></button>' : '') +
             '</div>' +
             '<div>' +
             '<label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:6px;" for="pb-li-caption">Pre-written LinkedIn Post Caption (editable)</label>' +
@@ -36697,15 +36353,15 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var badges = computeBadges(allSubjects);
 
         var vault = loadVault();
-        var vaultEntries = Object.keys(vault).map(function (sid) { return vault[sid]; }).filter(Boolean);
-        var earnedOrReady = allSubjects.filter(function (s) { return s.eligible || s.certificate; });
-        var trackCertificates = trackSubjects.filter(function (s) { return s.eligible || s.certificate; });
-        var lockedSubjects = trackSubjects.filter(function (s) { return !s.eligible && !s.certificate; });
+        var vaultEntries = Object.keys(vault).map(function (key) { return current(vault[key]); }).filter(Boolean);
+        var allCerts = allCertificates(allSubjects), trackCerts = allCerts.filter(function (c) { return c.track === ui.track; });
+        var earnedOrReady = allCerts.filter(isEarned);
+        var lockedSubjects = trackCerts.filter(function (c) { return !isEarned(c); });
         var unlockedBadgesCount = badges.filter(function (b) { return b.unlocked; }).length;
         var lockedBadges = badges.filter(function (b) { return !b.unlocked; });
 
         var avgVerifiedScore = earnedOrReady.length
-            ? Math.round(earnedOrReady.reduce(function (acc, s) { return acc + (s.scorePct || 0); }, 0) / earnedOrReady.length)
+            ? Math.round(earnedOrReady.reduce(function (acc, s) { return acc + (Number(s.certificate ? s.certificate.scorePercent : s.scorePct) || 0); }, 0) / earnedOrReady.length)
             : 0;
         var totalAnswered = allSubjects.reduce(function (a, s) { return a + s.answeredQuestions; }, 0);
         var totalQs = allSubjects.reduce(function (a, s) { return a + s.totalQuestions; }, 0);
@@ -36716,7 +36372,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '<div>' +
             '<div class="pb-ach-hero-eyebrow">' + ICON.trophy + '<span>Academic Recognition System</span></div>' +
             '<h1 class="pb-ach-hero-title">Achievement Centre</h1>' +
-            '<p class="pb-ach-hero-sub">Earn verified Subject Completion Certificates backed by your Practice Centre progress. Both <strong>100% chapter-wise completion</strong> and <strong>&ge;50% overall score</strong> are required.</p>' +
+            '<p class="pb-ach-hero-sub">Get <strong>50% or more in every chapter</strong> of a subject and its certificate is yours. Subjects with a <strong>mock exam</strong> have a second one, for 50% or more in the mock.</p>' +
             '</div>' +
             '<div class="pb-ach-hero-actions">' +
             '<button type="button" class="pb-btn pb-btn-gold" data-ach-open-verify="1">' + ICON.shield + '<span>Verify Certificate ID</span></button>' +
@@ -36725,8 +36381,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var kpisHtml =
             '<section class="pb-ach-kpis" aria-label="Achievement Summary">' +
             '<div class="pb-ach-kpi"><div class="pb-ach-kpi-top"><span>Certificates Unlocked</span><span class="pb-ach-kpi-ico is-gold">' + ICON.award + '</span></div>' +
-            '<div class="pb-ach-kpi-val pb-ach-num">' + earnedOrReady.length + ' <small style="font-size:0.9rem; font-weight:600; color:var(--text-muted);">/ ' + allSubjects.length + '</small></div>' +
-            '<div class="pb-ach-kpi-note">' + vaultEntries.filter(function (c) { return c.status === 'VALID'; }).length + ' server-verified in vault</div></div>' +
+            '<div class="pb-ach-kpi-val pb-ach-num">' + earnedOrReady.length + ' <small style="font-size:0.9rem; font-weight:600; color:var(--text-muted);">/ ' + allCerts.length + '</small></div>' +
+            '<div class="pb-ach-kpi-note">' + vaultEntries.filter(function (c) { return c.status === 'VALID'; }).length + ' verified online</div></div>' +
 
             '<div class="pb-ach-kpi"><div class="pb-ach-kpi-top"><span>Achievement Badges</span><span class="pb-ach-kpi-ico is-emerald">' + ICON.star + '</span></div>' +
             '<div class="pb-ach-kpi-val pb-ach-num">' + unlockedBadgesCount + ' <small style="font-size:0.9rem; font-weight:600; color:var(--text-muted);">/ ' + badges.length + '</small></div>' +
@@ -36734,7 +36390,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
 
             '<div class="pb-ach-kpi"><div class="pb-ach-kpi-top"><span>Average Qualified Score</span><span class="pb-ach-kpi-ico">' + ICON.trophy + '</span></div>' +
             '<div class="pb-ach-kpi-val pb-ach-num">' + (earnedOrReady.length ? avgVerifiedScore + '%' : '--') + '</div>' +
-            '<div class="pb-ach-kpi-note">Minimum 50% required per subject</div></div>' +
+            '<div class="pb-ach-kpi-note">Across the certificates you hold</div></div>' +
 
             '<div class="pb-ach-kpi"><div class="pb-ach-kpi-top"><span>Overall Practice Coverage</span><span class="pb-ach-kpi-ico">' + ICON.check + '</span></div>' +
             '<div class="pb-ach-kpi-val pb-ach-num">' + overallPct + '%</div>' +
@@ -36766,63 +36422,88 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             '</div></div>';
 
         var bodyHtml = '';
-        if (ui.tab === 'certificates') bodyHtml = renderCertificatesTab(allSubjects, trackSubjects);
+        if (ui.tab === 'certificates') bodyHtml = renderCertificatesTab(earnedOrReady, trackSubjects);
         else if (ui.tab === 'badges') bodyHtml = renderBadgesTab(badges);
         else if (ui.tab === 'progress') bodyHtml = renderProgressTab(trackSubjects);
         else if (ui.tab === 'locked') bodyHtml = renderLockedTab(lockedSubjects, lockedBadges);
         else bodyHtml = renderVaultTab(vaultEntries);
 
         root.innerHTML = '<div class="pb-ach">' + heroHtml + kpisHtml + barHtml + bodyHtml + '</div>';
+        paintPictures(root);
     }
 
-    function renderCertificatesTab(allSubjects, trackSubjects) {
-        var readyOrIssued = allSubjects.filter(function (s) { return s.eligible || s.certificate; });
+    /* The certificate itself as the picture of each card. */
+    var pictures = {}, painting = 0;
+    function pictureOf(c) {
+        if (c.certificate) return current(c.certificate);
+        return {
+            kind: c.kind, studentName: realName() || 'Your Name', subjectCode: c.code, subjectTitle: c.title,
+            scorePercent: c.eligible ? c.scorePct : '',
+            chaptersCompleted: c.chaptersPassed, totalChapters: c.eligible ? c.chaptersTotal : 0, status: 'DRAFT'
+        };
+    }
+    function pictureHtml(c) {
+        var earned = isEarned(c);
+        return '<div class="pb-cert-pic' + (earned ? '' : ' is-locked') + '" data-ach-pic="' + esc(c.key) + '"' +
+            (c.certificate ? ' data-ach-preview="' + esc(c.key) + '"' : '') + '>' +
+            (earned ? '' : '<span class="pb-cert-pic-lock">' + ICON.lock + '</span>') + '</div>';
+    }
+    async function paintPictures(root) {
+        var run = ++painting, R = window.PBCertRenderer, hosts = root.querySelectorAll('[data-ach-pic]');
+        if (!R) return;
+        for (var i = 0; i < hosts.length; i++) {
+            var c = evaluateKey(hosts[i].getAttribute('data-ach-pic'));
+            if (!c) continue;
+            var d = pictureOf(c), id = JSON.stringify([c.key, d.studentName, d.scorePercent, d.certificateId, d.status, d.issuedAt]);
+            try {
+                if (!pictures[id]) pictures[id] = (await R.renderCertificateCanvas(d, 760)).toDataURL('image/png');
+                if (run !== painting) return;                /* the screen was drawn again meanwhile */
+                var img = new Image();
+                img.alt = 'Certificate of Completion, ' + c.code + (c.kind === 'mock' ? ' mock exam' : '') + (isEarned(c) ? '' : ' (locked)');
+                img.src = pictures[id];
+                hosts[i].insertBefore(img, hosts[i].firstChild);
+            } catch (e) { /* the card still says everything in text */ }
+        }
+    }
+    function kindLabel(c) { return c.kind === 'mock' ? 'Mock exam' : 'All chapters'; }
+
+    function renderCertificatesTab(earned, trackSubjects) {
         var html =
             '<div class="pb-rule-callout">' +
-            '<span><strong>Dual Eligibility Rule:</strong> Certificates unlock per subject strictly when you complete <strong>100% of chapter-wise practice questions</strong> AND hold at least <strong>50% overall score</strong> across that subject.</span>' +
-            '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-tab="progress">Inspect Subject Progress</button></div>';
+            '<span><strong>How a certificate unlocks:</strong> finish every chapter of a subject with 50% or more in each, or score 50% or more in its mock exam.</span>' +
+            '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-tab="progress">See my progress</button></div>';
 
-        if (!readyOrIssued.length) {
+        if (!earned.length) {
             var nextFocus = trackSubjects.slice().sort(function (a, b) { return b.completionPct - a.completionPct; })[0];
             return html +
                 '<div class="pb-empty">' +
                 '<div class="pb-ach-kpi-ico is-gold" style="width:48px;height:48px;">' + ICON.award + '</div>' +
-                '<h3>No Certificates Earned Yet</h3>' +
-                '<p>Finish all chapters of any subject in ' + esc(TRACK_TITLES[ui.track] || 'your track') + ' with a 50% or higher score to unlock your official Completion Certificate.</p>' +
+                '<h3>No certificates yet</h3>' +
+                '<p>Your first one opens by itself as soon as you reach 50% in every chapter of a subject, or in a mock exam.</p>' +
                 (nextFocus && nextFocus.nextChapter
                     ? '<button type="button" class="pb-btn pb-btn-primary" data-ach-jump="' + esc(nextFocus.subjectId) + '|' + esc(nextFocus.nextChapter.id) + '">Continue ' + esc(nextFocus.code) + ' (Ch.' + esc(nextFocus.nextChapter.num) + ')</button>'
                     : '') +
                 '</div>';
         }
 
-        html += '<div class="pb-cert-grid">' + readyOrIssued.map(function (ev) {
-            var cert = ev.certificate;
-            var isIssuing = ui.issuingSid === ev.subjectId;
-            var statusPill = cert
-                ? (cert.status === 'VALID' ? '<span class="pb-pill pb-pill-valid">Server Verified</span>'
+        html += '<div class="pb-cert-grid">' + earned.map(function (c) {
+            var cert = c.certificate, busy = ui.issuingSid === c.key;
+            var pill = cert
+                ? (cert.status === 'VALID' ? '<span class="pb-pill pb-pill-valid">Verified</span>'
                     : cert.status === 'REVOKED' ? '<span class="pb-pill pb-pill-warn">Revoked</span>'
-                    : '<span class="pb-pill pb-pill-eligible">Local Preview</span>')
-                : '<span class="pb-pill pb-pill-eligible">Eligible to Claim</span>';
-
-            return '<article class="pb-cert-card">' +
-                '<div class="pb-cert-thumb"><div class="pb-cert-thumb-frame">' +
-                '<div class="pb-cert-thumb-kicker">Certificate of Completion &bull; ' + esc(ev.trackName) + '</div>' +
-                '<div class="pb-cert-thumb-subj">' + esc(ev.code + ' — ' + ev.title) + '</div>' +
-                '<div class="pb-cert-thumb-meta"><span>Verified Score: <strong style="color:#f4d378;">' + ev.scorePct + '%</strong></span><span>' + (cert ? esc(cert.certificateId) : 'Ready to Issue') + '</span></div>' +
-                '</div></div>' +
+                    : '<span class="pb-pill pb-pill-eligible">Verification pending</span>')
+                : '<span class="pb-pill pb-pill-eligible">Unlocked</span>';
+            return '<article class="pb-cert-card">' + pictureHtml(c) +
                 '<div class="pb-cert-body">' +
-                '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">' + statusPill + '<span class="pb-ach-num" style="font-size:0.74rem; color:var(--text-muted);">' + ev.chaptersCompleted + '/' + ev.chaptersTotal + ' Chapters</span></div>' +
-                '<div class="pb-cert-conds">' +
-                '<div class="pb-cond-box"><span>Completion (Req: 100%)</span><strong>' + ev.completionPct + '% &check;</strong></div>' +
-                '<div class="pb-cond-box"><span>Overall Score (Req: &ge;50%)</span><strong>' + ev.scorePct + '% &check;</strong></div>' +
-                '</div>' +
+                '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span class="pb-subj-code">' + esc(c.code) + ' &bull; ' + kindLabel(c) + '</span>' + pill + '</div>' +
+                '<div style="font-weight:700; font-size:0.98rem;">' + esc(c.title) + '</div>' +
+                '<div class="pb-ach-num" style="font-size:0.79rem; color:var(--text-muted);">Score <strong style="color:var(--text-main);">' + esc(cert ? cert.scorePercent : c.scorePct) + '%</strong>' + (cert ? ' &bull; ' + esc(cert.certificateId) : '') + '</div>' +
                 '<div class="pb-cert-actions">' +
                 (cert
-                    ? '<button type="button" class="pb-btn pb-btn-primary pb-btn-sm" data-ach-preview="' + esc(ev.subjectId) + '">Preview &amp; Export</button>' +
-                      '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-ach-share="' + esc(ev.subjectId) + '">' + ICON.share + '<span>LinkedIn</span></button>' +
-                      '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-dlpdf="' + esc(ev.subjectId) + '">PDF</button>'
-                    : '<button type="button" class="pb-btn pb-btn-gold" ' + (isIssuing ? 'disabled ' : '') + 'data-ach-issue="' + esc(ev.subjectId) + '">' +
-                      (isIssuing ? 'Generating Certificate...' : 'Generate Official Certificate') + '</button>') +
+                    ? '<button type="button" class="pb-btn pb-btn-primary pb-btn-sm" data-ach-preview="' + esc(c.key) + '">Open</button>' +
+                      '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-dlpdf="' + esc(c.key) + '">' + ICON.download + '<span>PDF</span></button>' +
+                      '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-ach-share="' + esc(c.key) + '">' + ICON.share + '<span>LinkedIn</span></button>'
+                    : '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" ' + (busy ? 'disabled ' : '') + 'data-ach-issue="' + esc(c.key) + '">' + (busy ? 'Preparing...' : 'Get my certificate') + '</button>') +
                 '</div></div></article>';
         }).join('') + '</div>';
         return html;
@@ -36844,6 +36525,11 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         }).join('') + '</div>';
     }
 
+    function mockNote(sid) {
+        var m = evaluateMock(sid);
+        return !m ? '' : ' &bull; Mock exam: ' + (m.scorePct == null ? 'not taken' : 'best ' + m.scorePct + '%');
+    }
+
     function renderProgressTab(subjects) {
         if (!subjects.length) {
             return '<div class="pb-empty"><h3>No Subjects Configured</h3><p>No active practice question banks are published for ' + esc(TRACK_TITLES[ui.track] || ui.track) + ' yet.</p></div>';
@@ -36852,16 +36538,16 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             if (!ev.bankReady) return '<div class="pb-skel" aria-label="Loading subject bank"></div>';
             var open = Boolean(ui.expandedSubject[ev.subjectId]);
             var pill = ev.status === 'CERTIFIED' ? '<span class="pb-pill pb-pill-valid">Certified</span>'
-                : ev.status === 'ELIGIBLE' ? '<span class="pb-pill pb-pill-eligible">Eligible — Claim</span>'
-                : ev.status === 'SCORE_BELOW_THRESHOLD' ? '<span class="pb-pill pb-pill-warn">100% Done · Score &lt; 50%</span>'
+                : ev.status === 'ELIGIBLE' ? '<span class="pb-pill pb-pill-eligible">Unlocked</span>'
+                : ev.status === 'SCORE_BELOW_THRESHOLD' ? '<span class="pb-pill pb-pill-warn">' + (ev.chaptersTotal - ev.chaptersPassed) + ' below 50%</span>'
                 : '<span class="pb-pill pb-pill-muted">' + ev.completionPct + '% Complete</span>';
 
             var drawerHtml = '';
             if (open) {
                 drawerHtml = '<div class="pb-ch-drawer">' +
                     '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">' +
-                    '<span style="font-size:0.78rem; color:var(--text-muted);">Every chapter below must reach 100% completion and combined score must stay &ge; 50%.</span>' +
-                    (ev.eligible ? '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-ach-issue="' + esc(ev.subjectId) + '">Open Certificate</button>' : '') +
+                    '<span style="font-size:0.78rem; color:var(--text-muted);">Finish every chapter with 50% or more. Your latest answer to each question counts.</span>' +
+                    (ev.eligible ? '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-ach-issue="' + esc(ev.key) + '">Open Certificate</button>' : '') +
                     '</div>' +
                     ev.chapters.map(function (ch) {
                         var stBadge = ch.status === 'COMPLETE_PASS' ? '<span class="pb-pill pb-pill-valid">Done &bull; ' + ch.scorePct + '%</span>'
@@ -36882,7 +36568,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             return '<div class="pb-subj-panel">' +
                 '<button type="button" class="pb-subj-summary" aria-expanded="' + open + '" data-ach-toggle-subj="' + esc(ev.subjectId) + '">' +
                 '<div><div class="pb-subj-code">' + esc(ev.code) + '</div><div class="pb-subj-name">' + esc(ev.title) + '</div>' +
-                '<div class="pb-subj-sub pb-ach-num">' + ev.chaptersCompleted + ' / ' + ev.chaptersTotal + ' Chapters &bull; ' + ev.answeredQuestions + ' / ' + ev.totalQuestions + ' Questions</div></div>' +
+                '<div class="pb-subj-sub pb-ach-num">' + ev.chaptersCompleted + ' / ' + ev.chaptersTotal + ' Chapters &bull; ' + ev.answeredQuestions + ' / ' + ev.totalQuestions + ' Questions' + mockNote(ev.subjectId) + '</div></div>' +
                 '<div><div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:5px;"><span>Completion</span><strong class="pb-ach-num">' + ev.completionPct + '%</strong></div>' +
                 '<div class="pb-prog-track"><div class="pb-prog-fill ' + (ev.condAComplete ? 'is-gold' : '') + '" style="width:' + ev.completionPct + '%;"></div></div></div>' +
                 '<div><div style="font-size:0.72rem; color:var(--text-muted);">Overall Score</div>' +
@@ -36898,27 +36584,29 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             return '<div class="pb-empty"><h3>Everything Unlocked!</h3><p>You have unlocked every certificate and badge in ' + esc(TRACK_TITLES[ui.track] || '') + '.</p></div>';
         }
         if (lockedSubjects.length) {
-            html += '<h3 style="margin:4px 0 10px; font-size:0.98rem;">Locked Subject Certificates (' + lockedSubjects.length + ')</h3>' +
-                '<div class="pb-cert-grid">' + lockedSubjects.map(function (ev) {
-                    var msg = !ev.condAComplete
-                        ? (ev.remainingQuestions + ' question' + (ev.remainingQuestions === 1 ? '' : 's') + ' remaining across chapters.')
-                        : ('All questions finished, but overall score is ' + ev.scorePct + '% (need &ge; 50% to unlock).');
-                    return '<article class="pb-cert-card">' +
+            html += '<h3 style="margin:4px 0 10px; font-size:0.98rem;">Locked certificates (' + lockedSubjects.length + ')</h3>' +
+                '<div class="pb-cert-grid">' + lockedSubjects.map(function (c) {
+                    var mock = c.kind === 'mock', low = mock ? 0 : c.chaptersCompleted - c.chaptersPassed;
+                    var msg = mock
+                        ? (c.attempts ? 'Your best mock score is ' + c.scorePct + '%. You need 50%.' : 'Take the mock exam and score 50% or more.')
+                        : c.chaptersPassed + ' of ' + c.chaptersTotal + ' chapters at 50% or more.' + (low ? ' ' + low + (low === 1 ? ' finished chapter is' : ' finished chapters are') + ' below 50%.' : '');
+                    var pct = mock ? Math.min(100, Math.round((c.scorePct || 0) * 2)) : (c.chaptersTotal ? Math.round(c.chaptersPassed / c.chaptersTotal * 100) : 0);
+                    return '<article class="pb-cert-card">' + pictureHtml(c) +
                         '<div class="pb-cert-body">' +
                         '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
-                        '<span class="pb-subj-code">' + esc(ev.code) + '</span>' +
+                        '<span class="pb-subj-code">' + esc(c.code) + ' &bull; ' + kindLabel(c) + '</span>' +
                         '<span class="pb-pill pb-pill-muted">' + ICON.lock + '<span>Locked</span></span></div>' +
-                        '<div style="font-weight:700; font-size:0.98rem;">' + esc(ev.title) + '</div>' +
+                        '<div style="font-weight:700; font-size:0.98rem;">' + esc(c.title) + '</div>' +
                         '<p style="margin:0; font-size:0.79rem; color:var(--text-muted);">' + msg + '</p>' +
-                        '<div class="pb-cert-conds">' +
-                        '<div class="pb-cond-box"><span>Cond A: 100% Practice</span><strong>' + ev.completionPct + '% ' + (ev.condAComplete ? '&check;' : '') + '</strong></div>' +
-                        '<div class="pb-cond-box"><span>Cond B: &ge;50% Score</span><strong>' + (ev.scorePct == null ? '0%' : ev.scorePct + '%') + ' ' + (ev.condBScore ? '&check;' : '') + '</strong></div>' +
-                        '</div>' +
-                        (ev.nextChapter
-                            ? '<button type="button" class="pb-btn pb-btn-primary pb-btn-sm" data-ach-jump="' + esc(ev.subjectId) + '|' + esc(ev.nextChapter.id) + '">' +
-                              (ev.condAComplete ? 'Retake Weakest Chapter (' + esc(ev.nextChapter.num) + ')' : 'Resume Ch.' + esc(ev.nextChapter.num) + ' ' + ICON.arrow) + '</button>'
-                            : '') +
-                        '</div></article>';
+                        '<div class="pb-prog-track"><div class="pb-prog-fill" style="width:' + pct + '%;"></div></div>' +
+                        '<div class="pb-cert-actions">' +
+                        (mock
+                            ? '<button type="button" class="pb-btn pb-btn-primary pb-btn-sm" data-ach-mock="' + esc(c.subjectId) + '">Go to mock exam ' + ICON.arrow + '</button>'
+                            : c.nextChapter
+                                ? '<button type="button" class="pb-btn pb-btn-primary pb-btn-sm" data-ach-jump="' + esc(c.subjectId) + '|' + esc(c.nextChapter.id) + '">' +
+                                  (c.condAComplete ? 'Retake Ch.' : 'Practise Ch.') + esc(c.nextChapter.num) + ' ' + ICON.arrow + '</button>'
+                                : '') +
+                        '</div></div></article>';
                 }).join('') + '</div>';
         }
         if (lockedBadges.length) {
@@ -36931,27 +36619,27 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     function renderVaultTab(vaultEntries) {
         if (!vaultEntries.length) {
             return '<div class="pb-empty"><div class="pb-ach-kpi-ico">' + ICON.shield + '</div>' +
-                '<h3>Your Certificate Vault is Empty</h3><p>Generated Subject Completion Certificates are permanently archived here for quick viewing, PDF/PNG download, and verification.</p></div>';
+                '<h3>Your Certificate Vault is Empty</h3><p>Every certificate you earn is kept here to open, download or share.</p></div>';
         }
         vaultEntries.sort(function (a, b) { return String(b.issuedAt || '').localeCompare(String(a.issuedAt || '')); });
         return '<div class="pb-vault-wrap"><table class="pb-vault-table">' +
-            '<thead><tr><th>Certificate ID</th><th>Subject</th><th>Qualification</th><th>Score</th><th>Issued On</th><th>Status</th><th>Actions</th></tr></thead>' +
+            '<thead><tr><th>Certificate ID</th><th>Subject</th><th>For</th><th>Score</th><th>Issued On</th><th>Status</th><th>Actions</th></tr></thead>' +
             '<tbody>' +
             vaultEntries.map(function (c) {
-                var st = c.status === 'VALID' ? '<span class="pb-pill pb-pill-valid">Verified Valid</span>'
+                var st = c.status === 'VALID' ? '<span class="pb-pill pb-pill-valid">Verified</span>'
                     : c.status === 'REVOKED' ? '<span class="pb-pill pb-pill-warn">Revoked</span>'
-                    : '<span class="pb-pill pb-pill-eligible">Local Preview</span>';
+                    : '<span class="pb-pill pb-pill-eligible">Verification pending</span>';
                 return '<tr>' +
                     '<td><code class="pb-id-code">' + esc(c.certificateId) + '</code></td>' +
                     '<td><strong>' + esc(c.subjectCode) + '</strong><div style="font-size:0.73rem;color:var(--text-muted);">' + esc(c.subjectTitle) + '</div></td>' +
-                    '<td>' + esc(c.qualificationCode || '') + '</td>' +
+                    '<td>' + kindLabel(c) + '</td>' +
                     '<td class="pb-ach-num"><strong>' + esc(c.scorePercent) + '%</strong></td>' +
                     '<td class="pb-ach-num">' + esc(window.PBCertRenderer ? window.PBCertRenderer.formatDisplayDate(c.issuedAt) : '') + '</td>' +
                     '<td>' + st + '</td>' +
                     '<td><div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-                    '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-preview="' + esc(c.subjectId) + '">View</button>' +
-                    '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-dlpdf="' + esc(c.subjectId) + '">PDF</button>' +
-                    '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-ach-share="' + esc(c.subjectId) + '">LinkedIn</button>' +
+                    '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-preview="' + esc(certKey(c)) + '">View</button>' +
+                    '<button type="button" class="pb-btn pb-btn-outline pb-btn-sm" data-ach-dlpdf="' + esc(certKey(c)) + '">PDF</button>' +
+                    '<button type="button" class="pb-btn pb-btn-gold pb-btn-sm" data-ach-share="' + esc(certKey(c)) + '">LinkedIn</button>' +
                     '</div></td></tr>';
             }).join('') +
             '</tbody></table></div>';
@@ -37051,9 +36739,9 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 '<div class="pb-verify-field"><span>Certificate ID</span><strong class="pb-id-code">' + esc(c.certificateId) + '</strong></div>' +
                 '<div class="pb-verify-field"><span>Qualification</span><strong>' + esc(c.qualificationName || c.qualificationCode) + '</strong></div>' +
                 '<div class="pb-verify-field"><span>Subject</span><strong>' + esc(c.subjectCode + ' — ' + c.subjectTitle) + '</strong></div>' +
-                '<div class="pb-verify-field"><span>Verified Overall Score</span><strong>' + esc(c.scorePercent) + '% (Pass Threshold &ge; 50%)</strong></div>' +
+                '<div class="pb-verify-field"><span>Score</span><strong>' + esc(c.scorePercent) + '% (pass mark 50%)</strong></div>' +
                 '<div class="pb-verify-field"><span>Date of Issue</span><strong>' + esc(window.PBCertRenderer ? window.PBCertRenderer.formatDisplayDate(c.issuedAt) : c.issuedAt) + '</strong></div>' +
-                '<div class="pb-verify-field"><span>Practice Scope Completed</span><strong>' + esc(c.chaptersCompleted) + ' Chapters / ' + esc(c.totalQuestions) + ' Questions (100%)</strong></div>' +
+                '<div class="pb-verify-field"><span>Awarded for</span><strong>' + (c.kind === 'mock' ? 'Passing the mock exam' : esc(c.chaptersCompleted) + ' chapters, ' + esc(c.totalQuestions) + ' questions') + '</strong></div>' +
                 '<div class="pb-verify-field"><span>Verification Digest</span><strong style="font-family:monospace;font-size:0.8rem;">' + esc(c.signatureHash || 'SERVER-VERIFIED') + '</strong></div>' +
                 '</div>' +
                 '<p style="margin:0;font-size:0.74rem;color:var(--text-muted);">Privacy notice: Public verification omits private student email, phone, and CRN details.</p>';
@@ -37155,6 +36843,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             jumpToPracticeChapter(parts[0], parts[1] || '');
             return;
         }
+        var mk = e.target.closest('[data-ach-mock]');
+        if (mk) { jumpToMock(mk.getAttribute('data-ach-mock')); return; }
         var iss = e.target.closest('[data-ach-issue]');
         if (iss) { issueCertificate(iss.getAttribute('data-ach-issue')); return; }
         var prv = e.target.closest('[data-ach-preview]');
@@ -37172,7 +36862,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var dlp = e.target.closest('[data-ach-dlpdf]');
         if (dlp) {
             var c3 = loadVault()[dlp.getAttribute('data-ach-dlpdf')];
-            if (c3 && window.PBCertRenderer) window.PBCertRenderer.downloadCertificatePdf(c3);
+            if (c3 && window.PBCertRenderer) window.PBCertRenderer.downloadCertificatePdf(current(c3));
             return;
         }
         if (e.target.closest('[data-ach-open-verify]')) {
@@ -37196,16 +36886,15 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         var origFinish = window.finishQuizSession;
         if (typeof origFinish === 'function' && !origFinish.__pbAch) {
             var wFinish = function () {
-                var prevElig = {};
-                evaluateAllSubjects().forEach(function (ev) { if (ev.eligible) prevElig[ev.subjectId] = true; });
                 try {
-                    if (typeof quizState !== 'undefined' && quizState && Array.isArray(quizState.questions)) {
+                    if (typeof currentQuizState !== 'undefined' && currentQuizState && !currentQuizState.finished && Array.isArray(currentQuizState.questions)) {
+                        var shown = currentQuizState.submittedInSession || {};
                         _beforeQuizSnap = {
-                            subjectId: quizState.subjectId,
-                            chapterId: quizState.chapterId,
-                            items: quizState.questions.map(function (q, idx) {
-                                var ans = quizState.userAnswers ? quizState.userAnswers[idx] : null;
-                                var skipped = ans == null || (Array.isArray(ans) && !ans.length);
+                            subjectId: currentQuizState.subjectId,
+                            chapterId: currentQuizState.chapterId,
+                            items: currentQuizState.questions.map(function (q, idx) {
+                                var ans = currentQuizState.userAnswers ? currentQuizState.userAnswers[idx] : null;
+                                var skipped = ans == null || (Array.isArray(ans) && !ans.length) || Boolean(window.pbConfidence && !shown[idx]);
                                 var awarded = 0;
                                 if (!skipped) {
                                     if (Array.isArray(q.correct) && Array.isArray(ans)) {
@@ -37216,7 +36905,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                                         awarded = 1;
                                     }
                                 }
-                                return { qid: q.id, cid: quizState.chapterId, m: awarded, mx: Number(q.marks) || 1, skipped: skipped };
+                                return { qid: q.id || (currentQuizState.chapterId + '-q' + (idx + 1)), cid: currentQuizState.chapterId, m: awarded, mx: 1, skipped: skipped };
                             })
                         };
                     }
@@ -37227,7 +36916,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                     if (_beforeQuizSnap && _beforeQuizSnap.subjectId) {
                         recordLedgerItems(_beforeQuizSnap.subjectId, _beforeQuizSnap.chapterId, _beforeQuizSnap.items, Date.now(), true);
                         _beforeQuizSnap = null;
-                        checkAutomaticUnlocks(prevElig);
+                        checkAutomaticUnlocks();
                     }
                 } catch (e) {}
                 return ret;
@@ -37243,17 +36932,9 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 var ret = origPersist.apply(this, arguments);
                 try {
                     if (session && session.subjectId && Array.isArray(session.results) && !_beforeQuizSnap) {
-                        var items = session.results.map(function (r) {
-                            return {
-                                qid: r.questionId || r.id,
-                                cid: session.chapterId || '',
-                                m: Number(r.awarded != null ? r.awarded : (r.correct ? (r.marks || 1) : 0)),
-                                mx: Number(r.marks || 1),
-                                skipped: Boolean(r.skipped || r.userAnswer == null)
-                            };
-                        });
+                        var items = session.results.map(function (res) { return rowOfResult(res, session); }).filter(Boolean);
                         if (recordLedgerItems(session.subjectId, session.chapterId, items, Date.now(), true)) {
-                            checkAutomaticUnlocks(null);
+                            checkAutomaticUnlocks();
                         }
                     }
                 } catch (e) {}
@@ -37263,12 +36944,34 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
             window.practiceCentrePersistSession = wPersist;
         }
 
+        // Mock exam: the attempt is marked with its account, then the certificate opens
+        var origMock = window.submitMockExam;
+        if (typeof origMock === 'function' && !origMock.__pbAch) {
+            var wMock = function () {
+                var open = false;
+                try { open = Boolean(currentMockExam && !currentMockExam.submitted); } catch (e) {}
+                var ret = origMock.apply(this, arguments);
+                if (open) {
+                    try {
+                        var list = readJSON('prc_mock_exam_history', []), last = list[list.length - 1], uid = currentUid();
+                        if (last && !last.uid && uid !== 'guest') {
+                            last.uid = uid;
+                            writeJSON('prc_mock_exam_history', list);
+                            if (typeof fsPushData === 'function') fsPushData('mockHistory');
+                        }
+                        checkAutomaticUnlocks();
+                    } catch (e) {}
+                }
+                return ret;
+            };
+            wMock.__pbAch = true;
+            window.submitMockExam = wMock;
+        }
+
         // ACCA Exam Practice Centre finish hook
         if (window.accaPractice && typeof window.accaPractice.finish === 'function' && !window.accaPractice.finish.__pbAch) {
             var origAccaFinish = window.accaPractice.finish;
             var wAccaFinish = function () {
-                var prevElig = {};
-                evaluateAllSubjects('acf').forEach(function (ev) { if (ev.eligible) prevElig[ev.subjectId] = true; });
                 var sessRef = window.accaPractice.session ? window.accaPractice.session() : null;
                 var ret = origAccaFinish.apply(this, arguments);
                 try {
@@ -37287,7 +36990,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                             };
                         });
                         if (recordLedgerItems(sessRef.sid, sessRef.cid || '', items, Date.now(), true)) {
-                            checkAutomaticUnlocks(prevElig);
+                            checkAutomaticUnlocks();
                         }
                     }
                 } catch (e) {}
@@ -37305,8 +37008,8 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 Promise.resolve(p).then(function () {
                     migrateExistingPracticeHistory();
                     syncVaultFromFirestore().then(function () {
-                        renderAllNavBadges();
-                        if (isViewOpen()) renderMain();
+                        checkAutomaticUnlocks();
+                        retryPending();
                     });
                 });
                 return p;
@@ -37349,7 +37052,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         setTimeout(function () {
             migrateExistingPracticeHistory();
             syncVaultFromFirestore().then(function () {
-                checkAutomaticUnlocks(null);
+                checkAutomaticUnlocks();
             });
         }, 1200);
     }
@@ -37364,8 +37067,6 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         try {
             var res = ev && ev.detail && ev.detail.res;
             if (!res || !res.sid || !Array.isArray(res.items)) return;
-            var prevElig = {};
-            evaluateAllSubjects('acf').forEach(function (x) { if (x.eligible) prevElig[x.subjectId] = true; });
             var apState = (window.accaPractice && typeof window.accaPractice.state === 'function') ? window.accaPractice.state() : null;
             var items = res.items.map(function (it) {
                 var attRec = apState && apState.att ? apState.att[it.q] : null;
@@ -37378,7 +37079,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
                 };
             });
             if (recordLedgerItems(res.sid, res.cid || '', items, Date.now(), true)) {
-                checkAutomaticUnlocks(prevElig);
+                checkAutomaticUnlocks();
             }
         } catch (e) {}
     });
@@ -37401,6 +37102,7 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
     window.pbAchievements = {
         render: renderMain,
         evaluateSubject: evaluateSubject,
+        evaluateMock: evaluateMock,
         evaluateAllSubjects: evaluateAllSubjects,
         computeBadges: computeBadges,
         issueCertificate: issueCertificate,
@@ -37416,7 +37118,6 @@ var PRC_REVISION_LIBRARY = {"schema":"prc-revision/1","generated":"2026-11-17","
         toggleNotifications: toggleNotifications
     };
 })();
-
 </script>
 <script data-redesign="rd-zcaf-practice.js">
 /* =====================================================================
@@ -41718,11 +41419,13 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
    A member turns a finished custom quiz (up to 10 questions) into a link. The
    link itself carries the challenge: question ids in order, the order the
    options were shown in, the member's first name, score and time, and the
-   results collected so far. Questions come from the bank in this page by id,
-   so no question or answer is copied anywhere.
+   results collected so far. A member's page takes the questions from its own
+   bank by id. A friend has no account and never gets the bank: the questions
+   of this one challenge (10 at most) are kept in Firestore under
+   challenges/<id>, and guest.html reads them from there.
 
    WHAT THIS CANNOT DO, because it runs on a static page with no server:
-   the answers are in the page source, scores are worked out in the friend's
+   the answers of these questions reach the friend's browser, scores are worked out in that
    browser, and the rules below (3 a day, 7 days, one attempt) stop ordinary
    use, not someone determined to cheat. The check mark on the link catches
    casual editing only. Treat the board as a friendly game, not a record.
@@ -41816,6 +41519,65 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
         var ref = cloud(); if (ref) ref.set({ uid: uid, state: JSON.stringify(l), at: new Date(now()).toISOString() }).catch(function () { /* offline */ });
     }
 
+    /* the questions of this challenge, for a friend without an account */
+    function publish(c, bank, uid) {
+        if (!window.__pbProtected) return Promise.resolve();       /* an open copy of the portal: the friend's page has the bank */
+        var ref = db.collection('challenges').doc(c.id);
+        return ref.get().then(function (snap) {
+            if (snap.exists) return null;
+            var chs = {}, list = [];
+            try { list = mmDataStore[c.sid] || []; } catch (e) { list = []; }
+            var qs = c.q.map(function (q) {
+                var it = bank.byId[q[0]], ch = list.filter(function (x) { return x.id === it.ch; })[0];
+                if (ch) chs[it.ch] = [ch.chapterNumber != null ? ch.chapterNumber : ch.num || '', ch.title || ''];
+                return { id: it.id, ch: it.ch, stem: it.stem, scenario: it.scenario, opts: it.opts, key: it.key, multi: !!it.multi, graph: it.raw.graph || null, og: it.raw.optionGraphs || null };
+            });
+            return ref.set({ uid: uid, at: c.at, data: JSON.stringify({ v: 1, sid: c.sid, name: subjName(c.sid), ch: chs, q: qs }) });
+        });
+    }
+    /* guest.html: this text was written by somebody else's browser, so only plain formatting is let through */
+    var OK_TAGS = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, SUB: 1, SUP: 1, BR: 1, P: 1, DIV: 1, SPAN: 1, UL: 1, OL: 1, LI: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1, CODE: 1 };
+    function clean(s) {
+        s = String(s == null ? '' : s).slice(0, 20000);
+        if (!/<\/?[a-z!?]/i.test(s)) return s;
+        var doc = new DOMParser().parseFromString('<body>' + s + '</body>', 'text/html');
+        (function walk(n) {
+            Array.prototype.slice.call(n.childNodes).forEach(function (k) {
+                if (k.nodeType === 3) return;
+                if (k.nodeType !== 1 || !OK_TAGS[k.tagName]) { k.remove(); return; }
+                Array.prototype.slice.call(k.attributes).forEach(function (a) { if (!/^(colspan|rowspan)$/.test(a.name) || !/^\d{1,2}$/.test(a.value)) k.removeAttribute(a.name); });
+                walk(k);
+            });
+        })(doc.body);
+        return doc.body.innerHTML;
+    }
+    function plain(x) { /* graph data: numbers and labels, no markup */
+        if (typeof x === 'string') return x.replace(/[<>"'`]/g, '').slice(0, 300);
+        if (Array.isArray(x)) return x.slice(0, 500).map(plain);
+        if (x && typeof x === 'object') { var o = {}; Object.keys(x).slice(0, 60).forEach(function (k) { if (/^\w{1,40}$/.test(k) && k !== '__proto__') o[k] = plain(x[k]); }); return o; }
+        return typeof x === 'number' || typeof x === 'boolean' ? x : null;
+    }
+    function fromCloud() {
+        return db.collection('challenges').doc(C.id).get().then(function (snap) {
+            var b = { byId: {} }, d = snap.exists ? JSON.parse(snap.data().data) : null;
+            if (!d || d.v !== 1 || !Array.isArray(d.q)) return b;
+            var names = plain(d.ch) || {};
+            window.mmDataStore = {}; window.mmDataStore[C.sid] = Object.keys(names).map(function (id) { return { id: id, chapterNumber: names[id][0], title: names[id][1] }; });
+            d.q.slice(0, MAX_Q).forEach(function (q) {
+                var opts = (Array.isArray(q.opts) ? q.opts : []).slice(0, 8), key = (Array.isArray(q.key) ? q.key : []).filter(function (k) { return num(k, opts.length - 1); });
+                if (opts.length < 2 || !key.length) return;
+                var it = { id: String(q.id), sid: C.sid, ch: String(q.ch), stem: q.stem, scenario: q.scenario || '', opts: opts, key: key, multi: !!q.multi };
+                var mine = C.q.filter(function (x) { return x[0] === it.id; })[0];
+                if (!mine || print(it) !== mine[2]) return;          /* must be the question that the link was made for */
+                it.print = mine[2];
+                it.stem = clean(it.stem); it.scenario = clean(it.scenario); it.opts = opts.map(clean);
+                it.raw = { graph: plain(q.graph), optionGraphs: plain(q.og) };
+                b.byId[it.id] = it;
+            });
+            return b;
+        });
+    }
+
     var busy = false;
     function create(att) {
         if (busy) return Promise.resolve();
@@ -41831,8 +41593,10 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
             if (!old && made(u.uid).filter(function (x) { return dayOf(x.at) === dayOf(now()); }).length >= PER_DAY) { tell('That is all for today', 'You can make ' + PER_DAY + ' new challenges a day. You can make more after midnight. Challenges you have already made still work.'); return; }
             var c = { id: old ? old.id : rid(12), name: u.name, by: byOf(u.uid), sid: att.sid, ok: g.ok, n: n, secs: Math.round(att.secs || 0), at: old ? old.at : Math.floor(now() / 1000) * 1000, board: [],
                 q: att.q.map(function (id, i) { return [id, att.p[i] ? att.p[i].join('') : '', print(bank.byId[id])]; }) };
-            if (!old) keep(u.uid, { id: c.id, att: att.id, at: c.at });
-            shared(c, !!old);
+            return publish(c, bank, u.uid).then(function () {
+                if (!old) keep(u.uid, { id: c.id, att: att.id, at: c.at });
+                shared(c, !!old);
+            });
         }).catch(function (e) { console.error('[challenge]', e); tell('The challenge was not made', 'Something went wrong. Check your internet connection and try again.'); }).then(function () { busy = false; });
     }
     function subj(sid) { try { return mmSubjectsList.filter(function (s) { return s.id === sid; })[0] || {}; } catch (e) { return {}; } }
@@ -41880,8 +41644,8 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
         try { var s = JSON.parse(localStorage.getItem('nsa_session') || 'null'); member = !!(s && s.uid); own = member && byOf(s.uid) === C.by; } catch (e) { member = false; }
         S = read(sKey(), null);
         seenBoard = join(read('pb_challenge_board_' + C.id, []).map ? read('pb_challenge_board_' + C.id, []).map(entry).filter(Boolean) : [], C.board); write('pb_challenge_board_' + C.id, seenBoard);
-        Promise.all([sync(), window.pbCustomQuiz.loadBank(C.sid)]).then(function (r) {
-            items = C.q.map(function (q) { var it = r[1].byId[q[0]]; return it && (print(it) === q[2] || C.at < Date.UTC(2027, 0, 5)) ? it : null; });
+        Promise.all([sync(), window.__pbGuest ? fromCloud() : window.pbCustomQuiz.loadBank(C.sid)]).then(function (r) {
+            items = C.q.map(function (q) { var it = r[1].byId[q[0]]; return it && ((it.print || print(it)) === q[2] || C.at < Date.UTC(2027, 0, 5)) ? it : null; });
             if (S && S.done && !items.some(function (x) { return !x; })) { result(false); return; }
             if (items.some(function (x) { return !x; })) { message('This challenge is out of date', 'Some of its questions have been updated since ' + C.name + ' made it, so the scores would not be fair. Ask ' + C.name + ' for a new challenge.', true); return; }
             if (S && S.start) { play(); return; }
@@ -42061,7 +41825,6 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
     window.pbChallenge = { create: create, unpack: unpack, pack: pack };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
-
 </script>
 <script data-redesign="rd-zconfidence.js">
 /* =====================================================================
@@ -45070,6 +44833,143 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
 })();
 
 </script>
+<script data-redesign="rd-zbooks.js">
+/* ==========================================================================
+   rd-zbooks.js: study texts that only open inside the portal.
+
+   protect_books.py turns each PDF into books/<code>.bin, AES-256-GCM in pieces
+   of 256 KB. The list and its key are put into this page when the portal is
+   built (window.PB_BOOKS) and the page itself is encrypted, so neither can be
+   read without signing in. A .bin file is of no use on its own.
+
+   Phones read a book piece by piece (pdf.js). Computers use the browser's own
+   PDF viewer, which needs the whole book, so it is opened first and the
+   encrypted file is kept for the next time.
+   A book that is not in the list, or whose .bin is not on the website yet,
+   opens from its PDF as before.
+   ========================================================================== */
+(function () {
+    'use strict';
+    var B = window.PB_BOOKS, PIECE = 262144, TAG = 16, missing = {}, key = null, ready = {}, last = null;
+    if (!B || !B.list || !window.crypto || !crypto.subtle) return;
+
+    function hex(s) { var u = new Uint8Array(s.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(s.substr(i * 2, 2), 16); return u; }
+    function bare(file) { var s = String(file).split('#')[0].split('?')[0].replace(/^.*[\/\\]/, ''); try { s = decodeURIComponent(s); } catch (e) { /* as it is */ } return s; }
+    function info(file) { var n = bare(file), b = B.list[n]; return b && !missing[n] ? { name: n, url: 'books/' + b[0] + '.bin', size: b[1], iv: hex(b[2]) } : null; }
+    function secret() { return key || (key = crypto.subtle.importKey('raw', hex(B.key), 'AES-GCM', false, ['decrypt'])); }
+    function open1(b, n, bytes) {
+        var iv = new Uint8Array(12); iv.set(b.iv); new DataView(iv.buffer).setUint32(8, n);
+        return secret().then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, k, bytes); }).then(function (r) { return new Uint8Array(r); });
+    }
+    function pieces(b) { return Math.ceil(b.size / PIECE); }
+
+    /* ---- phones: only the pieces that are on the screen ---- */
+    function part(b, n, store) {
+        if (store[n]) return store[n];
+        var a = n * (PIECE + TAG), z = Math.min(b.size + pieces(b) * TAG, a + PIECE + TAG) - 1;
+        return (store[n] = fetch(b.url, { headers: { Range: 'bytes=' + a + '-' + z } }).then(function (r) {
+            if (r.status === 404) { missing[b.name] = 1; throw new Error('missing'); }
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.arrayBuffer().then(function (x) { return r.status === 206 ? x : x.slice(a, z + 1); });
+        }).then(function (x) { return open1(b, n, x); }).catch(function (e) { delete store[n]; throw e; }));
+    }
+    function source(pdfjs, file) {
+        var b = info(file); if (!b) return null;
+        var store = {}, order = [], t = new pdfjs.PDFDataRangeTransport(b.size, null);
+        t.requestDataRange = function (from, to) {
+            var a = Math.floor(from / PIECE), z = Math.floor((to - 1) / PIECE), jobs = [], tries = 0;
+            (function go() {
+                jobs = [];
+                for (var n = a; n <= z; n++) { jobs.push(part(b, n, store)); if (order.indexOf(n) < 0) order.push(n); }
+                Promise.all(jobs).then(function (list) {
+                    var out = new Uint8Array(to - from);
+                    list.forEach(function (x, i) { var at = (a + i) * PIECE, s = Math.max(from, at), e = Math.min(to, at + x.length); out.set(x.subarray(s - at, e - at), s - from); });
+                    t.onDataRange(from, out);
+                    while (order.length > 40) delete store[order.shift()];
+                }).catch(function () { if (!missing[b.name] && ++tries < 4) setTimeout(go, 900 * tries); });
+            })();
+        };
+        return t;
+    }
+
+    /* ---- computers: the whole book, then the browser's own viewer ---- */
+    function box() { return 'caches' in window ? caches.open('pb-books-1').catch(function () { return null; }) : Promise.resolve(null); }
+    function download(b, say) {
+        return box().then(function (c) {
+            return (c ? c.match(b.url) : Promise.resolve(null)).then(function (hit) {
+                if (hit) return hit.arrayBuffer();
+                return fetch(b.url).then(function (r) {
+                    if (r.status === 404) { missing[b.name] = 1; throw new Error('missing'); }
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    var total = b.size + pieces(b) * TAG, out = new Uint8Array(total), at = 0, rd = r.body.getReader();
+                    return rd.read().then(function next(x) {
+                        if (x.done) return out.buffer;
+                        if (at + x.value.length > total) throw new Error('size');
+                        out.set(x.value, at); at += x.value.length; say(at / total); return rd.read().then(next);
+                    });
+                }).then(function (buf) { if (c) c.put(b.url, new Response(buf.slice(0))).catch(function () { /* storage is full */ }); return buf; });
+            });
+        });
+    }
+    function whole(b, say) {
+        if (ready[b.name]) return Promise.resolve(ready[b.name]);
+        return download(b, say).then(function (buf) {
+            var jobs = [];
+            for (var n = 0; n < pieces(b); n++) jobs.push(open1(b, n, buf.slice(n * (PIECE + TAG), (n + 1) * (PIECE + TAG))));
+            return Promise.all(jobs);
+        }).then(function (list) {
+            if (last) { URL.revokeObjectURL(ready[last]); delete ready[last]; }    /* one open book in memory */
+            last = b.name;
+            return (ready[b.name] = URL.createObjectURL(new Blob(list, { type: 'application/pdf' })));
+        }).catch(function (e) { if (!missing[b.name]) box().then(function (c) { if (c) c.delete(b.url); }); throw e; });
+    }
+
+    function label(t) {
+        var o = document.getElementById('pdf-loading-overlay'); if (!o) return;
+        var s = o.querySelector('[data-book-pct]');
+        if (!s) { s = document.createElement('div'); s.setAttribute('data-book-pct', ''); s.style.cssText = 'margin-top:12px;font-weight:700;color:#e2e8f0;text-align:center'; (o.querySelector('.pdf-loading-spinner') || o).insertAdjacentElement(o.querySelector('.pdf-loading-spinner') ? 'afterend' : 'beforeend', s); }
+        s.textContent = t;
+    }
+    function fail(name, token) {
+        if (!pdfState.open || pdfState.loadToken !== token) return;
+        pdfSetLoading(false); label('');
+        var n = pdfErrorNotice(); if (!n) return;
+        n.querySelector('[data-role="msg"]').textContent = 'Check your internet connection, close the book and open it again.';
+        n.querySelector('[data-role="open"]').style.display = n.querySelector('[data-role="dl"]').style.display = 'none';
+        n.style.display = 'block';
+    }
+
+    var load = window.pdfLoadUrl, probe = window.pdfProbeFile, native = load;
+    /* this module comes before rd-zmobile.js, which puts its own reader around pdfLoadUrl on phones */
+    window.pdfLoadUrl = function (url, token) {
+        var b = info(url); if (!b || location.protocol.indexOf('http') !== 0) return native.apply(this, arguments);
+        pdfSetLoading(true);
+        /* the overlay normally leaves after 12 seconds, this can take longer */
+        if (pdfState.loadTimer) { clearTimeout(pdfState.loadTimer); pdfState.loadTimer = null; }
+        label(ready[b.name] ? '' : 'Opening the book…');
+        whole(b, function (p) { if (pdfState.loadToken === token) label('Opening the book… ' + Math.round(p * 100) + '%'); }).then(function (u) {
+            if (!pdfState.open || pdfState.loadToken !== token) return;
+            label(''); native(u + '#' + (url.split('#')[1] || ''), token);
+        }).catch(function () {
+            if (!pdfState.open || pdfState.loadToken !== token) return;
+            if (missing[b.name]) { native(url, token); probe(pdfState.file, token); return; }     /* not uploaded yet: the PDF as before */
+            fail(b.name, token);
+        });
+    };
+    window.pdfProbeFile = function (file, token) {
+        if (!info(file)) return probe.apply(this, arguments);
+        var n = document.getElementById('pdf-frame-error'); if (n) n.style.display = 'none';
+        /* phones: when the .bin is not there, go back to the PDF */
+        fetch(info(file).url, { method: 'HEAD' }).then(function (r) {
+            if (r.status !== 404 || !pdfState.open || pdfState.loadToken !== token) return;
+            var known = missing[bare(file)]; missing[bare(file)] = 1;
+            if (document.getElementById('pdf-reader-modal').classList.contains('is-mob')) window.pdfLoadUrl(pdfUrl(pdfState.page), token);
+            if (!known) probe(file, token);
+        }).catch(function () { /* offline */ });
+    };
+    window.pbBooks = { has: function (f) { return !!info(f); }, source: source };
+})();
+</script>
 <script data-redesign="rd-zmobile.js">
 /* ==========================================================================
    rd-zmobile.js: what a phone needs beyond layout.
@@ -45178,7 +45078,7 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
         if (m) m.remove();
         if (!text) return;
         m = document.createElement('div'); m.className = 'mob-pdf-msg'; m.setAttribute('role', 'alert');
-        m.innerHTML = '<p>' + esc(text) + '</p><a href="' + esc(url) + '" target="_blank" rel="noopener">Open the book in a new tab</a>';
+        m.innerHTML = '<p>' + esc(text) + '</p>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Open the book in a new tab</a>' : '');
         b.appendChild(m);
     }
     function stop() {
@@ -45199,7 +45099,8 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
         b.querySelector('select').disabled = !(pdfState.chapters || []).length;
         pdfjs().then(function (m) {
             if (R !== me) return null;
-            me.load = m.getDocument({ url: file, rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true, isEvalSupported: false, cMapUrl: LIB + 'cmaps/', cMapPacked: true, standardFontDataUrl: LIB + 'standard_fonts/' });
+            var safe = window.pbBooks && window.pbBooks.source(m, file);
+            me.load = m.getDocument({ url: safe ? undefined : file, range: safe || undefined, rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true, isEvalSupported: false, cMapUrl: LIB + 'cmaps/', cMapPacked: true, standardFontDataUrl: LIB + 'standard_fonts/' });
             return me.load.promise;
         }).then(function (doc) {
             if (!doc || R !== me) return null;
@@ -45215,7 +45116,7 @@ var PB_NEAR = function () { return typeof _pbUnzip === 'function' ? _pbUnzip("XL
             if (R !== me || !pdfState.open || pdfState.loadToken !== token) return;
             if (e && (e.name === 'MissingPDFException' || e.status === 404)) return;      /* the page tries the other file names, then says so */
             pdfSetLoading(false);
-            message('The book could not be opened here. Check your internet connection, or open it in your browser.', file);
+            message('The book could not be opened here. Check your internet connection' + (window.pbBooks && window.pbBooks.has(file) ? ', then try again.' : ', or open it in your browser.'), window.pbBooks && window.pbBooks.has(file) ? '' : file);
         });
     }
     /* one empty sheet per page, so the scroll bar is right before anything is drawn */

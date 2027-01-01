@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nameer-school--of-accountancy.web.app/sitemap.xml
