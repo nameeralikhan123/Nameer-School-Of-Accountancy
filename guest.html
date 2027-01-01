@@ -8,7 +8,7 @@
     <script>
         /* Apply saved light/dark theme & pre-boot veil at the earliest token before any CSS, icon, or script loads */
         (function () {
-            var th = 'dark';
+            var th = 'light';
             try {
                 var s = localStorage.getItem('nsa_theme');
                 if (s === 'light' || s === 'dark') th = s;
@@ -12158,16 +12158,6 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
         } catch (e) {}
         return { name: 'Student', level: 'CAF', email: '', crn: '' };
     }
-    function apiBase() {
-        if (window.PB_CERT_API_BASE) return String(window.PB_CERT_API_BASE).replace(/\/+$/, '');
-        var proj = 'nameer-school--of-accountancy';
-        try {
-            if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.app().options && firebase.app().options.projectId) {
-                proj = firebase.app().options.projectId;
-            }
-        } catch (e) {}
-        return 'https://us-central1-' + proj + '.cloudfunctions.net';
-    }
     function trackOfSubject(sid) {
         try { if (typeof planLevelOf === 'function') return planLevelOf(sid); } catch (e) {}
         if (/^prc/i.test(sid)) return 'prc';
@@ -12979,7 +12969,7 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
                 var v = loadVault();
                 snap.forEach(function (doc) {
                     var d = doc.data();
-                    if (d && d.subjectId) v[certKey(d)] = d;
+                    if (d && d.subjectId) v[certKey(d)] = fromRegister(d);
                 });
                 saveVault(v);
             }
@@ -13038,37 +13028,23 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
         ui.issuingSid = key;
         if (isViewOpen() && !opts.silent) renderMain();
 
-        // Ask the server first: it checks the saved results again and gives a public ID
-        var serverCert = null, ledger = loadLedger();
-        try {
-            if (typeof currentUser !== 'undefined' && currentUser && typeof currentUser.getIdToken === 'function') {
-                var data = db.collection('users').doc(currentUser.uid).collection('data');
-                if (mock) {
-                    await data.doc('mockHistory').set({ uid: currentUser.uid, items: readJSON('prc_mock_exam_history', []) });
-                } else {
-                    await data.doc('practiceLedger')
-                        .set({ uid: currentUser.uid, v: 1, updatedAt: Date.now(), q: ledger.q, chRuns: ledger.chRuns, completedSessions: ledger.completedSessions }, { merge: true });
-                }
-                var token = await currentUser.getIdToken();
-                var resp = await fetch(apiBase() + '/issueSubjectCertificate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-                    body: JSON.stringify({ subjectId: sid, kind: mock ? 'mock' : 'chapters' })
-                });
-                var body = await resp.json().catch(function () { return null; });
-                if (resp.ok && body && body.ok && body.certificate && (body.certificate.kind === 'mock') === mock) serverCert = body.certificate;
-            }
-        } catch (e) { /* offline, or the certificate service is not running */ }
+        var cert = held || localCertificate(ev, sid, mock);
+        var online = null;
+        try { online = await registerOnline(cert, sid, mock); }
+        catch (e) { console.warn('[pbAchievements] the certificate is not in the online register yet:', (e && (e.code || e.message)) || e); }
         ui.issuingSid = null;
 
-        if (serverCert) return afterIssue(key, serverCert, opts);
+        if (online) return afterIssue(key, online, opts);
         if (held) {                                          /* still only on this device */
             if (isViewOpen()) renderMain();
             if (!opts.silent) openCertificateModal(held);
             return held;
         }
+        return afterIssue(key, cert, opts);
+    }
 
-        // Not in the online register (yet): kept on this device and marked so, without a QR code
+    /* A certificate as it is before it has its public ID: on this device only, marked so, without a QR code. */
+    function localCertificate(ev, sid, mock) {
         var now = new Date().toISOString();
         var cleanCode = String(ev.code || sid).toUpperCase().replace(/VOL/, 'V').replace(/[^A-Z0-9]/g, '').slice(0, 6) + (mock ? 'M' : '');
         var uidShort = String(currentUid() || 'LOCAL').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'LOCAL';
@@ -13090,7 +13066,58 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
         };
         if (mock) { cert.marks = ev.best.score; cert.totalMarks = ev.best.totalMarks; }
         else { cert.chaptersCompleted = ev.chaptersTotal; cert.totalChapters = ev.chaptersTotal; cert.totalQuestions = ev.totalQuestions; }
-        return afterIssue(key, cert, opts);
+        return cert;
+    }
+
+    /* ----------------------------------------------------------------------
+     * The public register: certificates/<ID> in Firestore. Anybody may look up one ID; nobody can
+     * list them. The student's own account writes the entry, and firestore.rules decide whether it
+     * is taken: an open account, the name of that account, 50% or more, one certificate for each
+     * subject and kind, the time of the server, and no change or deletion afterwards (admin only).
+     * ---------------------------------------------------------------------- */
+    function publicId(code, mock) {
+        var b = new Uint8Array(4); crypto.getRandomValues(b);
+        var hex = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase();
+        return 'PB-' + new Date().getFullYear() + '-' + (String(code).toUpperCase().replace(/VOL/, 'V').replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'SUB') + (mock ? 'M' : '') + '-' + hex;
+    }
+    function within(ms, job) {
+        return Promise.race([job, new Promise(function (x, no) { setTimeout(function () { no(new Error('no answer')); }, ms); })]);
+    }
+    /* Firestore keeps the time of the server in `at`; that is the date of issue. */
+    function fromRegister(d) {
+        var c = Object.assign({}, d);
+        try { if (c.at && c.at.toDate) c.issuedAt = c.at.toDate().toISOString(); } catch (e) {}
+        delete c.at;
+        return c;
+    }
+    async function registerOnline(cert, sid, mock) {
+        if (typeof db === 'undefined' || !db || typeof currentUser === 'undefined' || !currentUser || !currentUser.uid) return null;
+        var uid = currentUser.uid, me = db.collection('users').doc(uid), own = me.collection('certificates').doc(mock ? sid + '_mock' : sid);
+        var there = await within(12000, own.get());
+        if (there.exists) return there.data().certificateId ? fromRegister(there.data()) : null;   /* issued earlier, on another device */
+        var account = await within(12000, me.get()), name = account.exists ? String((account.data() || {}).name || '') : '';
+        if (!name.trim() || /^student$/i.test(name.trim())) return null;
+        var entry = {
+            certificateId: publicId(cert.subjectCode, mock),
+            kind: mock ? 'mock' : 'chapters',
+            studentName: name,
+            qualificationCode: cert.qualificationCode,
+            qualificationName: cert.qualificationName,
+            subjectId: sid,
+            subjectCode: cert.subjectCode,
+            subjectTitle: cert.subjectTitle,
+            scorePercent: cert.scorePercent,
+            completedAt: cert.completedAt,
+            issuedAt: new Date().toISOString(),
+            status: 'VALID',
+            issuer: 'Padhle Bhai Management Team'
+        };
+        (mock ? ['marks', 'totalMarks'] : ['chaptersCompleted', 'totalChapters', 'totalQuestions']).forEach(function (k) { if (cert[k] != null) entry[k] = cert[k]; });
+        var now = firebase.firestore.FieldValue.serverTimestamp(), both = db.batch();
+        both.set(own, Object.assign({ uid: uid, at: now }, entry));                    /* the student's vault */
+        both.set(db.collection('certificates').doc(entry.certificateId), Object.assign({ at: now }, entry));   /* the public entry: no email, phone or CRN */
+        await within(15000, both.commit());
+        return Object.assign({ uid: uid }, entry);
     }
 
     /* Issues whatever has just been earned, one after another. */
@@ -13115,7 +13142,7 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
 
     /* Once a day, certificates that are only on this device ask for their public ID again. */
     function retryPending() {
-        var vault = loadVault(), k = 'pb_cert_try_' + currentUid(), day = new Date().toISOString().slice(0, 10);
+        var vault = loadVault(), k = 'pb_cert_ask_' + currentUid(), day = new Date().toISOString().slice(0, 10);
         var keys = Object.keys(vault).filter(function (x) { return vault[x] && vault[x].status === 'LOCAL_PREVIEW'; });
         if (!keys.length || readJSON(k, '') === day) return;
         writeJSON(k, day);
@@ -13676,6 +13703,14 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
     /* ----------------------------------------------------------------------
      * Public Verification Screen (?verify=<ID>) & In-App Verify Lookup Modal
      * ---------------------------------------------------------------------- */
+    /* Subject and title come from the portal's own list, not from the entry. */
+    function asListed(d) {
+        var list = typeof mmSubjectsList !== 'undefined' ? mmSubjectsList : [];
+        var m = list.find(function (x) { return x.id === d.subjectId; });
+        if (!m || !(Number(d.scorePercent) >= 50)) return null;
+        d.subjectCode = m.code; d.subjectTitle = m.name;
+        return d;
+    }
     async function lookupCertificateRemote(certId) {
         var cleanId = String(certId || '').trim().toUpperCase();
         if (!cleanId) return { ok: false, status: 'EMPTY' };
@@ -13683,25 +13718,19 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
             return {
                 ok: false,
                 status: 'NOT_FOUND',
-                error: 'Local preview IDs are not published in the official public verification registry.'
+                error: 'This certificate has not received its official ID yet. The student can open it in the Achievement Centre (signed in and online): it then gets its official ID and QR code.'
             };
         }
 
-        // 1. Try public Cloud Function first
-        try {
-            var res = await fetch(apiBase() + '/verifyCertificate?id=' + encodeURIComponent(cleanId));
-            var json = await res.json().catch(function () { return null; });
-            if (json && json.status) return json;
-        } catch (e) {}
-
-        // 2. Fallback: direct Firestore read on /certificates/{certId} (allowed by firestore.rules allow get: if true)
+        // the public entry certificates/<ID> (firestore.rules: one ID at a time, readable by everybody)
         try {
             if (typeof db !== 'undefined' && db) {
                 var snap = await db.collection('certificates').doc(cleanId).get();
                 if (!snap.exists) {
                     return { ok: false, status: 'NOT_FOUND', certificateId: cleanId, error: 'No official certificate found matching this Certificate ID.' };
                 }
-                var d = snap.data() || {};
+                var d = asListed(fromRegister(snap.data() || {}));
+                if (!d) return { ok: false, status: 'NOT_FOUND', certificateId: cleanId, error: 'No official certificate found matching this Certificate ID.' };
                 var st = d.status === 'REVOKED' ? 'REVOKED' : 'VALID';
                 return { ok: st === 'VALID', status: st, certificate: d };
             }
@@ -13770,7 +13799,7 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
                 '<div class="pb-verify-field"><span>Score</span><strong>' + esc(c.scorePercent) + '% (pass mark 50%)</strong></div>' +
                 '<div class="pb-verify-field"><span>Date of Issue</span><strong>' + esc(window.PBCertRenderer ? window.PBCertRenderer.formatDisplayDate(c.issuedAt) : c.issuedAt) + '</strong></div>' +
                 '<div class="pb-verify-field"><span>Awarded for</span><strong>' + (c.kind === 'mock' ? 'Passing the mock exam' : esc(c.chaptersCompleted) + ' chapters, ' + esc(c.totalQuestions) + ' questions') + '</strong></div>' +
-                '<div class="pb-verify-field"><span>Verification Digest</span><strong style="font-family:monospace;font-size:0.8rem;">' + esc(c.signatureHash || 'SERVER-VERIFIED') + '</strong></div>' +
+                (c.signatureHash ? '<div class="pb-verify-field"><span>Verification Digest</span><strong style="font-family:monospace;font-size:0.8rem;">' + esc(c.signatureHash) + '</strong></div>' : '') +
                 '</div>' +
                 '<p style="margin:0;font-size:0.74rem;color:var(--text-muted);">Privacy notice: Public verification omits private student email, phone, and CRN details.</p>';
         } else if (res.status === 'REVOKED' && res.certificate) {
@@ -13878,7 +13907,8 @@ html[data-theme="light"] .m21-subj-thumb.t3 { color: #047857; }
         var prv = e.target.closest('[data-ach-preview]');
         if (prv) {
             var c1 = loadVault()[prv.getAttribute('data-ach-preview')];
-            if (c1) openCertificateModal(c1);
+            if (c1 && c1.status === 'LOCAL_PREVIEW') issueCertificate(prv.getAttribute('data-ach-preview'));
+            else if (c1) openCertificateModal(c1);
             return;
         }
         var sh = e.target.closest('[data-ach-share]');

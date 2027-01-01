@@ -1188,6 +1188,8 @@
                 const userDoc = await userRef.get();
                 if (!userDoc.exists) {
                     await createUserProfile(user.uid, email, user.displayName);
+                    // a new student starts with the light theme, whatever was used on this device before
+                    try { localStorage.setItem('nsa_theme', 'light'); } catch (e) { /* storage unavailable */ }
                 }
 
                 rememberEmail(email);
