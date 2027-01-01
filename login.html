@@ -1192,6 +1192,7 @@
 
                 rememberEmail(email);
                 startLocalSession(user);
+                await portalReady();   // the portal is fetched while the student signs in, so it opens at once
                 window.location.href = 'index.html';
 
             } catch (error) {
@@ -1221,6 +1222,47 @@
                 setLoading(false);
             }
         }
+
+        // ---- The encrypted portal file is fetched while the student signs in ----
+        // It stays encrypted here: its key is only given to a signed-in account by index.html.
+        const portalFile = { job: null, part: 0, moved: 0, done: false };
+        function portalFetch() {
+            if (portalFile.job || !window.caches || !window.fetch) return;
+            portalFile.moved = Date.now();
+            portalFile.job = (async function () {
+                const page = await (await fetch('index.html', { cache: 'no-cache' })).text();
+                const name = (page.match(/portal\.bin\?v=[0-9a-f]{12}/) || [])[0];
+                const size = +(page.match(/SIZE = (\d+)/) || [])[1];
+                if (!name || !size) return;
+                const store = await caches.open('pb-portal-1');
+                if (await store.match(name)) return;
+                const res = await fetch(name);
+                if (!res.ok || !res.body) return;
+                const reader = res.body.getReader(), parts = [];
+                let n = 0;
+                for (;;) {
+                    const x = await reader.read();
+                    if (x.done) break;
+                    parts.push(x.value); n += x.value.length;
+                    portalFile.part = Math.min(1, n / size); portalFile.moved = Date.now();
+                }
+                if (n !== size) return;
+                for (const old of await store.keys()) await store.delete(old);
+                await store.put(name, new Response(new Blob(parts)));
+            })().catch(function () { /* index.html fetches it then */ }).then(function () { portalFile.done = true; });
+        }
+        function portalReady() {
+            portalFetch();
+            if (!portalFile.job) return Promise.resolve();
+            const since = Date.now(), label = document.getElementById('auth-submit-label');
+            return new Promise(function (go) {
+                const t = setInterval(function () {
+                    if (portalFile.done || Date.now() - Math.max(since, portalFile.moved) > 12000) { clearInterval(t); go(); return; }
+                    if (Date.now() - since > 2500 && portalFile.part) label.lastChild.textContent = 'Opening... ' + Math.round(portalFile.part * 100) + '%';
+                }, 60);
+            });
+        }
+        window.addEventListener('load', function () { setTimeout(portalFetch, 300); });
 
         // Password visibility toggle
         (function () {
